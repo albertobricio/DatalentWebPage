@@ -47,12 +47,25 @@ const ROUTES = [
   '/por-que-datalent',
   '/confianza',
   '/contacto',
+  // Páginas retiradas en dic. 2026: el router las redirige a /servicios. Se
+  // prerenderizan por lo mismo que /home.
   '/servicios/gobernanza-ia',
   '/servicios/agentic-ai-rrhh',
   '/servicios/compensacion-total-rewards',
   '/servicios/workforce-intelligence',
   '/servicios/people-analytics',
 ];
+
+// Rutas que el router redirige: sirven el HTML de otra página, con su
+// canónico, y por eso no van en el sitemap.
+const REDIRIGIDAS = new Map([
+  ['/home', '/'],
+  ['/servicios/gobernanza-ia', '/servicios'],
+  ['/servicios/agentic-ai-rrhh', '/servicios'],
+  ['/servicios/compensacion-total-rewards', '/servicios'],
+  ['/servicios/workforce-intelligence', '/servicios'],
+  ['/servicios/people-analytics', '/servicios'],
+]);
 
 // Página de error. Se renderiza pidiendo una ruta que no existe, para que el
 // router caiga en la ruta comodín, y se escribe en dist/404.html, que es el
@@ -181,6 +194,13 @@ for (const route of [...ROUTES, NOT_FOUND.route]) {
     if (route === NOT_FOUND.route && !/<meta name="robots" content="noindex/.test(html)) {
       throw new Error('la página 404 se ha renderizado sin noindex');
     }
+    // Una ruta retirada tiene que declarar como canónica la página a la que
+    // redirige. Si no, el buscador indexaría copias de /servicios.
+    const canonico = html.match(/<link rel="canonical" href="https:\/\/datalentsolutions\.com([^"]*)"/)?.[1] || '/';
+    const esperado = REDIRIGIDAS.get(route) ?? (route === NOT_FOUND.route ? '/404' : route);
+    if (canonico !== esperado) {
+      throw new Error(`canónico ${canonico}, se esperaba ${esperado}`);
+    }
     await mkdir(dirname(outPath), { recursive: true });
     await writeFile(outPath, html, 'utf8');
 
@@ -209,13 +229,13 @@ console.log(`\nPrerendered ${ROUTES.length} routes + ${NOT_FOUND.out} into ${DIS
  * divergen en cuanto se añade una página: el sitemap acabaría anunciando
  * rutas que no existen, u omitiendo las nuevas.
  *
- * /home queda fuera a propósito: sirve el mismo contenido que la raíz y su
- * canónico apunta a "/". Anunciar en el sitemap una URL que canonicaliza a
+ * Las rutas redirigidas quedan fuera a propósito: sirven el contenido de otra
+ * página y su canónico apunta a ella. Anunciar en el sitemap una URL que canonicaliza a
  * otra es pedirle al buscador que ignore lo que le acabas de dar.
  */
 const ORIGIN = 'https://datalentsolutions.com';
 const hoy = new Date().toISOString().slice(0, 10);
-const enSitemap = ROUTES.filter((r) => r !== '/home');
+const enSitemap = ROUTES.filter((r) => !REDIRIGIDAS.has(r));
 
 const sitemap =
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
@@ -226,4 +246,4 @@ const sitemap =
   '\n</urlset>\n';
 
 await writeFile(join(DIST, 'sitemap.xml'), sitemap, 'utf8');
-console.log(`Sitemap con ${enSitemap.length} URLs (/home excluida por canónico) en ${DIST}/sitemap.xml`);
+console.log(`Sitemap con ${enSitemap.length} URLs (${REDIRIGIDAS.size} redirigidas excluidas) en ${DIST}/sitemap.xml`);

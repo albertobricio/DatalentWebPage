@@ -7,7 +7,7 @@
           <span>Datalent Solutions</span>
         </p>
         <p class="footer__tagline">
-          Agentic AI para RR. HH., diseñada y gobernada en Europa.
+          Selección, formación y datos de RR. HH. en orden para pymes.
         </p>
         <p class="footer__location">Tarancón, Cuenca, España</p>
         <a
@@ -21,7 +21,7 @@
       </div>
 
       <div class="footer__column">
-        <h2 class="footer__heading">Soluciones</h2>
+        <h2 class="footer__heading">Servicios</h2>
         <ul class="footer__list">
           @for (item of practices; track item.label) {
             <li>
@@ -33,17 +33,6 @@
                   <span class="footer__soon">Próximamente</span>
                 </span>
               }
-            </li>
-          }
-        </ul>
-      </div>
-
-      <div class="footer__column">
-        <h2 class="footer__heading">Servicios</h2>
-        <ul class="footer__list">
-          @for (item of servicePages; track item.label) {
-            <li>
-              <a [routerLink]="item.path">{{ item.label }}</a>
             </li>
           }
         </ul>

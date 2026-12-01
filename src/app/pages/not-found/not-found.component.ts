@@ -29,9 +29,9 @@ interface Salida {
 })
 export class NotFoundComponent {
   protected readonly salidas: readonly Salida[] = [
-    { label: 'Soluciones', path: '/servicios', detalle: 'Flow, Match, Radar y Shield' },
-    { label: 'Por qué Datalent', path: '/por-que-datalent', detalle: 'Qué sostenemos y qué no somos' },
-    { label: 'Preguntas frecuentes', path: '/faq', detalle: 'Datos, supervisión humana y precios' },
+    { label: 'Servicios', path: '/servicios', detalle: 'Nexum, Praxis y Norma' },
+    { label: 'Nuestro enfoque', path: '/por-que-datalent', detalle: 'Desde dónde trabajamos y qué no hacemos' },
+    { label: 'Preguntas frecuentes', path: '/faq', detalle: 'Selección, datos, IA y precios' },
     { label: 'Contacto', path: '/contacto', detalle: 'Respuesta en menos de 24 horas hábiles' },
   ];
 

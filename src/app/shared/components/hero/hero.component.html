@@ -27,7 +27,15 @@
             {{ secondaryCtaLabel() }}
           </app-button>
         }
+        @if (secondaryLink(); as link) {
+          <a class="hero__link" [routerLink]="link.path">
+            {{ link.label }} <span aria-hidden="true">→</span>
+          </a>
+        }
       </div>
+      @if (note(); as text) {
+        <p class="hero__note">{{ text }}</p>
+      }
     </div>
 
     @if (dotsVariant(); as variant) {

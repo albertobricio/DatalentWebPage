@@ -1,78 +1,66 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { HeroComponent } from '../../../shared/components/hero/hero.component';
-import { CardComponent } from '../../../shared/components/card/card.component';
-import { BadgeComponent } from '../../../shared/components/badge/badge.component';
-import { ServicePillarsComponent } from '../../../shared/components/service-pillars/service-pillars.component';
+import { ServiceSheetComponent } from '../../../shared/components/service-sheet/service-sheet.component';
 import { CtaComponent } from '../../../shared/components/cta/cta.component';
 import { SectionComponent } from '../../../shared/components/section/section.component';
+import { TimelineComponent, TimelineStep } from '../../../shared/components/timeline/timeline.component';
 import { BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb.component';
+import { CONTACT_CLOSING } from '../../../shared/content/approach';
+import { SERVICES, SERVICES_TOGETHER } from '../../../shared/content/services';
 import { SeoService } from '../../../shared/seo.service';
 
 /**
- * Wave 1 per page-specs.md §2 — the structural home of positioning.md
- * Pillar 4 ("integrated, not six disconnected point solutions").
- *
- * Two spec requirements drive the content: each card's description must
- * match service-catalog.md's Entry Point language (no drift between what
- * this hub promises and what the dedicated page delivers), and the
- * advisory-led / technology-enabled framing must appear explicitly,
- * because this is the page that answers the HR Technology Analyst
- * persona's disqualifying question from docs/business-audit-v2.md:
- * "is this software or a service?"
+ * Las fichas de Nexum, Praxis y Norma, cada una con su ancla. Sustituye al
+ * catálogo de cuatro soluciones y a las cinco páginas de práctica, cuyas
+ * direcciones redirigen aquí (app-routing.module.ts).
  */
 @Component({
   selector: 'app-services-hub',
   standalone: true,
-  imports: [
-    RouterLink,
-    HeroComponent,
-    CardComponent,
-    BadgeComponent,
-    ServicePillarsComponent,
-    CtaComponent,
-    SectionComponent,
-  ],
+  imports: [HeroComponent, ServiceSheetComponent, CtaComponent, SectionComponent, TimelineComponent],
   templateUrl: './services-hub.component.html',
   styleUrl: './services-hub.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ServicesHubComponent {
-  private readonly seo = inject(SeoService);
+  protected readonly services = SERVICES;
+  protected readonly together = SERVICES_TOGETHER;
+  protected readonly closing = CONTACT_CLOSING;
+  protected readonly steps: TimelineStep[] = SERVICES_TOGETHER.steps.map((step) => ({ ...step }));
 
   protected readonly breadcrumbItems: BreadcrumbItem[] = [
     { label: 'Inicio', url: '/' },
-    { label: 'Soluciones' },
+    { label: 'Servicios' },
   ];
 
   constructor() {
-    this.seo.set({
-      title: 'Servicios de IA y analítica para RR. HH. | Datalent Solutions',
+    inject(SeoService).set({
+      title: 'Servicios para pymes: Nexum, Praxis y Norma | Datalent',
       description:
-        'Agentic AI, People Analytics, Compensación, Gobernanza de IA y Workforce Intelligence: consultoría para RR. HH., no una plataforma autoconfigurable.',
+        'Nexum, selección de personal con criterio. Praxis, formación en personas, datos e IA. Norma, orden de datos y cumplimiento en RR. HH. Para pymes.',
       keywords:
-        'servicios de RRHH con IA, consultoría people analytics y gobernanza IA, consultoría agentic AI RRHH España',
+        'selección de personal para pymes, formación en IA para RRHH, registro retributivo pymes, cumplimiento RRHH pymes',
       path: '/servicios',
       breadcrumbs: this.breadcrumbItems,
-      ogTitle: 'Servicios | Datalent Solutions',
-      ogDescription:
-        'Cuatro soluciones que funcionan como un solo sistema: Datalent Flow, Match, Radar y Shield.',
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: 'Servicios | Datalent Solutions',
-        description:
-          'Catálogo de las prácticas de Datalent Solutions para la función de RR. HH., con su punto de entrada acotado en cada una.',
-        about: {
-          '@type': 'Organization',
-          '@id': 'https://datalentsolutions.com/#organization',
-          name: 'Datalent Solutions',
-          address: {
-            '@type': 'PostalAddress',
-            addressLocality: 'Tarancón',
-            addressRegion: 'Cuenca',
-            addressCountry: 'ES',
-          },
+        about: { '@id': 'https://datalentsolutions.com/#organization' },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: SERVICES.map((service, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            item: {
+              '@type': 'Service',
+              name: `${service.name}: ${service.subtitle}`,
+              description: service.summary,
+              url: `https://datalentsolutions.com/servicios#${service.id}`,
+              provider: { '@id': 'https://datalentsolutions.com/#organization' },
+              areaServed: { '@type': 'Country', name: 'España' },
+            },
+          })),
         },
       },
     });

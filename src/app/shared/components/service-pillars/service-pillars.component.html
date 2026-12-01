@@ -2,47 +2,32 @@
   <header class="pillars__header">
     <h2 class="pillars__heading">{{ heading() }}</h2>
     <p class="pillars__intro">
-      Cada solución empieza con un alcance cerrado y todas comparten la misma regla: ningún
-      agente entra en producción sin límites de autonomía documentados y un punto de
-      control humano, bajo RGPD y el Reglamento Europeo de IA.
+      Cada uno resuelve una parte del problema. Empieza por el que te haga falta ahora.
     </p>
   </header>
 
   <ul class="pillars__grid" role="list">
-    @for (pillar of pillars; track pillar.variant) {
-      <li
-        class="pillar"
-        [id]="pillar.variant"
-        (pointermove)="onPointerMove($event, dots)"
-        (pointerleave)="dots.clearPointer()"
-      >
-        <app-dots-canvas #dots class="pillar__canvas" [variant]="pillar.variant" />
+    @for (service of services; track service.id) {
+      <li class="pillar symbol-trigger">
+        <div class="pillar__panel">
+          <app-service-symbol class="pillar__symbol" [service]="service.id" tone="dark" />
+        </div>
 
         <div class="pillar__body">
-          <p class="pillar__engine">{{ pillar.engine }}</p>
-          <h3 class="pillar__name">{{ pillar.name }}</h3>
-          <p class="pillar__claim">{{ pillar.claim }}</p>
-          <p class="pillar__description">{{ pillar.description }}</p>
-          <p class="pillar__governance">{{ pillar.governance }}</p>
+          <h3 class="pillar__name">{{ service.name }}</h3>
+          <p class="pillar__claim">{{ service.subtitle }}</p>
+          <p class="pillar__description">{{ service.summary }}</p>
 
           <div class="pillar__links">
-            <a class="pillar__link" [routerLink]="pillar.primary.path">
-              {{ pillar.primary.label }} <span aria-hidden="true">→</span>
+            <a class="pillar__link" routerLink="/servicios" [fragment]="service.id">
+              Ver qué incluye {{ service.name }} <span aria-hidden="true">→</span>
             </a>
-            @if (pillar.related) {
-              <p class="pillar__related">
-                También:
-                @for (link of pillar.related; track link.path; let last = $last) {
-                  <a [routerLink]="link.path">{{ link.label }}</a>{{ last ? '' : ' · ' }}
-                }
-              </p>
-            }
             <a
               class="pillar__contact"
               routerLink="/contacto"
-              [queryParams]="{ motivo: pillar.variant }"
+              [queryParams]="{ motivo: service.id }"
             >
-              Consultar sobre {{ pillar.name }}
+              Consultar sobre {{ service.name }}
             </a>
           </div>
         </div>

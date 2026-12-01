@@ -3,76 +3,92 @@ import { FaqItem } from '../components/faq-accordion/faq-accordion.component';
 /**
  * Las preguntas frecuentes del sitio, en un único sitio.
  *
- * Vivían dentro de FaqComponent. Aura necesita exactamente las mismas
- * respuestas, y dos copias de un texto que afirma cosas sobre residencia del
- * dato, sesgo y límites de autonomía es justo el tipo de duplicación que
- * acaba divergiendo: la página diría una cosa y el asistente otra.
+ * Aura contesta con estas mismas respuestas y las busca por su posición
+ * (FAQ_OFRECIDAS en aura-flow.ts): al insertar o reordenar, hay que revisar
+ * los índices allí. Cualquier cambio aquí se propaga a /faq y a Aura a la vez.
  *
- * Cualquier cambio aquí se propaga a /faq y a Aura a la vez.
+ * Reescritas en dic. 2026 para Nexum, Praxis y Norma. La respuesta sobre
+ * transparencia retributiva recoge el Real Decreto-ley 39/2026 tal como se
+ * publicó en el BOE del 18 de noviembre de 2026 (BOE-A-2026-24121), leído el
+ * 1 de diciembre. Si se tramita como ley puede cambiar: revisarla entonces.
  */
 export const SITE_FAQ_ITEMS: readonly FaqItem[] = [
-    {
-      question: '¿Qué hace exactamente Datalent Solutions?',
-      answer:
-        '<p>Diseñamos, desplegamos y gobernamos agentes de IA y sistemas analíticos para la función de RR. HH., con cuatro soluciones que funcionan como un solo sistema: <strong>Datalent Flow</strong> (flujos de trabajo agénticos), <strong>Datalent Match</strong> (reclutamiento agéntico), <strong>Datalent Radar</strong> (People Analytics, compensación y Workforce Intelligence) y <strong>Datalent Shield</strong> (gobernanza de IA). El hilo común es que cada sistema que entra en producción lleva un límite de autonomía documentado y un punto de control humano.</p>',
-    },
-    {
-      question: '¿Sois software o consultoría?',
-      answer:
-        '<p>Consultoría, con tecnología propia donde aporta. No vendemos una plataforma que configuras en solitario, ni entregamos un informe y desaparecemos. Diseñamos el sistema, lo desplegamos y seguimos siendo responsables de su gobernanza.</p>',
-    },
-    {
-      question: '¿Quién lleva mi proyecto?',
-      answer:
-        '<p>Quien lo diseña. Datalent es hoy una práctica boutique dirigida por una sola profesional, sin equipos junior intermedios: la persona con la que hablas en el primer diagnóstico es la que ejecuta el trabajo. Para encargos que exceden esa capacidad, lo decimos antes de aceptarlos en lugar de subcontratarlos en silencio.</p>',
-    },
-    {
-      question: '¿Vuestra IA toma decisiones de forma autónoma o siempre hay supervisión humana?',
-      answer:
-        '<p>Nuestros agentes de IA operan dentro de límites de autonomía que definimos junto a cada cliente. Ejecutan tareas completas (cribado, análisis, reporting), pero cada decisión con impacto en una persona pasa por un punto de revisión humana antes de ser definitiva. No automatizamos decisiones; automatizamos trabajo, y dejamos las decisiones donde deben estar.</p>',
-    },
-    {
-      question: '¿Dónde se alojan y procesan nuestros datos? ¿Cumplís el RGPD y el EU AI Act?',
-      answer:
-        '<p>La jurisdicción de alojamiento, la base legal del tratamiento y la clasificación de riesgo se determinan y documentan para cada sistema concreto antes del despliegue. No son una promesa genérica de web, porque dependen de qué datos entran y desde dónde. Lo que sí es estructural: diseñamos bajo marco europeo, y todo sistema que influya en una decisión de empleo parte de la premisa del Anexo III del Reglamento (UE) 2024/1689 como categoría de alto riesgo, más el Artículo 22 del RGPD sobre decisiones automatizadas.</p>',
-    },
-    {
-      question: '¿Cómo evitáis que un modelo introduzca sesgo en la selección?',
-      answer:
-        '<p>En <strong>Datalent Match</strong>, con auditoría de sesgo obligatoria <em>antes</em> de que un modelo influya en una decisión real, no después: cribado de impacto dispar frente al umbral de la regla del 4/5, documentación de qué variables alimentan el modelo y con qué peso, y re-validación periódica, porque un modelo que no se mantiene se degrada en silencio.</p>',
-    },
-    {
-      question: '¿Ofrecéis equidad retributiva o benchmarking salarial?',
-      answer:
-        '<p>Sí, forma parte de <strong>Datalent Radar</strong> y es su punto de entrada en retribución: una auditoría de equidad retributiva o un benchmark de mercado para un conjunto de roles definido, siempre mostrando la brecha bruta y la ajustada por separado. Reportar solo una de las dos es engañoso en cualquier dirección. La Directiva (UE) 2023/970 de Transparencia Retributiva es el marco de referencia, y su plazo de transposición ya ha pasado.</p>',
-    },
-    {
-      question: '¿Necesito algún programa o sistema de RR. HH. para trabajar con vosotros?',
-      answer:
-        '<p>No. Trabajamos con lo que ya tengas: las nóminas que lleva tu gestoría, hojas de cálculo o tu programa de gestión de personal, si usas uno. No te pedimos cambiarlo. Qué datos hacen falta y cómo se conectan se decide en el diagnóstico inicial, no antes.</p>',
-    },
-    {
-      question: '¿Cómo empiezo?',
-      answer:
-        '<p>Con un diagnóstico gratuito de unos 30 minutos: revisamos tu caso concreto y te decimos si hay encaje, incluida la respuesta honesta de que no lo hay. De ahí sale una recomendación de punto de entrada, no una propuesta cerrada.</p>',
-    },
-    {
-      question: '¿Imponéis permanencia o contratos largos?',
-      answer:
-        '<p>No. Cada práctica tiene un punto de entrada acotado y de alcance cerrado, precisamente para que puedas evaluar el trabajo antes de comprometerte a nada mayor. La relación continua, cuando existe, es una decisión posterior y explícita.</p>',
-    },
-    // Posiciones 10 y 11: añadidas al final a propósito. Aura (aura-flow.ts)
-    // ofrece respuestas de esta lista por su posición; insertar en medio
-    // desplazaría las demás.
-    {
-      question: '¿Cuánto cuesta?',
-      answer:
-        '<p>Cada proyecto tiene un precio y un plazo cerrados, que conoces antes de empezar. Nunca cobramos por horas. El diagnóstico inicial de 30 minutos es gratuito y no te compromete a nada.</p>',
-    },
-    // PENDIENTE: revisión de Gema antes de publicar.
-    {
-      question: '¿Trabajáis con empresas pequeñas o sin departamento de RR. HH.?',
-      answer:
-        '<p>Sí. Trabajamos con pymes y autónomos, y no hace falta tener departamento de RR. HH. ni los datos ordenados. En el diagnóstico gratuito vemos qué tienes, qué te preocupa y por dónde tiene sentido empezar, incluida la respuesta honesta de que todavía no compensa.</p>',
-    },
-  ];
+  // 0
+  {
+    question: '¿Qué hace exactamente Datalent Solutions?',
+    answer:
+      '<p>Ayudamos a pymes a gestionar mejor a las personas con tres servicios: <strong>Nexum</strong> (selección de personal con criterio), <strong>Praxis</strong> (formación aplicada en personas, datos e IA) y <strong>Norma</strong> (orden de datos, IA y cumplimiento en RR. HH.). Puedes contratar uno solo.</p>',
+  },
+  // 1
+  {
+    question: '¿Vendéis algún programa?',
+    answer:
+      '<p>No. No vendemos programas ni sistemas de IA. Trabajamos con las herramientas que ya tienes.</p>',
+  },
+  // 2
+  {
+    question: '¿Quién hace el trabajo?',
+    answer:
+      '<p>La misma persona con la que hablas. Datalent la dirige y la atiende una sola profesional, con formación en Psicología y Recursos Humanos, especializada en People Analytics y Gestión del Talento Digital, y con fundamentos en gobierno y gestión de datos (enfoque DAMA). Cuando un encargo excede esa capacidad, lo decimos antes de aceptarlo.</p>',
+  },
+  // 3
+  {
+    question: '¿Usáis IA para elegir a las personas candidatas?',
+    answer:
+      '<p>Si en algún paso de <strong>Nexum</strong> se usa IA, te avisamos antes. El Reglamento europeo de IA clasifica como de alto riesgo los sistemas que filtran o evalúan candidaturas (anexo III, punto 4 del Reglamento (UE) 2024/1689), con obligaciones que se aplican desde el 2 de diciembre de 2027. Sin esperar a esa fecha, una persona revisa cada caso antes de descartar o proponer a nadie, y la contratación la decides tú.</p>',
+  },
+  // 4
+  {
+    question: '¿Qué hacéis con los datos de mi plantilla y de las candidaturas?',
+    answer:
+      '<p>Pedimos solo los que hacen falta y acordamos contigo por escrito para qué se usan, quién los ve y cuánto tiempo se guardan, de acuerdo con el RGPD. En las formaciones de <strong>Praxis</strong> trabajamos con datos ficticios o anonimizados.</p>',
+  },
+  // 5
+  {
+    question: '¿Cómo cuidáis los sesgos en la selección?',
+    answer:
+      '<p>Los criterios se fijan antes de ver candidaturas, todas las personas responden a las mismas preguntas y cada propuesta va con sus motivos por escrito. Eso reduce el margen para el prejuicio. No prometemos una selección sin sesgos, porque nadie puede garantizarla.</p>',
+  },
+  // 6
+  {
+    question: '¿Qué me exige la ley en transparencia retributiva si soy una pyme?',
+    answer:
+      '<p>Varias obligaciones se aplican a cualquier empresa, sea cual sea su tamaño:</p><ul><li>Tener un registro retributivo (art. 28.2 del Estatuto de los Trabajadores y art. 5.1 del RD 902/2020).</li><li>Indicar en las ofertas de empleo la retribución inicial y el convenio aplicable, con una denominación neutra del puesto, y no preguntar a las personas candidatas por su historial salarial (Real Decreto-ley 39/2026, en vigor desde el 19 de noviembre de 2026).</li><li>Poner a disposición de la plantilla los criterios con los que se fijan los sueldos, y responder en dos meses a quien pida información sobre su retribución y las medias por sexo de su grupo (arts. 3 y 10 del RD 902/2020, en su redacción actual).</li></ul><p>Otras dependen del número de personas: por ejemplo, desde 50 hay que informar también de los criterios de progresión salarial, si existen, y desde 100 basta una diferencia media del 5 % entre hombres y mujeres para tener que justificarla en el registro (art. 28.3 del Estatuto de los Trabajadores). <strong>Norma</strong> te ayuda a ver qué tienes y qué te falta.</p>',
+  },
+  // 7
+  {
+    question: '¿Norma sustituye a mi asesoría laboral o a mi delegado de protección de datos?',
+    answer:
+      '<p>No. <strong>Norma</strong> ordena la información y señala lo que falta. La interpretación legal es de tu asesoría y, si lo tienes, de tu delegado de protección de datos, que reciben el trabajo ordenado.</p>',
+  },
+  // 8
+  {
+    question: '¿Necesito algún programa de RR. HH. para trabajar con vosotros?',
+    answer:
+      '<p>No. Trabajamos con lo que ya tengas: las nóminas que lleva tu gestoría, hojas de cálculo o tu programa de gestión de personal, si usas uno. No te pedimos cambiarlo.</p>',
+  },
+  // 9
+  {
+    question: '¿Cómo empiezo?',
+    answer:
+      '<p>Cuéntanos tu caso en el formulario. Te responde la persona que haría el trabajo, en menos de 24 horas hábiles, y si quieres hablamos 30 minutos sin coste. Te decimos por dónde empezar, o que no podemos ayudarte si es lo que vemos.</p>',
+  },
+  // 10
+  {
+    question: '¿Cuánto cuesta?',
+    answer:
+      '<p>Cada proyecto tiene un precio y un plazo cerrados, que conoces antes de empezar. Nunca cobramos por horas. La primera conversación de 30 minutos es gratuita y no te compromete a nada.</p>',
+  },
+  // 11
+  {
+    question: '¿Imponéis permanencia o contratos largos?',
+    answer:
+      '<p>No. Cada servicio funciona por separado y con un alcance cerrado. Si después quieres seguir, es una decisión aparte.</p>',
+  },
+  // 12
+  {
+    question: '¿Trabajáis con empresas pequeñas o sin departamento de RR. HH.?',
+    answer:
+      '<p>Sí. Trabajamos con pymes, y no hace falta tener departamento de RR. HH. ni los datos ordenados. Si vemos que todavía no te compensa, te lo decimos.</p>',
+  },
+];

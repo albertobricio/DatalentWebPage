@@ -1,0 +1,157 @@
+/**
+ * Los tres servicios de Datalent, en un único sitio (dic. 2026).
+ *
+ * De aquí salen la portada, /servicios, el menú, el pie, el desplegable de
+ * /contacto y Aura. Un servicio descrito en dos archivos acaba diciendo dos
+ * cosas distintas, y estos textos afirman obligaciones legales.
+ *
+ * REGLAS DE CONTENIDO
+ *   · Público: pymes. Nada de arquitecturas técnicas, ingeniería de datos ni
+ *     sistemas agénticos, y nada que aparente una gran consultora.
+ *   · Toda mención a IA lleva su nivel de riesgo y el punto en que revisa una
+ *     persona (regla 3 de .claude/CLAUDE.md).
+ *   · Toda obligación legal lleva su norma. Consultadas el 1 de diciembre de
+ *     2026: Real Decreto-ley 39/2026 (BOE-A-2026-24121), RD 902/2020 (art.
+ *     5.1), Estatuto de los Trabajadores (art. 28.2), Ley 3/2023 (art. 5.g).
+ *     Reglamento (UE) 2024/1689: arts. 4 y 113 leídos en el espejo del Diario
+ *     Oficial que publica el BOE (DOUE-L-2026-81147). El anexo III no figura
+ *     entre lo que modifica.
+ */
+export type ServiceId = 'nexum' | 'praxis' | 'norma';
+
+export interface ServiceInclude {
+  readonly text: string;
+  /** Subpuntos, solo cuando el punto es una lista a elegir. */
+  readonly items?: readonly string[];
+}
+
+export interface Service {
+  readonly id: ServiceId;
+  readonly name: string;
+  readonly subtitle: string;
+  /** Cómo lo contaría una pyme. Entrada de la portada. */
+  readonly situation: string;
+  /** Lo mismo en corto: desplegable de contacto y opciones de Aura. */
+  readonly need: string;
+  readonly summary: string;
+  readonly audience: string;
+  readonly includes: readonly ServiceInclude[];
+  readonly gain: string;
+  readonly note?: { readonly title: string; readonly text: string };
+}
+
+export const SERVICES: readonly Service[] = [
+  {
+    id: 'nexum',
+    name: 'Nexum',
+    subtitle: 'Selección de personal con criterio',
+    situation: 'Tengo que contratar y no quiero equivocarme.',
+    need: 'Tengo que contratar',
+    summary:
+      'Definimos el puesto contigo, evaluamos a las personas candidatas con método y te explicamos por qué te proponemos a cada una.',
+    audience:
+      'Para pymes que van a cubrir un puesto y no tienen quien lleve la selección, o que ya han contratado a alguien que no encajó y quieren entender por qué.',
+    includes: [
+      {
+        text: 'Definición del puesto contigo: qué hará la persona, qué necesita saber y en qué equipo entra.',
+      },
+      {
+        text: 'Una oferta clara, con la retribución inicial y el convenio aplicable. Son obligatorios desde el 19 de noviembre de 2026 (art. 5.g de la Ley 3/2023, añadido por el Real Decreto-ley 39/2026).',
+      },
+      {
+        text: 'Lectura de cada candidatura por una persona, con criterios fijados antes de empezar.',
+      },
+      {
+        text: 'Entrevistas estructuradas con base en psicología: las mismas preguntas y la misma forma de valorar para todos. No preguntamos por el historial salarial, porque la ley no lo permite.',
+      },
+      {
+        text: 'Valoración del encaje con el puesto, el equipo y la forma de trabajar de tu empresa.',
+      },
+      { text: 'Un informe breve por finalista: a favor, dudas y motivos.' },
+    ],
+    gain: 'Decides entre pocas candidaturas bien valoradas y sabes por qué te proponemos cada una.',
+    note: {
+      title: 'Si se usa IA',
+      text: 'Te avisamos antes. El Reglamento europeo de IA clasifica como de alto riesgo los sistemas que filtran o evalúan candidaturas (anexo III, punto 4), con obligaciones que se aplican desde el 2 de diciembre de 2027. Sin esperar a esa fecha, una persona revisa cada caso antes de descartar o proponer a nadie, y la contratación la decides tú.',
+    },
+  },
+  {
+    id: 'praxis',
+    name: 'Praxis',
+    subtitle: 'Formación aplicada en personas, datos e IA',
+    situation: 'Mi equipo necesita manejarse mejor con personas, datos o IA.',
+    need: 'Quiero formar a mi equipo',
+    summary:
+      'Formación práctica para quienes gestionan personas: entrevistar con método, leer los datos de la plantilla y usar IA con criterio.',
+    audience:
+      'Para responsables de RR. HH., administración y mandos que gestionan personas en su día a día y no tienen perfil técnico.',
+    includes: [
+      { text: 'Sesiones prácticas con situaciones de tu empresa y datos ficticios o anonimizados.' },
+      {
+        text: 'Contenidos a elegir:',
+        items: [
+          'Entrevistar y evaluar con método.',
+          'Leer los datos de tu plantilla: rotación, absentismo, estructura.',
+          'Usar IA en RR. HH. con criterio: qué pedirle, qué datos no darle y qué revisar siempre. Cubre la alfabetización en IA del artículo 4 del Reglamento europeo de IA.',
+          'Fundamentos de calidad y gestión de los datos de personas (enfoque DAMA).',
+        ],
+      },
+      { text: 'Material para el trabajo diario: guiones, plantillas y listas de comprobación.' },
+    ],
+    gain: 'Cada asistente sale con algo que puede usar esa misma semana, y la empresa deja de depender de la única persona que «sabe de Excel».',
+  },
+  {
+    id: 'norma',
+    name: 'Norma',
+    subtitle: 'Orden de datos, IA y cumplimiento en RR. HH.',
+    situation: 'Tengo los datos de personal repartidos y no sé qué me exige la ley.',
+    need: 'Necesito ordenar datos y cumplimiento',
+    summary:
+      'Ponemos en orden los datos de tu plantilla, aclaramos qué te obliga en sueldos, privacidad e IA y te decimos por dónde empezar.',
+    audience:
+      'Para pymes con los datos de personal repartidos entre hojas de cálculo, correos y programas que no coinciden, o con dudas sobre qué les obliga en sueldos, privacidad e IA.',
+    includes: [
+      {
+        text: 'Revisión inicial: qué datos de personas tienes, dónde están, quién accede y de cuáles no te puedes fiar.',
+      },
+      {
+        text: 'Reglas sencillas: qué significa cada dato, quién responde de él, quién lo ve y cuánto se conserva, de acuerdo con el RGPD.',
+      },
+      {
+        text: 'Transparencia retributiva: registro retributivo, obligatorio para cualquier empresa sea cual sea su tamaño (art. 28.2 del Estatuto de los Trabajadores y art. 5.1 del RD 902/2020), criterios salariales por escrito y un procedimiento para responder en plazo a quien pregunte por su retribución.',
+      },
+      {
+        text: 'IA en RR. HH.: lista de las herramientas que usáis, nivel de riesgo de cada una según el Reglamento europeo de IA y una pauta de uso que indica qué revisa una persona y en qué momento. Las obligaciones de las de alto riesgo del anexo III, entre ellas las de empleo, se aplican desde el 2 de diciembre de 2027.',
+      },
+      { text: 'Un plan corto con lo que falta, por orden de urgencia.' },
+    ],
+    gain: 'Sabes qué tienes, qué te obliga y por dónde empezar. Cuando alguien pregunte, la respuesta está localizada.',
+    note: {
+      title: 'Hasta dónde llega',
+      text: 'Norma no sustituye a tu asesoría laboral ni a tu delegado de protección de datos. Les entrega la información ordenada.',
+    },
+  },
+];
+
+/** «Cómo se complementan». Es un ejemplo, y el texto lo dice: no es un cliente. */
+export const SERVICES_TOGETHER = {
+  title: 'Cómo se complementan',
+  intro: 'Imagina una empresa de 30 personas que abre una vacante.',
+  steps: [
+    {
+      label: 'Con Nexum',
+      description: 'Se define el puesto y se evalúa a quienes se presentan.',
+    },
+    {
+      label: 'Con Norma',
+      description:
+        'El sueldo de la oferta sale de un criterio escrito y los datos de las candidaturas se guardan el tiempo justo.',
+    },
+    {
+      label: 'Con Praxis',
+      description:
+        'Quienes entrevistan aprenden a preguntar y valorar igual, también en la próxima vacante.',
+    },
+  ],
+  closing: 'Puedes contratar uno solo: cada servicio funciona por separado.',
+} as const;

@@ -26,41 +26,15 @@ const routes: Routes = [
         (m) => m.ServicesHubComponent,
       ),
   },
-  {
-    path: 'servicios/gobernanza-ia',
-    loadComponent: () =>
-      import('./pages/services/ai-governance/ai-governance.component').then(
-        (m) => m.AiGovernanceComponent,
-      ),
-  },
-  {
-    path: 'servicios/agentic-ai-rrhh',
-    loadComponent: () =>
-      import('./pages/services/agentic-ai/agentic-ai.component').then(
-        (m) => m.AgenticAiComponent,
-      ),
-  },
-  {
-    path: 'servicios/compensacion-total-rewards',
-    loadComponent: () =>
-      import('./pages/services/compensation-total-rewards/compensation-total-rewards.component').then(
-        (m) => m.CompensationTotalRewardsComponent,
-      ),
-  },
-  {
-    path: 'servicios/workforce-intelligence',
-    loadComponent: () =>
-      import('./pages/services/workforce-intelligence/workforce-intelligence.component').then(
-        (m) => m.WorkforceIntelligenceComponent,
-      ),
-  },
-  {
-    path: 'servicios/people-analytics',
-    loadComponent: () =>
-      import('./pages/services/people-analytics/people-analytics.component').then(
-        (m) => m.PeopleAnalyticsComponent,
-      ),
-  },
+  // Las cinco páginas de práctica se retiraron en dic. 2026 con el cambio a
+  // Nexum, Praxis y Norma. Sus direcciones llevan a la ficha más cercana para
+  // no romper los enlaces que ya circulan ni los resultados del buscador.
+  // prerender.mjs genera un HTML para cada una, con canónico a /servicios.
+  { path: 'servicios/gobernanza-ia', pathMatch: 'full', redirectTo: '/servicios#norma' },
+  { path: 'servicios/compensacion-total-rewards', pathMatch: 'full', redirectTo: '/servicios#norma' },
+  { path: 'servicios/people-analytics', pathMatch: 'full', redirectTo: '/servicios#praxis' },
+  { path: 'servicios/agentic-ai-rrhh', pathMatch: 'full', redirectTo: '/servicios' },
+  { path: 'servicios/workforce-intelligence', pathMatch: 'full', redirectTo: '/servicios' },
   {
     path: 'por-que-datalent',
     loadComponent: () =>
@@ -88,8 +62,8 @@ const routes: Routes = [
     // Sin scrollPositionRestoration, Angular conserva el scroll entre rutas:
     // pulsar una tarjeta al final de Home abría la página de destino a media
     // altura. 'enabled' sube arriba en cada navegación y restaura la posición
-    // al volver atrás. anchorScrolling hace que /servicios#radar baje a la
-    // tarjeta (el menú y el pie enlazan así a cada solución).
+    // al volver atrás. anchorScrolling hace que /servicios#norma baje a la
+    // ficha (el menú y el pie enlazan así a cada servicio).
     //
     // initialNavigation 'enabledBlocking': Angular no pinta nada hasta haber
     // resuelto la primera ruta, incluida la descarga de su chunk. Sin esto,

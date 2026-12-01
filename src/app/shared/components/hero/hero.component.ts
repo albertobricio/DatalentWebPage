@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { BreadcrumbComponent, BreadcrumbItem } from '../breadcrumb/breadcrumb.component';
 import { CtaComponent, CTA_LABELS, CtaVariant } from '../cta/cta.component';
 import { ButtonComponent } from '../button/button.component';
@@ -24,7 +25,7 @@ import { DotsCanvasComponent, DotsVariant } from '../dots-canvas/dots-canvas.com
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [BreadcrumbComponent, CtaComponent, ButtonComponent, DotsCanvasComponent],
+  imports: [RouterLink, BreadcrumbComponent, CtaComponent, ButtonComponent, DotsCanvasComponent],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,6 +38,11 @@ export class HeroComponent {
   readonly secondaryCtaVariant = input<CtaVariant | undefined>(undefined);
   readonly breadcrumbItems = input<BreadcrumbItem[] | undefined>(undefined);
   readonly dotsVariant = input<DotsVariant | undefined>(undefined);
+
+  /** Texto pequeño bajo el botón: qué cuesta y a qué compromete pulsarlo. */
+  readonly note = input<string | undefined>(undefined);
+  /** Enlace de menor peso junto al botón principal. */
+  readonly secondaryLink = input<{ label: string; path: string } | undefined>(undefined);
 
   protected readonly dots = viewChild(DotsCanvasComponent);
 

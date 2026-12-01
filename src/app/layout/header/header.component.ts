@@ -37,7 +37,7 @@ export class HeaderComponent {
   private readonly router = inject(Router);
 
   /**
-   * "Soluciones" es un botón que abre un desplegable, no un enlace, así que
+   * "Servicios" es un botón que abre un desplegable, no un enlace, así que
    * routerLinkActive no puede marcarlo. Sin esto, en cualquier página de
    * /servicios la cabecera no indicaba en qué sección estaba el visitante.
    */

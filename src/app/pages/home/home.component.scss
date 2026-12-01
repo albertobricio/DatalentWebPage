@@ -1,18 +1,70 @@
 @use 'tokens' as *;
 
-// Sprint 4.5: service-grid, service-grid__soon, trust-strip, and
-// cta-banner all moved to src/styles/theme/_content-patterns.scss —
-// identical to what Agentic AI, Compensation & Total Rewards, and AI
-// Governance also needed. See docs/release-notes-v2-sprint-04-5.md.
-
 h2 {
   margin-bottom: var(--space-lg);
 }
 
-.how-we-work__header {
+.home__measure {
   max-width: var(--measure-body);
+
+  // Como div, el hueco bajo la entradilla lo pone él: el margen del párrafo
+  // se anula por ser el último hijo.
+  &:is(div) {
+    margin-bottom: var(--space-xl);
+  }
 }
 
-.how-we-work__trust {
-  margin-top: var(--space-2xl);
+.home__closing {
+  max-width: var(--measure-body);
+  margin: var(--space-xl) 0 0;
+}
+
+// Las tres entradas: cada tarjeta entera es un enlace.
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+}
+
+.entry__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  height: 100%;
+  padding: var(--space-lg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: border-color var(--motion-fast) var(--motion-easing);
+
+  &:hover {
+    border-color: var(--color-signal);
+  }
+}
+
+.entry__symbol {
+  width: 3rem;
+  height: 3rem;
+}
+
+.entry__situation {
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+}
+
+.entry__service {
+  margin-top: auto;
+  color: var(--color-signal);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
 }
