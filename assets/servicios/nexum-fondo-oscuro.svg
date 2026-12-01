@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
+  <title>Nexum</title>
+  <defs><linearGradient id="d" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="186" y2="0"><stop offset="0" stop-color="#7fd6d2"/><stop offset="0.34" stop-color="#7ab6cd"/><stop offset="0.66" stop-color="#7d9dba"/><stop offset="1" stop-color="#8fa9de"/></linearGradient></defs>
+  <g fill="none" stroke="url(#d)"><path d="M 69.7 151.6 A 52 52 0 1 1 121.9 75.6" stroke-width="18"/><path d="M 130.3 48.4 A 52 52 0 1 1 78.1 124.4" stroke-width="18"/></g>
+  <circle cx="100" cy="100" r="11" fill="url(#d)"/>
+</svg>

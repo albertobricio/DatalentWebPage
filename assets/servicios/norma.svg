@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img">
+  <title>Norma</title>
+  <defs><linearGradient id="d" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="186" y2="0"><stop offset="0" stop-color="#2ec9c4"/><stop offset="0.34" stop-color="#2b96b4"/><stop offset="0.66" stop-color="#22608e"/><stop offset="1" stop-color="#1b3f6b"/></linearGradient></defs>
+  <g fill="none" stroke="url(#d)"><path d="M 61.8 73.1 A 92 92 0 0 1 126.9 138.2" stroke-width="18"/><line x1="38" y1="162" x2="38" y2="51" stroke-width="9"/><line x1="38" y1="162" x2="149" y2="162" stroke-width="9"/><circle cx="38" cy="37.5" r="13.5" stroke-width="9"/><circle cx="162.5" cy="162" r="13.5" stroke-width="9"/></g>
+  <circle cx="38" cy="162" r="13" fill="url(#d)"/>
+</svg>
