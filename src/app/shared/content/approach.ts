@@ -1,0 +1,36 @@
+/**
+ * «Nuestro enfoque»: el bloque que comparten la portada y /por-que-datalent.
+ *
+ * La formación de la fundadora es la que ha declarado Gema (1 de diciembre de
+ * 2026). De DAMA se declara formación en fundamentos: no hay certificación
+ * CDMP, así que aquí no puede aparecer ninguna.
+ */
+export const APPROACH = {
+  title: 'El mismo criterio para elegir, formar y ordenar',
+  founder:
+    'Detrás de Datalent Solutions está su fundadora, con formación en Psicología y Recursos Humanos, especializada en People Analytics y Gestión del Talento Digital, y con fundamentos en gobierno y gestión de datos (enfoque DAMA).',
+  lead: 'Cada base tiene un uso concreto:',
+  bases: [
+    { name: 'Psicología', use: 'Evaluar con método y vigilar los sesgos al entrevistar.' },
+    {
+      name: 'Recursos Humanos',
+      use: 'Proponer cosas que una pyme puede sostener con la gente que tiene.',
+    },
+    {
+      name: 'People Analytics',
+      use: 'Mirar los datos antes de opinar, y avisar cuando son pocos para concluir nada.',
+    },
+    {
+      name: 'Enfoque DAMA',
+      use: 'Que cada dato tenga una definición, un responsable y una calidad conocida.',
+    },
+  ],
+  closing:
+    'Quien habla contigo es quien hace el trabajo. No vendemos programas ni sistemas de IA. Si tu caso necesita un perfil técnico o jurídico, te lo decimos al principio.',
+} as const;
+
+/** Cierre de todas las páginas. El texto del bloque de contacto, en corto. */
+export const CONTACT_CLOSING = {
+  title: 'Cuéntanos qué te está costando',
+  text: 'Con dos o tres frases basta. Te responde la persona que haría el trabajo, en menos de 24 horas hábiles. Después, si quieres, hablamos 30 minutos sin coste y sin compromiso.',
+} as const;

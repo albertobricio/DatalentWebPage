@@ -9,18 +9,16 @@ import { BreadcrumbItem } from '../../shared/components/breadcrumb/breadcrumb.co
 import { SeoService } from '../../shared/seo.service';
 
 /**
- * Confianza y cumplimiento (nov. 2026).
+ * Confianza y cumplimiento (nov. 2026; adaptada en dic. 2026 a Nexum, Praxis
+ * y Norma).
  *
- * Para quién es: la persona de compras, legal o TI que revisa a un proveedor
- * antes de que su empresa firme nada. Hasta ahora tenía que reconstruir la
- * respuesta saltando entre el FAQ y cinco páginas de servicio. Las plataformas
- * grandes resuelven esto con un "trust center"; para una firma cuyo producto
- * es la gobernanza, no tenerlo era un hueco de posicionamiento.
+ * Para quién es: quien revisa a un proveedor antes de firmar. En una pyme
+ * suele ser la asesoría o quien lleve compras, legal o informática.
  *
  * REGLA DE CONTENIDO. Esta página no afirma nada nuevo:
  *   · "En cada proyecto" y "Lo que recibes por escrito" repiten lo que ya
- *     dicen SITE_FAQ_ITEMS y las páginas de Gobernanza de IA, Agentic AI y
- *     People Analytics. Si alguna de esas cambia, esta tiene que cambiar.
+ *     dicen shared/content/services.ts y SITE_FAQ_ITEMS. Si cambian, esta
+ *     tiene que cambiar.
  *   · "Esta web" solo recoge hechos comprobables en el código del sitio
  *     (CSP de index.html, fuentes autoalojadas, guion cerrado de Aura,
  *     EmailJS como único destino de connect-src). Ver docs/seguridad.md.
@@ -29,8 +27,6 @@ import { SeoService } from '../../shared/seo.service';
  * por decisión de Gema y la política publicada está pendiente de revisión,
  * ver docs/seguridad.md), nada sobre dónde se aloja el sitio, y ninguna
  * certificación.
- *
- * PENDIENTE: revisión de Gema antes de publicar.
  */
 @Component({
   selector: 'app-trust',
@@ -52,9 +48,9 @@ export class TrustComponent {
     inject(SeoService).set({
       title: 'Confianza y cumplimiento: RGPD y Reglamento de IA | Datalent',
       description:
-        'Cómo tratamos los datos en cada proyecto y en esta web: clasificación de riesgo, supervisión humana, auditoría de sesgo y ningún rastreador de terceros.',
+        'Cómo tratamos los datos en cada proyecto y en esta web: solo los necesarios, revisión humana, aviso si se usa IA y ningún rastreador de terceros.',
       keywords:
-        'cumplimiento RGPD IA recursos humanos, Reglamento Europeo de IA RRHH, supervisión humana IA, auditoría de sesgo selección',
+        'cumplimiento RGPD recursos humanos, Reglamento Europeo de IA RRHH, protección de datos selección de personal',
       path: '/confianza',
       breadcrumbs: this.breadcrumbItems,
       jsonLd: {
@@ -62,7 +58,7 @@ export class TrustComponent {
         '@type': 'WebPage',
         name: 'Confianza y cumplimiento | Datalent Solutions',
         description:
-          'Reglas de gobernanza que Datalent Solutions aplica en cada proyecto de IA para RR. HH. y en su propia web.',
+          'Reglas sobre datos, IA y revisión humana que Datalent Solutions aplica en cada proyecto y en su propia web.',
         about: { '@id': 'https://datalentsolutions.com/#organization' },
       },
     });

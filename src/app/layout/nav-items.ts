@@ -10,10 +10,12 @@
  * against dead/unfinished-looking nav links (docs/website-audit.md's
  * "chatbot button that does nothing" finding).
  */
+import { SERVICES } from '../shared/content/services';
+
 export interface NavChild {
   readonly label: string;
   readonly path?: string;
-  /** Ancla dentro de `path`, p. ej. la tarjeta de una solución en /servicios. */
+  /** Ancla dentro de `path`, p. ej. la tarjeta de un servicio en /servicios. */
   readonly fragment?: string;
 }
 
@@ -32,16 +34,17 @@ export const NAV_ITEMS: readonly NavItem[] = [
     // the hub unreachable from the header. Exposing it as the first child
     // is the conventional fix and needs no change to the dropdown's
     // keyboard/aria behaviour.
-    label: 'Soluciones',
+    label: 'Servicios',
     children: [
-      { label: 'Ver todas las soluciones', path: '/servicios' },
-      { label: 'Datalent Flow', path: '/servicios', fragment: 'flow' },
-      { label: 'Datalent Match', path: '/servicios', fragment: 'match' },
-      { label: 'Datalent Radar', path: '/servicios', fragment: 'radar' },
-      { label: 'Datalent Shield', path: '/servicios', fragment: 'shield' },
+      { label: 'Ver los tres servicios', path: '/servicios' },
+      ...SERVICES.map((service) => ({
+        label: `${service.name}: ${service.subtitle}`,
+        path: '/servicios',
+        fragment: service.id,
+      })),
     ],
   },
-  { label: 'Por qué Datalent', path: '/por-que-datalent' },
+  { label: 'Nuestro enfoque', path: '/por-que-datalent' },
   { label: 'Preguntas frecuentes', path: '/faq' },
   { label: 'Contacto', path: '/contacto' },
-] as const;
+];

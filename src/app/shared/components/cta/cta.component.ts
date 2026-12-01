@@ -8,7 +8,7 @@ import { ButtonComponent } from '../button/button.component';
 export type CtaVariant = 'diagnostico';
 
 export const CTA_LABELS: Record<CtaVariant, string> = {
-  diagnostico: 'Pide tu diagnóstico gratuito (30 min)',
+  diagnostico: 'Cuéntanos tu caso',
 };
 
 /**

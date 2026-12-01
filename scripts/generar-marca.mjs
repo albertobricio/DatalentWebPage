@@ -7,6 +7,10 @@
  *   - assets/favicon-180.png (apple-touch-icon)
  *   - assets/og-image.png    (1200x630, para LinkedIn, Slack y WhatsApp)
  *
+ * Y, a partir de la geometría de <app-service-symbol>, los símbolos de Nexum,
+ * Praxis y Norma como SVG sueltos (assets/servicios), para propuestas,
+ * presentaciones y redes: en color, para fondo oscuro y a una tinta.
+ *
  * Por qué existe este script en vez de haber metido los ficheros a mano: el
  * símbolo actual es una reconstrucción, no el archivo de marca. Cuando llegue
  * el vector real basta con sustituir logo-simbolo.svg y volver a lanzar esto;
@@ -19,6 +23,14 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import puppeteer from 'puppeteer';
+// Node 22.18 o posterior lee el .ts tal cual.
+import {
+  SYMBOL_OFFSETS,
+  SYMBOL_STOPS,
+  SYMBOL_STROKE,
+  SYMBOL_VIEWBOX,
+  SYMBOLS,
+} from '../src/app/shared/components/service-symbol/service-symbol.geometry.ts';
 
 const RAIZ = process.cwd();
 const SVG = join(RAIZ, 'src/assets/logo-simbolo.svg');
@@ -29,6 +41,45 @@ const TINTA = '#1a1815';
 const PIZARRA = '#5e594e';
 
 const simbolo = await readFile(SVG, 'utf8');
+
+// -------------------------------------------------- símbolos de servicio
+function simboloServicio(figura, titulo, paradas) {
+  const pintura = paradas ? 'url(#d)' : TINTA;
+  const degradado = paradas
+    ? `  <defs><linearGradient id="d" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="186" y2="0">${paradas
+        .map((c, i) => `<stop offset="${SYMBOL_OFFSETS[i]}" stop-color="${c}"/>`)
+        .join('')}</linearGradient></defs>\n`
+    : '';
+  const trazos = [
+    ...figura.arcs.map((d) => `<path d="${d}" stroke-width="${SYMBOL_STROKE.arc}"/>`),
+    ...figura.axes.map(
+      ([x1, y1, x2, y2]) =>
+        `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${SYMBOL_STROKE.axis}"/>`,
+    ),
+    ...figura.rings.map(
+      ([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" stroke-width="${SYMBOL_STROKE.axis}"/>`,
+    ),
+  ];
+  const puntos = figura.dots.map(([x, y, r]) => `  <circle cx="${x}" cy="${y}" r="${r}" fill="${pintura}"/>`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${SYMBOL_VIEWBOX}" role="img">
+  <title>${titulo}</title>
+${degradado}  <g fill="none" stroke="${pintura}">${trazos.join('')}</g>
+${puntos.join('\n')}
+</svg>
+`;
+}
+
+const SERVICIOS = join(ASSETS, 'servicios');
+await mkdir(SERVICIOS, { recursive: true });
+for (const [id, figura] of Object.entries(SYMBOLS)) {
+  const titulo = id[0].toUpperCase() + id.slice(1);
+  await writeFile(join(SERVICIOS, `${id}.svg`), simboloServicio(figura, titulo, SYMBOL_STOPS.light));
+  await writeFile(
+    join(SERVICIOS, `${id}-fondo-oscuro.svg`),
+    simboloServicio(figura, titulo, SYMBOL_STOPS.dark),
+  );
+  await writeFile(join(SERVICIOS, `${id}-una-tinta.svg`), simboloServicio(figura, titulo, null));
+}
 
 const navegador = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] });
 
@@ -96,7 +147,7 @@ const og = await aPng(
          Datalent Solutions
        </div>
        <div style="font-size:34px;color:${PIZARRA};margin-top:14px;max-width:900px;line-height:1.35">
-         Agentic AI para RR.&nbsp;HH., diseñada y gobernada en Europa
+         Selección, formación y datos de RR.&nbsp;HH. en orden para pymes
        </div>
      </div>
    </div>`,

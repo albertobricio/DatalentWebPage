@@ -1,15 +1,30 @@
 <article>
   <app-hero
-    eyebrow="IA para la gestión de personas en pymes"
-    title="Automatizamos las tareas de personal de tu empresa; las decisiones las sigues tomando tú."
-    description="Selección, papeleo laboral y seguimiento de la plantilla con IA supervisada por personas. No necesitas departamento de RR. HH."
+    eyebrow="Gestión de personas para pymes"
+    title="Contrata con criterio, forma a tu equipo y ten tus datos en orden"
+    description="Ayudamos a pymes con la selección de personal, la formación práctica y el cumplimiento en recursos humanos. Son tres servicios que puedes contratar por separado, aunque no tengas departamento de RR. HH."
+    note="30 minutos, sin coste. Si no podemos ayudarte, te lo decimos."
     ctaVariant="diagnostico"
+    [secondaryLink]="{ label: 'Ver los tres servicios', path: '/servicios' }"
     dotsVariant="field"
   />
 
   <app-section background="secondary">
     <div class="container">
-      <app-pillar-proof-block />
+      <h2>¿Por dónde empezar?</h2>
+      <ul class="entry" role="list">
+        @for (service of services; track service.id) {
+          <li>
+            <a class="entry__link symbol-trigger" routerLink="/servicios" [fragment]="service.id">
+              <app-service-symbol class="entry__symbol" [service]="service.id" />
+              <span class="entry__situation">«{{ service.situation }}»</span>
+              <span class="entry__service">
+                {{ service.name }}: {{ service.subtitle }} <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
     </div>
   </app-section>
 
@@ -21,37 +36,33 @@
 
   <app-section>
     <div class="container">
-      <div class="how-we-work__header">
-        <h2>Cómo trabajamos</h2>
-        <p class="section-intro">
-          <strong>Primero el criterio, después la tecnología.</strong> No te vendemos un
-          programa para que lo configures solo ni te entregamos un informe y desaparecemos:
-          diseñamos, ponemos en marcha y seguimos respondiendo de lo que construimos.
-        </p>
+      <div class="home__measure">
+        <h2>{{ together.title }}</h2>
+        <p class="section-intro">{{ together.intro }}</p>
       </div>
-
       <app-timeline [steps]="steps" />
+      <p class="home__closing">{{ together.closing }}</p>
+    </div>
+  </app-section>
 
-      <div class="trust-strip how-we-work__trust">
-        <app-trust-card>
-          Cada agente opera con límites de autonomía documentados y un punto de control
-          humano. Nunca decisiones automatizadas sin supervisión.
-        </app-trust-card>
-        <app-trust-card>
-          Datos alojados y gobernados bajo marco europeo: RGPD y Reglamento (UE) 2024/1689
-          de IA.
-        </app-trust-card>
+  <app-section background="secondary">
+    <div class="container">
+      <div class="home__measure">
+        <h2>{{ approach.title }}</h2>
+        <p class="section-intro">{{ approach.founder }} {{ approach.lead }}</p>
       </div>
+      <app-approach-block />
+      <p class="home__measure">{{ approach.closing }}</p>
+      <a class="text-link" routerLink="/por-que-datalent">
+        Ver nuestro enfoque <span aria-hidden="true">→</span>
+      </a>
     </div>
   </app-section>
 
   <app-section background="inverse">
     <div class="container cta-banner">
-      <h2>Empieza por un diagnóstico gratuito</h2>
-      <p>
-        Una conversación de 30 minutos sobre tu caso. Te decimos si podemos ayudarte y
-        por dónde empezar, también si la respuesta es que no.
-      </p>
+      <h2>{{ closing.title }}</h2>
+      <p>{{ closing.text }}</p>
       <div class="cta-banner__actions">
         <app-cta variant="diagnostico" />
       </div>

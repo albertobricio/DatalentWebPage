@@ -54,7 +54,7 @@ export class FaqComponent {
     this.seo.set({
       title: 'Preguntas frecuentes | Datalent Solutions',
       description:
-        'Respuestas sobre autonomía de los agentes, supervisión humana, residencia de datos, auditoría de sesgo, equidad retributiva, precios y cómo empezar.',
+        'Respuestas para pymes sobre selección, formación, transparencia retributiva, uso de IA en RR. HH., protección de datos, precios y cómo empezar.',
       path: '/faq',
       breadcrumbs: this.breadcrumbItems,
       faq: this.items,

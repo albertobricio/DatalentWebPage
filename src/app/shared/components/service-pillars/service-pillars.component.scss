@@ -28,14 +28,11 @@
   list-style: none;
 
   @media (min-width: 48rem) {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 .pillar {
-  // El menú y el pie enlazan a /servicios#<solución>: sin este margen la
-  // cabecera fija tapaba el principio de la tarjeta.
-  scroll-margin-top: 6rem;
   display: flex;
   flex-direction: column;
   border: var(--border-width) solid var(--border-color-inverse);
@@ -44,20 +41,22 @@
   overflow: hidden;
   transition: border-color var(--motion-default) var(--motion-easing);
 
-  // Colores que lee el canvas. Tokens, no valores: colors.scss es la única
-  // fuente de color.
-  --dots-base: var(--color-mist);
-  --dots-accent: var(--color-signal-on-dark);
-
   &:hover,
   &:focus-within {
     border-color: var(--color-control-border-dark);
   }
 }
 
-.pillar__canvas {
-  height: 11rem;
+.pillar__panel {
+  display: grid;
+  place-items: center;
+  height: 12rem;
   border-bottom: var(--border-width) solid var(--border-color-inverse);
+}
+
+.pillar__symbol {
+  width: 8rem;
+  height: 8rem;
 }
 
 .pillar__body {
@@ -66,16 +65,6 @@
   flex-grow: 1;
   gap: var(--space-sm);
   padding: var(--space-lg);
-}
-
-.pillar__engine {
-  margin: 0;
-  color: var(--color-signal-on-dark);
-  font-size: var(--font-size-label);
-  font-weight: var(--font-weight-label);
-  line-height: var(--line-height-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .pillar__name {
@@ -94,15 +83,6 @@
   color: var(--text-muted-on-dark);
   line-height: var(--line-height-body);
   flex-grow: 1;
-}
-
-.pillar__governance {
-  margin: var(--space-xs) 0 0;
-  padding-top: var(--space-sm);
-  border-top: var(--border-width) solid var(--border-color-inverse);
-  color: var(--text-muted-on-dark);
-  font-size: var(--font-size-body-sm);
-  line-height: var(--line-height-body-sm);
 }
 
 .pillar__links {
@@ -144,19 +124,5 @@
     background-color: var(--color-border-dark);
     color: var(--text-inverse);
     text-decoration: none;
-  }
-}
-
-.pillar__related {
-  margin: 0;
-  color: var(--text-muted-on-dark);
-  font-size: var(--font-size-body-sm);
-
-  a {
-    color: var(--color-signal-on-dark);
-
-    &:hover {
-      color: var(--color-signal-on-dark-hover);
-    }
   }
 }

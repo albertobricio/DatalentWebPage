@@ -40,6 +40,8 @@
 
 .hero__title {
   margin-bottom: var(--space-md);
+  // Reparte las líneas: sin esto el titular dejaba una sola palabra en la última.
+  text-wrap: balance;
 }
 
 .hero__description {
@@ -53,7 +55,27 @@
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-md);
+}
+
+.hero__note {
+  margin: var(--space-md) 0 0;
+  color: var(--color-slate);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.hero__link {
+  padding-block: var(--space-sm);
+  color: var(--color-signal);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 // Panel de puntos. En móvil se oculta: ocuparía una pantalla entera antes del

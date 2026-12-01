@@ -1,27 +1,18 @@
 # Datalent Solutions
 
-> Consultora boutique de RR. HH. con sede en Tarancón (Cuenca, España). Diseña, despliega y gobierna agentes de IA y sistemas analíticos para la función de RR. HH., con límites de autonomía documentados, supervisión humana en las decisiones que afectan a personas y gobernanza de datos bajo el RGPD y el Reglamento (UE) 2024/1689 de IA.
+> Consultora de gestión de personas para pymes, con sede en Tarancón (Cuenca, España). Ofrece tres servicios que se pueden contratar por separado: selección de personal (Nexum), formación aplicada (Praxis) y orden de datos, IA y cumplimiento en RR. HH. (Norma). La dirige y atiende una sola profesional, con formación en Psicología y Recursos Humanos, especializada en People Analytics y Gestión del Talento Digital, y con fundamentos en gobierno y gestión de datos (enfoque DAMA).
 
-Datalent trabaja en modelo advisory-led: no vende una plataforma SaaS autoconfigurable. Atiende en español e inglés.
-
-## Soluciones
-
-- Datalent Flow (HR FlowEngine): flujos de trabajo agénticos para trámites, consultas internas, onboarding y operaciones de RR. HH., con human-in-the-loop. Ver Agentic AI para RR. HH.
-- Datalent Match (TalentScope): reclutamiento agéntico (atracción, cribado y evaluaciones conversacionales) con auditoría de sesgo; alto riesgo según el Anexo III del Reglamento de IA, con decisión final siempre humana.
-- Datalent Radar (PeopleRadar): People Analytics, equidad retributiva y simulación de escenarios de plantilla (Workforce Intelligence).
-- Datalent Shield (EthicShield): clasificación de riesgo, auditoría ética y adecuación legal de sistemas de IA de RR. HH. al Reglamento (UE) 2024/1689 y al RGPD.
+Datalent no vende programas ni sistemas de IA, y no presta asesoría jurídica ni laboral. Atiende en español e inglés.
 
 ## Servicios
 
-- [Agentic AI para RR. HH.](https://datalentsolutions.com/servicios/agentic-ai-rrhh): revisión de viabilidad y diseño de agentes de IA para flujos de RR. HH. (cribado, reporting, soporte interno) con límites de autonomía y punto de control humano.
-- [People Analytics](https://datalentsolutions.com/servicios/people-analytics): diagnósticos de cultura, compromiso, rotación y equidad de procesos, con metodología y linaje de datos visibles.
-- [Compensación y Total Rewards](https://datalentsolutions.com/servicios/compensacion-total-rewards): auditorías de equidad retributiva, benchmarking salarial y diseño de Total Rewards, con la Directiva (UE) 2023/970 como marco.
-- [Gobernanza de IA](https://datalentsolutions.com/servicios/gobernanza-ia): clasificación de riesgo de sistemas de IA de RR. HH. según el Reglamento Europeo de IA, diseño de supervisión humana y auditoría de sesgo.
-- [Workforce Intelligence](https://datalentsolutions.com/servicios/workforce-intelligence): planificación de plantilla basada en escenarios, siempre con al menos dos escenarios por decisión.
+- [Nexum](https://datalentsolutions.com/servicios#nexum): selección de personal con criterio. Definición del puesto, oferta con retribución inicial y convenio, entrevistas estructuradas con base en psicología y un informe por finalista. Si se usa IA para filtrar o evaluar candidaturas (alto riesgo según el anexo III, punto 4, del Reglamento (UE) 2024/1689, con obligaciones aplicables desde el 2 de diciembre de 2027), se avisa antes y una persona revisa cada caso.
+- [Praxis](https://datalentsolutions.com/servicios#praxis): formación aplicada en personas, datos e IA para equipos sin perfil técnico, con datos ficticios o anonimizados.
+- [Norma](https://datalentsolutions.com/servicios#norma): orden de los datos de personal, transparencia retributiva (registro retributivo, criterios salariales, respuesta a solicitudes) y pauta de uso de IA en RR. HH. No sustituye a la asesoría laboral ni al delegado de protección de datos.
 
 ## Empresa
 
-- [Por qué Datalent](https://datalentsolutions.com/por-que-datalent): pilares y posicionamiento.
-- [Confianza y cumplimiento](https://datalentsolutions.com/confianza): reglas de gobernanza que se aplican en cada proyecto (clasificación de riesgo, supervisión humana, auditoría de sesgo, trazabilidad) y qué documentación se entrega.
+- [Nuestro enfoque](https://datalentsolutions.com/por-que-datalent): desde dónde se trabaja y qué no se hace.
+- [Confianza y cumplimiento](https://datalentsolutions.com/confianza): cómo se tratan los datos en cada proyecto y en la web.
 - [Preguntas frecuentes](https://datalentsolutions.com/faq)
 - [Contacto](https://datalentsolutions.com/contacto)

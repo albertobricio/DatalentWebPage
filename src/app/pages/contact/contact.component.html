@@ -2,11 +2,11 @@
   <div class="container">
     <div class="contact__layout">
       <div class="contact__intro">
-        <h1>Hablemos de tu reto</h1>
+        <h1>Cuéntanos qué te está costando</h1>
         <p class="contact__promise">
-          Cuéntanos qué necesitas. Recibes respuesta directa de quien llevaría el
-          proyecto, en menos de 24 horas hábiles. No es una reserva de calendario
-          automática, es una respuesta real de una persona real.
+          Con dos o tres frases basta: qué pasa, desde cuándo y qué te gustaría resolver.
+          Te responde la persona que haría el trabajo, en menos de 24 horas hábiles.
+          Después, si quieres, hablamos 30 minutos sin coste y sin compromiso.
         </p>
 
         @if (contextLabel(); as label) {
@@ -32,8 +32,8 @@
         <div #confirmation class="contact-done" tabindex="-1" role="status">
           <h2>Solicitud recibida</h2>
           <p>
-            Gracias. Te responderá directamente la persona que llevaría tu proyecto, en
-            menos de 24 horas hábiles.
+            Gracias. Te responderá la persona que haría el trabajo, en menos de 24 horas
+            hábiles.
           </p>
           <p>
             Si no ves nuestra respuesta, revisa la carpeta de correo no deseado o
@@ -44,7 +44,7 @@
               Ver preguntas frecuentes <span aria-hidden="true">→</span>
             </a>
             <a class="text-link" routerLink="/servicios">
-              Ver las soluciones <span aria-hidden="true">→</span>
+              Ver los servicios <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
@@ -149,7 +149,7 @@
 
           <div class="form-field">
             <label for="servicio">
-              ¿En qué te podemos ayudar?
+              ¿Sobre qué quieres hablar?
               <span class="visually-hidden">(obligatorio)</span>
             </label>
             <select id="servicio" formControlName="servicio" required>
@@ -161,7 +161,7 @@
 
           <div class="form-field">
             <label for="mensaje">
-              ¿Cuál es tu reto?
+              ¿Qué te está costando?
               <span class="visually-hidden">(obligatorio)</span>
             </label>
             <textarea
@@ -179,11 +179,11 @@
             ></textarea>
             @if (form.controls.mensaje.invalid && form.controls.mensaje.touched) {
               <p id="mensaje-error" class="form-field__error">
-                Cuéntanos brevemente tu reto (máx. {{ limits.mensaje }} caracteres).
+                Cuéntanos brevemente qué te está costando (máx. {{ limits.mensaje }} caracteres).
               </p>
             } @else {
               <p id="mensaje-ayuda" class="form-field__hint">
-                Con dos o tres frases basta. No incluyas datos personales de tu plantilla.
+                No incluyas datos personales de tu plantilla ni de candidaturas.
               </p>
             }
           </div>
@@ -237,7 +237,7 @@
           </div>
 
           <app-button type="submit" [disabled]="submitting()">
-            {{ submitting() ? 'Enviando…' : 'Enviar solicitud' }}
+            {{ submitting() ? 'Enviando…' : 'Enviar y hablar' }}
           </app-button>
 
           @if (errorMessage(); as message) {
@@ -259,16 +259,15 @@
           <ol class="contact__steps">
             <li>
               <strong>Te respondemos en menos de 24 horas hábiles.</strong>
-              Escribe quien llevaría tu proyecto.
+              Escribe quien haría el trabajo.
             </li>
             <li>
-              <strong>Hacemos un diagnóstico gratuito de unos 30 minutos.</strong>
+              <strong>Si quieres, hablamos 30 minutos sin coste.</strong>
               Sobre un caso concreto de tu empresa.
             </li>
             <li>
               <strong>Te decimos por dónde empezar.</strong>
-              O que no hay encaje, si es lo que vemos. No sales con una propuesta
-              cerrada ni con un compromiso.
+              O que no podemos ayudarte, si es lo que vemos. No te compromete a nada.
             </li>
           </ol>
         </div>
@@ -284,7 +283,7 @@
           <p class="contact__alt-lead">Si prefieres otra vía:</p>
           <ul class="contact__alt-list">
             <li>
-              Escríbenos a <a [href]="'mailto:' + contactEmail">{{ contactEmail }}</a>
+              Prefiero escribir un correo: <a [href]="'mailto:' + contactEmail">{{ contactEmail }}</a>
             </li>
             <li>
               Consulta las <a routerLink="/faq">preguntas frecuentes</a>

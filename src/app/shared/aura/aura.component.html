@@ -102,6 +102,7 @@
               class="aura__accion"
               [class.aura__accion--secundaria]="!primera"
               [routerLink]="accion.path"
+              [fragment]="accion.fragment"
               [queryParams]="paramsDe(accion)"
               (click)="alNavegar()"
             >

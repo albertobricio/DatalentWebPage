@@ -1,0 +1,45 @@
+<svg class="symbol" [attr.viewBox]="viewBox" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient [id]="gradId" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="186" y2="0">
+      @for (stop of stops(); track stop.offset) {
+        <stop [attr.offset]="stop.offset" [attr.stop-color]="stop.color" />
+      }
+    </linearGradient>
+  </defs>
+
+  <g [attr.stroke]="paint" fill="none">
+    @for (d of shape().arcs; track d) {
+      <path class="symbol__line" pathLength="1" [attr.d]="d" [attr.stroke-width]="stroke.arc" />
+    }
+    @for (axis of shape().axes; track $index) {
+      <line
+        class="symbol__line"
+        pathLength="1"
+        [attr.x1]="axis[0]"
+        [attr.y1]="axis[1]"
+        [attr.x2]="axis[2]"
+        [attr.y2]="axis[3]"
+        [attr.stroke-width]="stroke.axis"
+      />
+    }
+    @for (ring of shape().rings; track $index) {
+      <circle
+        class="symbol__point"
+        [attr.cx]="ring[0]"
+        [attr.cy]="ring[1]"
+        [attr.r]="ring[2]"
+        [attr.stroke-width]="stroke.axis"
+      />
+    }
+  </g>
+
+  @for (dot of shape().dots; track $index) {
+    <circle
+      class="symbol__point"
+      [attr.cx]="dot[0]"
+      [attr.cy]="dot[1]"
+      [attr.r]="dot[2]"
+      [attr.fill]="paint"
+    />
+  }
+</svg>

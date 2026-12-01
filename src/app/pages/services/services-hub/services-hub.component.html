@@ -1,82 +1,37 @@
-<article>
+<div>
   <app-hero
-    eyebrow="Soluciones"
-    title="Cuatro soluciones que funcionan como un solo sistema"
-    description="Cada solución tiene un punto de entrada acotado y de alcance cerrado, para que puedas evaluar el trabajo antes de comprometerte a nada mayor. Y todas comparten el mismo estándar: ningún sistema entra en producción sin un límite de autonomía documentado y un punto de control humano."
+    eyebrow="Servicios"
+    title="Tres servicios para gestionar mejor a las personas de tu empresa"
+    description="Cada uno resuelve una parte del problema. Empieza por el que te haga falta ahora."
+    note="30 minutos, sin coste. Si no podemos ayudarte, te lo decimos."
     ctaVariant="diagnostico"
     [breadcrumbItems]="breadcrumbItems"
   />
 
-  <app-section>
-    <div class="container container--prose">
-      <h2>¿Software o servicio?</h2>
-      <p class="section-intro">
-        Servicio. Datalent es <strong>consultoría que usa tecnología propia donde aporta</strong>: no
-        vendemos una plataforma que configuras en solitario, ni entregamos un informe y
-        desaparecemos.
-      </p>
-      <p>
-        Diseñamos, desplegamos y gobernamos agentes de IA y sistemas analíticos para la
-        función de RR. HH. de cada cliente, y seguimos siendo responsables de la
-        gobernanza de lo que construimos. Si ya operas una plataforma (Workday, SAP
-        SuccessFactors, Visier) no pedimos sustituirla: trabajamos sobre ella como capa
-        independiente de validación de metodología y gobernanza.
-      </p>
-    </div>
-  </app-section>
-
-  <app-section background="inverse">
-    <div class="container">
-      <app-service-pillars heading="Las cuatro soluciones" />
-    </div>
-  </app-section>
-
-  <app-section>
-    <div class="container">
-      <h2>Dos combinaciones que vendemos como paquete</h2>
-      <p class="section-intro">
-        Porque la integración entre prácticas es la diferencia, no un extra: estas dos
-        combinaciones existen como paquetes con nombre propio, no como líneas sueltas
-        de presupuesto.
-      </p>
-      <div class="card-grid--2">
-        <app-card>
-          <app-badge>Datalent Flow + Datalent Shield</app-badge>
-          <h3>Compliant Launch</h3>
-          <p>
-            Para desplegar tu primer sistema agéntico con la gobernanza incorporada desde
-            el primer día, y no añadida después de que Legal ponga una objeción.
-          </p>
-          <a class="text-link" routerLink="/servicios/agentic-ai-rrhh">
-            Empezar por Datalent Flow <span aria-hidden="true">→</span>
-          </a>
-        </app-card>
-        <app-card>
-          <app-badge>Datalent Radar: analítica + retribución</app-badge>
-          <h3>Evidence-Based Talent</h3>
-          <p>
-            Para tener un único sistema coherente de decisión sobre talento (analítica,
-            retribución y recompensa total) en lugar de tres proveedores distintos que no
-            se hablan entre sí.
-          </p>
-          <a class="text-link" routerLink="/servicios/people-analytics">
-            Empezar por Datalent Radar <span aria-hidden="true">→</span>
-          </a>
-        </app-card>
+  @for (service of services; track service.id; let even = $even) {
+    <app-section [background]="even ? 'secondary' : 'primary'">
+      <div class="container">
+        <app-service-sheet [service]="service" />
       </div>
+    </app-section>
+  }
+
+  <app-section>
+    <div class="container">
+      <h2>{{ together.title }}</h2>
+      <p class="section-intro">{{ together.intro }}</p>
+      <app-timeline [steps]="steps" />
+      <p class="hub__closing">{{ together.closing }}</p>
     </div>
   </app-section>
 
   <app-section background="inverse">
     <div class="container cta-banner">
-      <h2>¿No sabes cuál necesitas? Esa es justo la primera conversación</h2>
-      <p>
-        En un diagnóstico gratuito de 30 minutos vemos tu caso y te decimos por qué
-        solución empezar, o si ninguna encaja.
-      </p>
+      <h2>{{ closing.title }}</h2>
+      <p>{{ closing.text }}</p>
       <div class="cta-banner__actions">
         <app-cta variant="diagnostico" />
       </div>
     </div>
   </app-section>
-</article>
+</div>
