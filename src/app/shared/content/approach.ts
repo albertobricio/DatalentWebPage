@@ -32,5 +32,5 @@ export const APPROACH = {
 /** Cierre de todas las páginas. El texto del bloque de contacto, en corto. */
 export const CONTACT_CLOSING = {
   title: 'Cuéntanos qué te está costando',
-  text: 'Con dos o tres frases basta. Te responde la persona que haría el trabajo, en menos de 24 horas hábiles. Después, si quieres, hablamos 30 minutos sin coste y sin compromiso.',
+  text: 'Te respondemos en menos de 24 horas.',
 } as const;

@@ -27,7 +27,6 @@ const PRACTICES: readonly FooterLink[] = [
 
 const COMPANY_LINKS: readonly FooterLink[] = [
   { label: 'Nuestro enfoque', path: '/por-que-datalent' },
-  { label: 'Confianza y cumplimiento', path: '/confianza' },
   { label: 'Preguntas frecuentes', path: '/faq' },
   { label: 'Contacto', path: '/contacto' },
 ];
@@ -49,7 +48,8 @@ export class FooterComponent {
   protected readonly practices = PRACTICES;
   protected readonly companyLinks = COMPANY_LINKS;
   protected readonly legalLinks = LEGAL_LINKS;
-  protected readonly currentYear = new Date().getFullYear();
+  /** Desde dic. 2026 el pie dice 2027. A partir de 2028 sigue el año en curso. */
+  protected readonly currentYear = Math.max(2027, new Date().getFullYear());
 
   private readonly consent = inject(CookieConsentService);
 
