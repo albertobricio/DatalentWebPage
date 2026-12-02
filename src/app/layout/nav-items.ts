@@ -44,6 +44,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
       })),
     ],
   },
+  { label: 'Ofertas', path: '/ofertas' },
   { label: 'Nuestro enfoque', path: '/por-que-datalent' },
   { label: 'Preguntas frecuentes', path: '/faq' },
   { label: 'Contacto', path: '/contacto' },

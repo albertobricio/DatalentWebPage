@@ -60,11 +60,13 @@ jobs:
       # cambian allí (una ruta nueva, por ejemplo), tienen que cambiar aquí.
       - name: Verificar el build
         run: |
+          # 13 páginas fijas más una por oferta (src/app/shared/content/offers.ts).
+          expected=$(node --no-warnings --input-type=module -e "import { OFFERS } from './src/app/shared/content/offers.ts'; console.log(13 + OFFERS.length)")
           count=$(find dist/datalent-web-page -name index.html | wc -l)
-          echo "index.html encontrados: $count"
+          echo "index.html encontrados: $count (se esperaban $expected)"
           find dist/datalent-web-page -name index.html | sort
-          if [ "$count" -ne 12 ]; then
-            echo "::error::Se esperaban 12 rutas prerenderizadas y hay $count."
+          if [ "$count" -ne "$expected" ]; then
+            echo "::error::Se esperaban $expected rutas prerenderizadas y hay $count."
             exit 1
           fi
           if ! grep -q 'name="robots" content="noindex' dist/datalent-web-page/404.html; then

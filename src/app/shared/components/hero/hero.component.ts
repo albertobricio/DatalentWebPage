@@ -35,6 +35,11 @@ export class HeroComponent {
   readonly title = input.required<string>();
   readonly description = input.required<string>();
   readonly ctaVariant = input<CtaVariant>('diagnostico');
+  /**
+   * El botón principal se dirige a empresas. En /ofertas quien lee busca
+   * empleo, y ese botón lo mandaría a un formulario que no es para él.
+   */
+  readonly withCta = input(true);
   readonly secondaryCtaVariant = input<CtaVariant | undefined>(undefined);
   readonly breadcrumbItems = input<BreadcrumbItem[] | undefined>(undefined);
   readonly dotsVariant = input<DotsVariant | undefined>(undefined);
