@@ -63,15 +63,17 @@ jobs:
         run: npm run build:prod
 
       # El prerender escribe una carpeta por ruta, así que aquí deben existir
-      # 12 index.html. Si el build no prerenderiza, el deploy sube un cascarón
+      # 13 index.html más uno por oferta. Si el build no prerenderiza, el deploy sube un cascarón
       # vacío sin que nadie se entere; esto lo convierte en un fallo ruidoso.
-      - name: Verificar que el prerender ha producido las 12 rutas
+      - name: Verificar que el prerender ha producido todas las rutas
         run: |
+          # 13 páginas fijas más una por oferta (src/app/shared/content/offers.ts).
+          expected=$(node --no-warnings --input-type=module -e "import { OFFERS } from './src/app/shared/content/offers.ts'; console.log(13 + OFFERS.length)")
           count=$(find dist/datalent-web-page -name index.html | wc -l)
-          echo "index.html encontrados: $count"
+          echo "index.html encontrados: $count (se esperaban $expected)"
           find dist/datalent-web-page -name index.html | sort
-          if [ "$count" -ne 12 ]; then
-            echo "::error::Se esperaban 12 rutas prerenderizadas y hay $count."
+          if [ "$count" -ne "$expected" ]; then
+            echo "::error::Se esperaban $expected rutas prerenderizadas y hay $count."
             exit 1
           fi
           # 404.html es lo que GitHub Pages sirve ante una URL que no existe.

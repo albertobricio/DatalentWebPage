@@ -36,6 +36,16 @@ const routes: Routes = [
   { path: 'servicios/agentic-ai-rrhh', pathMatch: 'full', redirectTo: '/servicios' },
   { path: 'servicios/workforce-intelligence', pathMatch: 'full', redirectTo: '/servicios' },
   {
+    path: 'ofertas',
+    loadComponent: () =>
+      import('./pages/offers/offers-list/offers-list.component').then((m) => m.OffersListComponent),
+  },
+  {
+    path: 'ofertas/:id',
+    loadComponent: () =>
+      import('./pages/offers/offer-detail/offer-detail.component').then((m) => m.OfferDetailComponent),
+  },
+  {
     path: 'por-que-datalent',
     loadComponent: () =>
       import('./pages/why-datalent/why-datalent.component').then((m) => m.WhyDatalentComponent),

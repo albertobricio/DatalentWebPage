@@ -30,6 +30,9 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, extname, dirname } from 'node:path';
 import puppeteer from 'puppeteer';
+// Node 22.18 o posterior lee el .ts tal cual (también en GitHub Actions, que
+// usa la última 22). Es el mismo archivo que pinta /ofertas.
+import { OFFERS, isOpen } from './src/app/shared/content/offers.ts';
 
 const DIST = 'dist/datalent-web-page';
 const PORT = 4321;
@@ -47,6 +50,9 @@ const ROUTES = [
   '/por-que-datalent',
   '/confianza',
   '/contacto',
+  '/ofertas',
+  // Una página por oferta, salga o no en el sitemap (ver más abajo).
+  ...OFFERS.map((offer) => `/ofertas/${offer.id}`),
   // Páginas retiradas en dic. 2026: el router las redirige a /servicios. Se
   // prerenderizan por lo mismo que /home.
   '/servicios/gobernanza-ia',
@@ -235,7 +241,10 @@ console.log(`\nPrerendered ${ROUTES.length} routes + ${NOT_FOUND.out} into ${DIS
  */
 const ORIGIN = 'https://datalentsolutions.com';
 const hoy = new Date().toISOString().slice(0, 10);
-const enSitemap = ROUTES.filter((r) => !REDIRIGIDAS.has(r));
+// Una oferta cerrada conserva su página, para quien llegue desde un enlace
+// antiguo, pero deja de anunciarse.
+const cerradas = new Set(OFFERS.filter((offer) => !isOpen(offer, hoy)).map((offer) => `/ofertas/${offer.id}`));
+const enSitemap = ROUTES.filter((r) => !REDIRIGIDAS.has(r) && !cerradas.has(r));
 
 const sitemap =
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
@@ -246,4 +255,6 @@ const sitemap =
   '\n</urlset>\n';
 
 await writeFile(join(DIST, 'sitemap.xml'), sitemap, 'utf8');
-console.log(`Sitemap con ${enSitemap.length} URLs (${REDIRIGIDAS.size} redirigidas excluidas) en ${DIST}/sitemap.xml`);
+console.log(
+  `Sitemap con ${enSitemap.length} URLs (${REDIRIGIDAS.size} redirigidas y ${cerradas.size} ofertas cerradas excluidas) en ${DIST}/sitemap.xml`,
+);

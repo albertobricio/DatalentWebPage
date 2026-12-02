@@ -21,7 +21,9 @@
       <h1 class="hero__title">{{ title() }}</h1>
       <p class="hero__description">{{ description() }}</p>
       <div class="hero__actions">
-        <app-cta [variant]="ctaVariant()" />
+        @if (withCta()) {
+          <app-cta [variant]="ctaVariant()" />
+        }
         @if (secondaryCtaVariant(); as variant) {
           <app-button variant="ghost" routerLink="/contacto" [queryParams]="secondaryCtaQueryParams()">
             {{ secondaryCtaLabel() }}

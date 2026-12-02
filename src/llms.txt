@@ -13,6 +13,7 @@ Datalent no vende programas ni sistemas de IA, y no presta asesoría jurídica n
 ## Empresa
 
 - [Nuestro enfoque](https://datalentsolutions.com/por-que-datalent): desde dónde se trabaja y qué no se hace.
+- [Ofertas de empleo](https://datalentsolutions.com/ofertas): procesos de selección abiertos en empresas clientes, cada uno con sueldo, convenio y criterios de valoración. La inscripción se hace en el portal que indica cada oferta.
 - [Confianza y cumplimiento](https://datalentsolutions.com/confianza): cómo se tratan los datos en cada proyecto y en la web.
 - [Preguntas frecuentes](https://datalentsolutions.com/faq)
 - [Contacto](https://datalentsolutions.com/contacto)

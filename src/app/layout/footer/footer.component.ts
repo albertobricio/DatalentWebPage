@@ -26,6 +26,7 @@ const PRACTICES: readonly FooterLink[] = [
 ];
 
 const COMPANY_LINKS: readonly FooterLink[] = [
+  { label: 'Ofertas de empleo', path: '/ofertas' },
   { label: 'Nuestro enfoque', path: '/por-que-datalent' },
   { label: 'Preguntas frecuentes', path: '/faq' },
   { label: 'Contacto', path: '/contacto' },

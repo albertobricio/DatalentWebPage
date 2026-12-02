@@ -1,0 +1,112 @@
+<article>
+  @if (offer(); as offer) {
+    <div class="container">
+      <header class="offer__header">
+        <app-breadcrumb class="offer__breadcrumb" [items]="breadcrumbItems()" />
+        <p class="offer__eyebrow">Oferta de empleo</p>
+        <h1 class="offer__title">{{ offer.title }}</h1>
+        <p class="offer__employer">{{ offer.employer.name ?? offer.employer.about }}</p>
+        @if (offer.employer.name) {
+          <p class="offer__about">{{ offer.employer.about }}</p>
+        }
+        <p class="offer__summary">{{ offer.summary }}</p>
+
+        <dl class="offer__facts">
+          <div>
+            <dt>Sueldo</dt>
+            <dd>
+              {{ salary(offer.salary) }}
+              @if (offer.salary.note) {
+                <span class="offer__note">{{ offer.salary.note }}</span>
+              }
+            </dd>
+          </div>
+          <div>
+            <dt>Convenio</dt>
+            <dd>{{ offer.agreement }}</dd>
+          </div>
+          <div>
+            <dt>Lugar</dt>
+            <dd>{{ place(offer) }}. {{ workplace(offer) }}</dd>
+          </div>
+          <div>
+            <dt>Jornada y contrato</dt>
+            <dd>{{ schedule(offer) }}. {{ contract(offer) }}</dd>
+          </div>
+          <div>
+            <dt>Inscripción</dt>
+            <dd>Hasta el {{ date(offer.closes) }}</dd>
+          </div>
+        </dl>
+
+        <div class="offer__apply">
+          @if (open()) {
+            <app-button [href]="offer.apply.url">Inscribirme en {{ offer.apply.platform }}</app-button>
+            <p class="offer__apply-note">Te lleva a {{ offer.apply.platform }}, donde se recoge la candidatura.</p>
+          } @else {
+            <p class="offer__closed" role="status">
+              La inscripción cerró el {{ date(offer.closes) }}.
+              <a class="text-link" routerLink="/ofertas">Ver las ofertas abiertas <span aria-hidden="true">→</span></a>
+            </p>
+          }
+        </div>
+      </header>
+    </div>
+
+    <app-section background="secondary">
+      <div class="container offer__body">
+        <section aria-labelledby="tareas">
+          <h2 id="tareas">Qué harás</h2>
+          <ul>
+            @for (item of offer.tasks; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </section>
+
+        <section aria-labelledby="requisitos">
+          <h2 id="requisitos">Qué necesitas</h2>
+          <h3>Imprescindible</h3>
+          <ul>
+            @for (item of offer.required; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+          @if (offer.niceToHave?.length) {
+            <h3>Valorable</h3>
+            <ul>
+              @for (item of offer.niceToHave; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+        </section>
+
+        <section aria-labelledby="criterios">
+          <h2 id="criterios">Qué vamos a valorar</h2>
+          <p class="offer__lead">Lo fijamos antes de leer ninguna candidatura.</p>
+          <ul>
+            @for (item of offer.criteria; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </section>
+
+        <section aria-labelledby="proceso">
+          <h2 id="proceso">Cómo es el proceso</h2>
+          <ol>
+            @for (item of offer.process; track item) {
+              <li>{{ item }}</li>
+            }
+          </ol>
+        </section>
+      </div>
+    </app-section>
+  } @else {
+    <div class="container offer__missing">
+      <h1>Esta oferta no existe o ya no está publicada</h1>
+      <p>Puede que el proceso haya terminado o que la dirección tenga un error.</p>
+      <a class="text-link" routerLink="/ofertas">Ver las ofertas abiertas <span aria-hidden="true">→</span></a>
+    </div>
+  }
+</article>
