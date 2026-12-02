@@ -4,6 +4,7 @@ import { ApproachBlockComponent } from '../../shared/components/approach-block/a
 import { CardComponent } from '../../shared/components/card/card.component';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { SectionComponent } from '../../shared/components/section/section.component';
+import { FounderVideoComponent } from '../../shared/components/founder-video/founder-video.component';
 import { BreadcrumbItem } from '../../shared/components/breadcrumb/breadcrumb.component';
 import { APPROACH, CONTACT_CLOSING } from '../../shared/content/approach';
 import { SeoService } from '../../shared/seo.service';
@@ -16,7 +17,14 @@ import { SeoService } from '../../shared/seo.service';
 @Component({
   selector: 'app-why-datalent',
   standalone: true,
-  imports: [HeroComponent, ApproachBlockComponent, CardComponent, CtaComponent, SectionComponent],
+  imports: [
+    HeroComponent,
+    ApproachBlockComponent,
+    CardComponent,
+    CtaComponent,
+    SectionComponent,
+    FounderVideoComponent,
+  ],
   templateUrl: './why-datalent.component.html',
   styleUrl: './why-datalent.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

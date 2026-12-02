@@ -7,14 +7,16 @@ import { ServiceSymbolComponent } from '../../shared/components/service-symbol/s
 import { ApproachBlockComponent } from '../../shared/components/approach-block/approach-block.component';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { TimelineComponent, TimelineStep } from '../../shared/components/timeline/timeline.component';
+import { FounderVideoComponent } from '../../shared/components/founder-video/founder-video.component';
 import { APPROACH, CONTACT_CLOSING } from '../../shared/content/approach';
+import { founderVideoJsonLd } from '../../shared/content/founder-video';
 import { SERVICES, SERVICES_TOGETHER } from '../../shared/content/services';
 import { SeoService } from '../../shared/seo.service';
 
 /**
- * Portada (dic. 2026). Orden: qué hacemos → por dónde empezar, contado como lo
- * contaría una pyme → los tres servicios → cómo se complementan → nuestro
- * enfoque → contacto.
+ * Portada (dic. 2026). Orden: qué hacemos → la fundadora se presenta en vídeo
+ * → por dónde empezar, contado como lo contaría una pyme → los tres servicios
+ * → cómo se complementan → nuestro enfoque → contacto.
  *
  * Los textos de servicios y enfoque salen de shared/content: no se escriben
  * aquí. El Organization de JSON-LD vive una vez, en index.html.
@@ -31,6 +33,7 @@ import { SeoService } from '../../shared/seo.service';
     ApproachBlockComponent,
     CtaComponent,
     TimelineComponent,
+    FounderVideoComponent,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
@@ -52,6 +55,7 @@ export class HomeComponent {
       keywords:
         'selección de personal pymes, formación RRHH pymes, transparencia retributiva pymes, registro retributivo, IA en recursos humanos pymes',
       path: '/',
+      jsonLd: founderVideoJsonLd(),
     });
   }
 }
