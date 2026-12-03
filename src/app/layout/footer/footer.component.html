@@ -26,7 +26,7 @@
           @for (item of practices; track item.label) {
             <li>
               @if (item.path) {
-                <a [routerLink]="item.path" [fragment]="item.fragment">{{ item.label }}</a>
+                <a [routerLink]="item.path">{{ item.label }}</a>
               } @else {
                 <span class="footer__inactive">
                   {{ item.label }}

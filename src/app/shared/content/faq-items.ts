@@ -4,8 +4,10 @@ import { FaqItem } from '../components/faq-accordion/faq-accordion.component';
  * Las preguntas frecuentes del sitio, en un único sitio.
  *
  * Aura contesta con estas mismas respuestas y las busca por su posición
- * (FAQ_OFRECIDAS en aura-flow.ts): al insertar o reordenar, hay que revisar
- * los índices allí. Cualquier cambio aquí se propaga a /faq y a Aura a la vez.
+ * (FAQ_OFRECIDAS en aura-flow.ts), igual que la página de cada servicio (el
+ * campo `faq` de cada servicio en services.ts): al insertar o reordenar, hay
+ * que revisar los índices en los dos sitios. Cualquier cambio aquí se propaga
+ * a /faq, a las páginas de servicio y a Aura a la vez.
  *
  * Reescritas en dic. 2026 para Nexum, Praxis y Norma. La respuesta sobre
  * transparencia retributiva recoge el Real Decreto-ley 39/2026 tal como se

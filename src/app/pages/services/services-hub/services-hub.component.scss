@@ -8,3 +8,77 @@ h2 {
   max-width: var(--measure-body);
   margin: var(--space-xl) 0 0;
 }
+
+.hub__services {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+}
+
+.hub__service {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper);
+  // Para enlaces antiguos con ancla (/servicios#norma) si no hay JavaScript:
+  // sin este margen la cabecera fija tapa el principio de la tarjeta.
+  scroll-margin-top: 6rem;
+
+  p {
+    margin: 0;
+    line-height: var(--line-height-body);
+  }
+}
+
+.hub__symbol {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: var(--space-xs);
+}
+
+.hub__name {
+  margin: 0;
+}
+
+.hub__subtitle {
+  font-size: var(--font-size-body-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-body-lg);
+}
+
+.hub__audience {
+  color: var(--color-slate);
+}
+
+.hub__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-top: auto;
+  padding-top: var(--space-md);
+}
+
+// Enlace secundario: gris como el texto de apoyo, pero subrayado para que se
+// vea que es un enlace.
+.hub__contact {
+  color: var(--color-slate);
+  font-size: var(--font-size-label);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--color-signal);
+  }
+}

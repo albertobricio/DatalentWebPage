@@ -1,18 +1,17 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LogoComponent } from '../../shared/components/logo/logo.component';
-import { SERVICES } from '../../shared/content/services';
+import { SERVICES, servicePath } from '../../shared/content/services';
 import { CookieConsentService } from '../../shared/cookie-consent.service';
 
 interface FooterLink {
   readonly label: string;
   readonly path?: string;
-  readonly fragment?: string;
   readonly href?: string;
 }
 
 /**
- * Columna "Servicios": los tres, cada uno enlazado a su ficha en /servicios
+ * Columna "Servicios": los tres, cada uno enlazado a su página
  * (mismo patrón que el menú, nav-items.ts). La forma `path?` opcional y el
  * renderizado "Próximamente" se conservan para entradas aún no construidas.
  */
@@ -20,8 +19,7 @@ const PRACTICES: readonly FooterLink[] = [
   { label: 'Los tres servicios', path: '/servicios' },
   ...SERVICES.map((service) => ({
     label: service.name,
-    path: '/servicios',
-    fragment: service.id,
+    path: servicePath(service.id),
   })),
 ];
 

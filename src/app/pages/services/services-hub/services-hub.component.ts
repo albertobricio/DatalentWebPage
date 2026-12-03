@@ -1,23 +1,29 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, afterNextRender, inject } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HeroComponent } from '../../../shared/components/hero/hero.component';
-import { ServiceSheetComponent } from '../../../shared/components/service-sheet/service-sheet.component';
 import { CtaComponent } from '../../../shared/components/cta/cta.component';
 import { SectionComponent } from '../../../shared/components/section/section.component';
+import { ServiceSymbolComponent } from '../../../shared/components/service-symbol/service-symbol.component';
 import { TimelineComponent, TimelineStep } from '../../../shared/components/timeline/timeline.component';
 import { BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb.component';
 import { CONTACT_CLOSING } from '../../../shared/content/approach';
-import { SERVICES, SERVICES_TOGETHER } from '../../../shared/content/services';
+import { SERVICES, SERVICES_TOGETHER, servicePath } from '../../../shared/content/services';
 import { SeoService } from '../../../shared/seo.service';
 
 /**
- * Las fichas de Nexum, Praxis y Norma, cada una con su ancla. Sustituye al
- * catálogo de cuatro soluciones y a las cinco páginas de práctica, cuyas
- * direcciones redirigen aquí (app-routing.module.ts).
+ * Resumen de Nexum, Praxis y Norma, con un enlace a la página de cada uno
+ * (/servicios/<id>, ServiceDetailComponent) y el ejemplo de cómo se
+ * complementan.
+ *
+ * Hasta dic. 2026 aquí estaban las fichas completas, cada una con su ancla
+ * (/servicios#nexum). Esos enlaces siguen circulando: quien llega con el
+ * ancla de un servicio pasa a su página. Cada tarjeta conserva además el id,
+ * por si el navegador no ejecuta JavaScript.
  */
 @Component({
   selector: 'app-services-hub',
   standalone: true,
-  imports: [HeroComponent, ServiceSheetComponent, CtaComponent, SectionComponent, TimelineComponent],
+  imports: [RouterLink, HeroComponent, CtaComponent, SectionComponent, ServiceSymbolComponent, TimelineComponent],
   templateUrl: './services-hub.component.html',
   styleUrl: './services-hub.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -27,6 +33,7 @@ export class ServicesHubComponent {
   protected readonly together = SERVICES_TOGETHER;
   protected readonly closing = CONTACT_CLOSING;
   protected readonly steps: TimelineStep[] = SERVICES_TOGETHER.steps.map((step) => ({ ...step }));
+  protected readonly servicePath = servicePath;
 
   protected readonly breadcrumbItems: BreadcrumbItem[] = [
     { label: 'Inicio', url: '/' },
@@ -34,6 +41,15 @@ export class ServicesHubComponent {
   ];
 
   constructor() {
+    const route = inject(ActivatedRoute);
+    const router = inject(Router);
+    afterNextRender(() => {
+      const service = SERVICES.find((candidate) => candidate.id === route.snapshot.fragment);
+      if (service) {
+        void router.navigate([servicePath(service.id)], { replaceUrl: true });
+      }
+    });
+
     inject(SeoService).set({
       title: 'Servicios para pymes: Nexum, Praxis y Norma | Datalent',
       description:
@@ -56,7 +72,7 @@ export class ServicesHubComponent {
               '@type': 'Service',
               name: `${service.name}: ${service.subtitle}`,
               description: service.summary,
-              url: `https://datalentsolutions.com/servicios#${service.id}`,
+              url: `https://datalentsolutions.com${servicePath(service.id)}`,
               provider: { '@id': 'https://datalentsolutions.com/#organization' },
               areaServed: { '@type': 'Country', name: 'España' },
             },

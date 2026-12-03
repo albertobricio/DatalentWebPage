@@ -10,7 +10,7 @@ import { TimelineComponent, TimelineStep } from '../../shared/components/timelin
 import { FounderVideoComponent } from '../../shared/components/founder-video/founder-video.component';
 import { APPROACH, CONTACT_CLOSING } from '../../shared/content/approach';
 import { founderVideoJsonLd } from '../../shared/content/founder-video';
-import { SERVICES, SERVICES_TOGETHER } from '../../shared/content/services';
+import { SERVICES, SERVICES_TOGETHER, servicePath } from '../../shared/content/services';
 import { SeoService } from '../../shared/seo.service';
 
 /**
@@ -41,6 +41,7 @@ import { SeoService } from '../../shared/seo.service';
 })
 export class HomeComponent {
   protected readonly services = SERVICES;
+  protected readonly servicePath = servicePath;
   protected readonly together = SERVICES_TOGETHER;
   protected readonly approach = APPROACH;
   protected readonly closing = CONTACT_CLOSING;

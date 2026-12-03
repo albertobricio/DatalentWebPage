@@ -19,7 +19,7 @@
           <p class="pillar__description">{{ service.summary }}</p>
 
           <div class="pillar__links">
-            <a class="pillar__link" routerLink="/servicios" [fragment]="service.id">
+            <a class="pillar__link" [routerLink]="servicePath(service.id)">
               Ver qué incluye {{ service.name }} <span aria-hidden="true">→</span>
             </a>
             <a

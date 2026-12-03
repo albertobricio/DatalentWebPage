@@ -10,13 +10,11 @@
  * against dead/unfinished-looking nav links (docs/website-audit.md's
  * "chatbot button that does nothing" finding).
  */
-import { SERVICES } from '../shared/content/services';
+import { SERVICES, servicePath } from '../shared/content/services';
 
 export interface NavChild {
   readonly label: string;
   readonly path?: string;
-  /** Ancla dentro de `path`, p. ej. la tarjeta de un servicio en /servicios. */
-  readonly fragment?: string;
 }
 
 export interface NavItem {
@@ -39,8 +37,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
       { label: 'Ver los tres servicios', path: '/servicios' },
       ...SERVICES.map((service) => ({
         label: `${service.name}: ${service.subtitle}`,
-        path: '/servicios',
-        fragment: service.id,
+        path: servicePath(service.id),
       })),
     ],
   },

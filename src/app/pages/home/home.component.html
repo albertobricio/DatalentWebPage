@@ -21,7 +21,7 @@
       <ul class="entry" role="list">
         @for (service of services; track service.id) {
           <li>
-            <a class="entry__link symbol-trigger" routerLink="/servicios" [fragment]="service.id">
+            <a class="entry__link symbol-trigger" [routerLink]="servicePath(service.id)">
               <app-service-symbol class="entry__symbol" [service]="service.id" />
               <span class="entry__situation">«{{ service.situation }}»</span>
               <span class="entry__service">
