@@ -1,21 +1,12 @@
-<!--
-  Modo mantenimiento: con MAINTENANCE.active (shared/content/maintenance.ts)
-  cualquier dirección muestra solo el aviso. El router sigue funcionando
-  para que cada página conserve su canónico, pero no pinta ninguna.
--->
-@if (maintenance) {
-  <app-maintenance />
-} @else {
-  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+<a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 
-  <app-header />
+<app-header />
 
-  <main #main id="main-content" tabindex="-1">
-    <router-outlet />
-  </main>
+<main #main id="main-content" tabindex="-1">
+  <router-outlet />
+</main>
 
-  <app-footer />
-}
+<app-footer />
 
 <!--
   Aura va después del footer en el orden del documento, así que el lector de
@@ -28,7 +19,7 @@
   puerta de consentimiento es exactamente lo que no debe hacer una firma que
   vende gobernanza. Primero el consentimiento, luego todo lo demás.
 -->
-@if (!maintenance && !showCookieBanner()) {
+@if (!showCookieBanner()) {
   <app-aura />
 }
 

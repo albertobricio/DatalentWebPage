@@ -14,8 +14,6 @@ import { FooterComponent } from './layout/footer/footer.component';
 import { ButtonComponent } from './shared/components/button/button.component';
 import { AuraComponent } from './shared/aura/aura.component';
 import { CookieConsentService } from './shared/cookie-consent.service';
-import { MaintenanceComponent } from './layout/maintenance/maintenance.component';
-import { MAINTENANCE } from './shared/content/maintenance';
 
 declare global {
   interface Window {
@@ -26,14 +24,7 @@ declare global {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    RouterOutlet,
-    HeaderComponent,
-    FooterComponent,
-    ButtonComponent,
-    AuraComponent,
-    MaintenanceComponent,
-  ],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, ButtonComponent, AuraComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,9 +35,6 @@ export class AppComponent {
   // recordaba "Aceptar"; ahora se guarda la decisión, sea cual sea.
   private readonly consent = inject(CookieConsentService);
   protected readonly showCookieBanner = this.consent.bannerVisible;
-
-  /** Interruptor en shared/content/maintenance.ts. */
-  protected readonly maintenance = MAINTENANCE.active;
 
   private readonly cookieBanner = viewChild<ElementRef<HTMLElement>>('cookieBanner');
   private readonly main = viewChild<ElementRef<HTMLElement>>('main');
