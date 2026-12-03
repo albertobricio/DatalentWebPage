@@ -52,7 +52,7 @@ export class HomeComponent {
     inject(SeoService).set({
       title: 'Selección, formación y datos de RR. HH. en pymes | Datalent',
       description:
-        'Selección de personal con criterio, formación práctica y datos de RR. HH. en orden para pymes. Habla 30 minutos, sin coste, con quien hará el trabajo.',
+        'Selección de personal con criterio, formación práctica y datos de RR. HH. en orden para pymes. Videollamada inicial de 30 minutos con quien hará el trabajo.',
       keywords:
         'selección de personal pymes, formación RRHH pymes, transparencia retributiva pymes, registro retributivo, IA en recursos humanos pymes',
       path: '/',

@@ -86,7 +86,7 @@ const PRACTICAS: readonly { id: string; label: string; path: string; resumen: re
     label: 'Todavía no lo sé',
     path: '/servicios',
     resumen: [
-      'Es lo más normal. Cuéntanos qué pasa con dos o tres frases y hablamos 30 minutos sin coste. Te decimos por dónde empezar, o que no podemos ayudarte si es lo que vemos.',
+      'Es lo más normal. Cuéntanos qué pasa con dos o tres frases y hacemos una videollamada inicial de 30 minutos. Te decimos por dónde empezar, o que no podemos ayudarte si es lo que vemos.',
     ],
   },
 ];
@@ -153,7 +153,7 @@ export const AURA_FLOW: readonly AuraStep[] = [
   {
     id: 'persona',
     says: [
-      'Muy bien. Escríbenos desde el formulario de contacto y te responderá la persona que haría el trabajo, en menos de 24 horas hábiles.',
+      'Muy bien. Escríbenos desde el formulario de contacto y te responderá la persona que haría el trabajo, en menos de 24 horas.',
     ],
     options: [VOLVER],
     actions: [IR_A_CONTACTO],

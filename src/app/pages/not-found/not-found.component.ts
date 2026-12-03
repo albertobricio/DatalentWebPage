@@ -32,7 +32,7 @@ export class NotFoundComponent {
     { label: 'Servicios', path: '/servicios', detalle: 'Nexum, Praxis y Norma' },
     { label: 'Nuestro enfoque', path: '/por-que-datalent', detalle: 'Desde dónde trabajamos y qué no hacemos' },
     { label: 'Preguntas frecuentes', path: '/faq', detalle: 'Selección, datos, IA y precios' },
-    { label: 'Contacto', path: '/contacto', detalle: 'Respuesta en menos de 24 horas hábiles' },
+    { label: 'Contacto', path: '/contacto', detalle: 'Respuesta en menos de 24 horas' },
   ];
 
   constructor() {

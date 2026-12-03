@@ -60,8 +60,8 @@ const COMPANY_SIZES: readonly { readonly value: string; readonly label: string }
 // 'briefing' ya no lo genera ningún botón; se mantiene para que los enlaces
 // antiguos con ?motivo=briefing sigan llegando al formulario.
 const MOTIVO_LABELS: Readonly<Record<string, string>> = {
-  diagnostico: 'Conversación de 30 minutos',
-  briefing: 'Conversación de 30 minutos',
+  diagnostico: 'Videollamada inicial de 30 minutos',
+  briefing: 'Videollamada inicial de 30 minutos',
 };
 
 const MOTIVO_DEFAULT_SERVICE: Readonly<Record<string, string>> = {
@@ -97,7 +97,11 @@ export class ContactComponent {
   protected readonly serviceOptions = SERVICE_OPTIONS;
   protected readonly companySizes = COMPANY_SIZES;
   protected readonly limits = CONTACT_LIMITS;
-  protected readonly contactEmail = environment.contactEmail;
+  /**
+   * Solo como destinatario del formulario (EmailJS). No se muestra en ninguna
+   * página: desde dic. 2026 la web no publica el correo (decisión de Gema).
+   */
+  private readonly contactEmail = environment.contactEmail;
 
   protected readonly submitting = signal(false);
   /** Enviado con éxito: el formulario se sustituye por la confirmación. */
@@ -126,7 +130,7 @@ export class ContactComponent {
     this.seo.set({
       title: 'Contacto: cuéntanos tu caso | Datalent Solutions',
       description:
-        'Cuéntanos qué te está costando en selección, formación o cumplimiento de RR. HH. Respuesta en menos de 24 horas hábiles y 30 minutos sin coste.',
+        'Cuéntanos qué te está costando en selección, formación o cumplimiento de RR. HH. Respuesta en menos de 24 horas y videollamada inicial de 30 minutos.',
       path: '/contacto',
       breadcrumbs: [{ label: 'Inicio', url: '/' }, { label: 'Contacto' }],
       jsonLd: {
@@ -137,7 +141,6 @@ export class ContactComponent {
           '@type': 'Organization',
           '@id': 'https://datalentsolutions.com/#organization',
           name: 'Datalent Solutions',
-          email: environment.contactEmail,
           address: {
             '@type': 'PostalAddress',
             addressLocality: 'Tarancón',
@@ -166,13 +169,12 @@ export class ContactComponent {
     }
 
     const value = this.form.getRawValue();
-    const fallback = `No hemos podido enviar tu solicitud. Escríbenos directamente a ${this.contactEmail}.`;
+    const fallback = 'No hemos podido enviar tu solicitud. Vuelve a intentarlo en unos minutos.';
 
     // Trampa rellenada o envío instantáneo: casi seguro un bot. Se responde
-    // con el mismo mensaje de error que un fallo de red, que ofrece el correo
-    // directo. Así una persona marcada por error (un gestor de contraseñas
-    // que rellene el campo oculto) no pierde la vía de contacto, y al bot no
-    // se le dice qué ha fallado.
+    // con el mismo mensaje de error que un fallo de red, para no decirle al
+    // bot qué ha fallado. Desde dic. 2026 la web no publica ningún correo
+    // (decisión de Gema, por seguridad): el mensaje no ofrece otra vía.
     if (value.referencia || Date.now() - this.openedAt < MIN_FILL_MS) {
       this.errorMessage.set(fallback);
       return;
@@ -215,12 +217,12 @@ export class ContactComponent {
         break;
       case 'cooldown':
         this.errorMessage.set(
-          `Acabas de enviar una solicitud y ya la tenemos. Si quieres añadir algo, escríbenos a ${this.contactEmail}.`,
+          'Acabas de enviar una solicitud y ya la tenemos. Te respondemos en menos de 24 horas.',
         );
         break;
       case 'invalid':
         this.errorMessage.set(
-          `Hay algún dato que no podemos enviar tal como está. Revísalo o escríbenos a ${this.contactEmail}.`,
+          'Hay algún dato que no podemos enviar tal como está. Revísalo y vuelve a intentarlo.',
         );
         break;
       default:

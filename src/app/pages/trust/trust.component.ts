@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { environment } from '../../../environments/environment';
 import { HeroComponent } from '../../shared/components/hero/hero.component';
 import { CardComponent } from '../../shared/components/card/card.component';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
@@ -37,7 +36,6 @@ import { SeoService } from '../../shared/seo.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TrustComponent {
-  protected readonly contactEmail = environment.contactEmail;
 
   protected readonly breadcrumbItems: BreadcrumbItem[] = [
     { label: 'Inicio', url: '/' },

@@ -75,14 +75,14 @@ export const PAY_GUIDE = {
   intro:
     'Desde el 19 de noviembre de 2026, el Real Decreto-ley 39/2026 obliga a cualquier empresa, sea del tamaño que sea, a poner el sueldo en sus ofertas de empleo y a explicar cómo fija los salarios. Aquí tienes lo que te toca, con el artículo de cada obligación, y por dónde empezar.',
   limits:
-    'Esta guía resume la norma en palabras sencillas. No sustituye a tu asesoría laboral, que es quien debe revisar tu caso.',
+    'Esta guía resume la norma en palabras sencillas. No sustituye a tu asesoría laboral.',
 } as const;
 
 /** Lo que obliga a cualquier empresa, sea cual sea su tamaño. */
 export const GUIDE_ALL_COMPANIES: readonly GuideObligation[] = [
   {
     title: 'Ofertas de empleo con sueldo y convenio',
-    text: 'Cada oferta tiene que indicar la retribución inicial del puesto, fijada con criterios objetivos y neutros respecto al género, y el convenio colectivo que se aplica. El anuncio y el nombre del puesto deben ser neutros (por ejemplo, «personal de limpieza» en lugar de «limpiadoras») y estar en un formato accesible para personas con discapacidad.',
+    text: 'Cada oferta tiene que indicar la retribución inicial del puesto, fijada con criterios objetivos y neutros respecto al género, y el convenio colectivo que se aplica. El anuncio y el nombre del puesto deben ser neutros y estar en un formato accesible para personas con discapacidad.',
     source: 'Art. 5.g de la Ley 3/2023, de Empleo, añadido por el Real Decreto-ley 39/2026.',
   },
   {

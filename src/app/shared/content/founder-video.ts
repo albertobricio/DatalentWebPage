@@ -20,7 +20,7 @@ export const FOUNDER_VIDEO = {
   name: 'Gema Morales presenta Datalent Solutions',
   description:
     'Gema Morales, fundadora de Datalent Solutions, cuenta en menos de un minuto qué hace cada servicio y con quién vas a hablar. Vídeo hecho con inteligencia artificial.',
-  aiNotice: 'Hecho con IA (art. 50 del AI Act)',
+  aiNotice: 'Hecho con IA',
   src: 'assets/video/presentacion-fundadora.mp4',
   poster: 'assets/video/presentacion-fundadora.jpg',
   /**

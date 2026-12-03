@@ -57,12 +57,30 @@
   color: var(--text-muted-on-dark);
 }
 
+.footer__social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .footer__social {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
   padding-block: var(--space-xs);
   color: var(--text-inverse);
   font-size: var(--font-size-body-sm);
   text-decoration: underline;
+}
+
+.footer__social-icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
 }
 
 // Rendered as <h2>, not <h3>: on pages whose own content has no <h2>

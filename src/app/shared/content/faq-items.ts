@@ -73,13 +73,13 @@ export const SITE_FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: '¿Cómo empiezo?',
     answer:
-      '<p>Cuéntanos tu caso en el formulario. Te responde la persona que haría el trabajo, en menos de 24 horas hábiles, y si quieres hablamos 30 minutos sin coste. Te decimos por dónde empezar, o que no podemos ayudarte si es lo que vemos.</p>',
+      '<p>Cuéntanos tu caso en el formulario. Te responde la persona que haría el trabajo, en menos de 24 horas, y si quieres hacemos una videollamada inicial de 30 minutos. Te decimos por dónde empezar, o que no podemos ayudarte si es lo que vemos.</p>',
   },
   // 10
   {
     question: '¿Cuánto cuesta?',
     answer:
-      '<p>Cada proyecto tiene un precio y un plazo cerrados, que conoces antes de empezar. Nunca cobramos por horas. La primera conversación de 30 minutos es gratuita y no te compromete a nada.</p>',
+      '<p>Cada proyecto tiene un precio y un plazo cerrados, que conoces antes de empezar. Nunca cobramos por horas. La videollamada inicial de 30 minutos es gratuita y no te compromete a nada.</p>',
   },
   // 11
   {

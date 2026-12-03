@@ -59,9 +59,9 @@ export class WhyDatalentComponent {
 
   constructor() {
     inject(SeoService).set({
-      title: 'Nuestro enfoque: psicología, RR. HH. y datos | Datalent',
+      title: 'Nuestro enfoque: psicología, RR. HH., IA y datos | Datalent',
       description:
-        'Selección, formación y orden de datos desde la Psicología, los RR. HH., el People Analytics y el enfoque DAMA. Quien habla contigo hace el trabajo.',
+        'Selección, formación, IA aplicada y orden en tus datos desde la Psicología, los RR. HH., el People Analytics y el enfoque DAMA. Quien habla contigo hace el trabajo.',
       keywords: 'consultoría RRHH pymes, selección con criterio psicológico, people analytics pymes',
       path: '/por-que-datalent',
       breadcrumbs: this.breadcrumbItems,
