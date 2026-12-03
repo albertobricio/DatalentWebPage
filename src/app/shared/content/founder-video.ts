@@ -24,11 +24,12 @@ export const FOUNDER_VIDEO = {
   src: 'assets/video/presentacion-fundadora.mp4',
   poster: 'assets/video/presentacion-fundadora.jpg',
   /**
-   * Duración en formato ISO 8601, para los datos estructurados. Incluye los
-   * 2,5 s finales con el logo de Datalent, en los que se queda el vídeo al
-   * acabar (lo pidió Gema el 3 dic. 2026).
+   * Duración en formato ISO 8601, para los datos estructurados (49,2 s).
+   * Incluye el logo de Datalent al principio (2 s, con fundido de 0,5 s hacia
+   * Gema) y al final (2,5 s, en los que se queda el vídeo al acabar). Los dos
+   * los pidió Gema el 3 dic. 2026.
    */
-  duration: 'PT48S',
+  duration: 'PT49S',
   uploadDate: '2026-12-02',
   transcript: [
     'Hola, soy Gema Morales, la creadora de este proyecto, y me alegra mucho que estés en Datalent Solutions.',
