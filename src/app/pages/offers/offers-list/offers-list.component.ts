@@ -42,6 +42,14 @@ export class OffersListComponent {
   /** Pestaña de empleos de la página de empresa (la misma que enlaza el pie). Solo muestra las ofertas publicadas como empleo en LinkedIn. */
   protected readonly linkedinJobs = 'https://www.linkedin.com/company/datalent-solutions/jobs/';
 
+  /**
+   * Página de empresa en InfoJobs (la pasó Gema el 3 dic. 2026). El icono del
+   * botón sale del logo que pasó ella, pasado a una sola tinta como el de
+   * LinkedIn: simple-icons no tiene el de InfoJobs.
+   */
+  protected readonly infojobsJobs =
+    'https://www.infojobs.net/datalent-solutions/em-i48525450525097711011099025226467807809';
+
   protected readonly place = placeLabel;
   protected readonly salary = salaryLabel;
   protected readonly date = dateLabel;
