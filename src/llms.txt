@@ -6,9 +6,9 @@ Datalent no vende programas ni sistemas de IA, y no presta asesoría jurídica n
 
 ## Servicios
 
-- [Nexum](https://datalentsolutions.com/servicios#nexum): selección de personal con criterio. Definición del puesto, oferta con retribución inicial y convenio, entrevistas estructuradas con base en psicología y un informe por finalista. Si se usa IA para filtrar o evaluar candidaturas (alto riesgo según el anexo III, punto 4, del Reglamento (UE) 2024/1689, con obligaciones aplicables desde el 2 de diciembre de 2027), se avisa antes y una persona revisa cada caso.
-- [Praxis](https://datalentsolutions.com/servicios#praxis): formación aplicada en personas, datos e IA para equipos sin perfil técnico, con datos ficticios o anonimizados.
-- [Norma](https://datalentsolutions.com/servicios#norma): orden de los datos de personal, transparencia retributiva (registro retributivo, criterios salariales, respuesta a solicitudes) y pauta de uso de IA en RR. HH. No sustituye a la asesoría laboral ni al delegado de protección de datos.
+- [Nexum](https://datalentsolutions.com/servicios/nexum): selección de personal con criterio. Definición del puesto, oferta con retribución inicial y convenio, entrevistas estructuradas con base en psicología y un informe por finalista. Si se usa IA para filtrar o evaluar candidaturas (alto riesgo según el anexo III, punto 4, del Reglamento (UE) 2024/1689, con obligaciones aplicables desde el 2 de diciembre de 2027), se avisa antes y una persona revisa cada caso.
+- [Praxis](https://datalentsolutions.com/servicios/praxis): formación aplicada en personas, datos e IA para equipos sin perfil técnico, con datos ficticios o anonimizados.
+- [Norma](https://datalentsolutions.com/servicios/norma): orden de los datos de personal, transparencia retributiva (registro retributivo, criterios salariales, respuesta a solicitudes) y pauta de uso de IA en RR. HH. No sustituye a la asesoría laboral ni al delegado de protección de datos.
 
 ## Empresa
 

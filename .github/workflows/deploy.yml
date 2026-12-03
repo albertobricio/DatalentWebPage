@@ -63,12 +63,13 @@ jobs:
         run: npm run build:prod
 
       # El prerender escribe una carpeta por ruta, así que aquí deben existir
-      # 13 index.html más uno por oferta. Si el build no prerenderiza, el deploy sube un cascarón
+      # 16 index.html más uno por oferta. Si el build no prerenderiza, el deploy sube un cascarón
       # vacío sin que nadie se entere; esto lo convierte en un fallo ruidoso.
       - name: Verificar que el prerender ha producido todas las rutas
         run: |
-          # 13 páginas fijas más una por oferta (src/app/shared/content/offers.ts).
-          expected=$(node --no-warnings --input-type=module -e "import { OFFERS } from './src/app/shared/content/offers.ts'; console.log(13 + OFFERS.length)")
+          # 16 páginas fijas (tres de ellas, una por servicio) más una por oferta
+          # (src/app/shared/content/offers.ts).
+          expected=$(node --no-warnings --input-type=module -e "import { OFFERS } from './src/app/shared/content/offers.ts'; console.log(16 + OFFERS.length)")
           count=$(find dist/datalent-web-page -name index.html | wc -l)
           echo "index.html encontrados: $count (se esperaban $expected)"
           find dist/datalent-web-page -name index.html | sort

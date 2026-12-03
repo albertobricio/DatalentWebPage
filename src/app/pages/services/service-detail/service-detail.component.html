@@ -1,0 +1,97 @@
+<article>
+  <app-hero
+    [eyebrow]="service.name"
+    [title]="service.subtitle"
+    [description]="service.summary"
+    note="30 minutos, sin coste. Si no podemos ayudarte, te lo decimos."
+    ctaVariant="diagnostico"
+    [breadcrumbItems]="breadcrumbItems"
+  />
+
+  <app-section background="secondary">
+    <div class="container">
+      <div class="detail__intro symbol-trigger">
+        <app-service-symbol class="detail__symbol" [service]="service.id" />
+        <p class="detail__situation">«{{ service.situation }}»</p>
+      </div>
+
+      <div class="detail__grid">
+        <div class="detail__col">
+          <h2>Para quién es</h2>
+          <p>{{ service.audience }}</p>
+
+          <h2>Qué ganas</h2>
+          <p class="detail__gain">{{ service.gain }}</p>
+
+          @if (service.note; as note) {
+            <h2>{{ note.title }}</h2>
+            <p>{{ note.text }}</p>
+          }
+        </div>
+
+        <div class="detail__col">
+          <h2>Qué incluye</h2>
+          <ul class="detail__list">
+            @for (include of service.includes; track include.text) {
+              <li>
+                {{ include.text }}
+                @if (include.items; as items) {
+                  <ul class="detail__sublist">
+                    @for (item of items; track item) {
+                      <li>{{ item }}</li>
+                    }
+                  </ul>
+                }
+              </li>
+            }
+          </ul>
+
+          <a class="text-link" routerLink="/contacto" [queryParams]="{ motivo: service.id }">
+            Consultar sobre {{ service.name }} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </app-section>
+
+  <app-section>
+    <div class="container container--prose">
+      <h2>Preguntas frecuentes sobre {{ service.name }}</h2>
+      <app-faq-accordion [items]="faq" [group]="'faq-' + service.id" />
+      <p class="detail__more">
+        <a class="text-link" routerLink="/faq">
+          Ver todas las preguntas frecuentes <span aria-hidden="true">→</span>
+        </a>
+      </p>
+    </div>
+  </app-section>
+
+  <app-section background="secondary">
+    <div class="container">
+      <h2>Los otros dos servicios</h2>
+      <p class="section-intro">{{ together.closing }}</p>
+      <ul class="others" role="list">
+        @for (other of others; track other.id) {
+          <li>
+            <a class="others__link symbol-trigger" [routerLink]="servicePath(other.id)">
+              <app-service-symbol class="others__symbol" [service]="other.id" />
+              <span class="others__name">{{ other.name }}: {{ other.subtitle }}</span>
+              <span class="others__summary">{{ other.summary }}</span>
+              <span class="others__more">Ver {{ other.name }} <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </app-section>
+
+  <app-section background="inverse">
+    <div class="container cta-banner">
+      <h2>{{ closing.title }}</h2>
+      <p>{{ closing.text }}</p>
+      <div class="cta-banner__actions">
+        <app-cta variant="diagnostico" />
+      </div>
+    </div>
+  </app-section>
+</article>

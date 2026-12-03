@@ -1,7 +1,8 @@
 /**
  * Los tres servicios de Datalent, en un único sitio (dic. 2026).
  *
- * De aquí salen la portada, /servicios, el menú, el pie, el desplegable de
+ * De aquí salen la portada, /servicios, la página de cada servicio
+ * (/servicios/<id>, desde dic. 2026), el menú, el pie, el desplegable de
  * /contacto y Aura. Un servicio descrito en dos archivos acaba diciendo dos
  * cosas distintas, y estos textos afirman obligaciones legales.
  *
@@ -38,6 +39,19 @@ export interface Service {
   readonly includes: readonly ServiceInclude[];
   readonly gain: string;
   readonly note?: { readonly title: string; readonly text: string };
+  /** Título, descripción y palabras clave de su página. */
+  readonly seo: { readonly title: string; readonly description: string; readonly keywords: string };
+  /**
+   * Preguntas de SITE_FAQ_ITEMS que se muestran en su página, por su
+   * posición, igual que hace Aura: al reordenar faq-items.ts hay que
+   * revisarlas aquí.
+   */
+  readonly faq: readonly number[];
+}
+
+/** Dirección de la página de un servicio. */
+export function servicePath(id: ServiceId): string {
+  return `/servicios/${id}`;
 }
 
 export const SERVICES: readonly Service[] = [
@@ -74,6 +88,15 @@ export const SERVICES: readonly Service[] = [
       title: 'Si se usa IA',
       text: 'Te avisamos antes. El Reglamento europeo de IA clasifica como de alto riesgo los sistemas que filtran o evalúan candidaturas (anexo III, punto 4), con obligaciones que se aplican desde el 2 de diciembre de 2027. Sin esperar a esa fecha, una persona revisa cada caso antes de descartar o proponer a nadie, y la contratación la decides tú.',
     },
+    seo: {
+      title: 'Nexum: selección de personal para pymes | Datalent',
+      description:
+        'Selección de personal con criterio para pymes. Definimos el puesto contigo, evaluamos con método y te explicamos por qué te proponemos a cada persona.',
+      keywords:
+        'selección de personal para pymes, entrevista estructurada, oferta de empleo con salario y convenio, contratar en una pyme',
+    },
+    // IA en la selección, sesgos, datos de las candidaturas y precio.
+    faq: [3, 5, 4, 10],
   },
   {
     id: 'praxis',
@@ -99,6 +122,15 @@ export const SERVICES: readonly Service[] = [
       { text: 'Material para el trabajo diario: guiones, plantillas y listas de comprobación.' },
     ],
     gain: 'Cada asistente sale con algo que puede usar esa misma semana, y la empresa deja de depender de la única persona que «sabe de Excel».',
+    seo: {
+      title: 'Praxis: formación en personas, datos e IA | Datalent',
+      description:
+        'Formación práctica para quienes gestionan personas en una pyme: entrevistar con método, leer los datos de la plantilla y usar IA con criterio.',
+      keywords:
+        'formación en RR. HH. para pymes, formación en IA para RR. HH., alfabetización en IA, formación para mandos',
+    },
+    // Datos ficticios o anonimizados, quién forma, precio y permanencia.
+    faq: [4, 2, 10, 11],
   },
   {
     id: 'norma',
@@ -130,6 +162,15 @@ export const SERVICES: readonly Service[] = [
       title: 'Hasta dónde llega',
       text: 'Norma no sustituye a tu asesoría laboral ni a tu delegado de protección de datos. Les entrega la información ordenada.',
     },
+    seo: {
+      title: 'Norma: datos, IA y cumplimiento en RR. HH. | Datalent',
+      description:
+        'Orden de los datos de personal, transparencia retributiva y pauta de uso de IA en RR. HH. para pymes. Sabes qué tienes, qué te obliga y por dónde empezar.',
+      keywords:
+        'registro retributivo pymes, transparencia retributiva, protección de datos de la plantilla, Reglamento de IA en RR. HH.',
+    },
+    // Transparencia retributiva, límites de Norma, programas y precio.
+    faq: [6, 7, 8, 10],
   },
 ];
 

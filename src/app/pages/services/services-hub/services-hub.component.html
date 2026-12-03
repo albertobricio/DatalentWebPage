@@ -8,13 +8,29 @@
     [breadcrumbItems]="breadcrumbItems"
   />
 
-  @for (service of services; track service.id; let even = $even) {
-    <app-section [background]="even ? 'secondary' : 'primary'">
-      <div class="container">
-        <app-service-sheet [service]="service" />
-      </div>
-    </app-section>
-  }
+  <app-section background="secondary">
+    <div class="container">
+      <ul class="hub__services" role="list">
+        @for (service of services; track service.id) {
+          <li class="hub__service symbol-trigger" [id]="service.id">
+            <app-service-symbol class="hub__symbol" [service]="service.id" />
+            <h2 class="hub__name">{{ service.name }}</h2>
+            <p class="hub__subtitle">{{ service.subtitle }}</p>
+            <p>{{ service.summary }}</p>
+            <p class="hub__audience">{{ service.audience }}</p>
+            <div class="hub__links">
+              <a class="text-link" [routerLink]="servicePath(service.id)">
+                Ver qué incluye {{ service.name }} <span aria-hidden="true">→</span>
+              </a>
+              <a class="hub__contact" routerLink="/contacto" [queryParams]="{ motivo: service.id }">
+                Consultar sobre {{ service.name }}
+              </a>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </app-section>
 
   <app-section>
     <div class="container">

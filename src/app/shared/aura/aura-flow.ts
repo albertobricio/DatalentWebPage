@@ -1,5 +1,5 @@
 import { SITE_FAQ_ITEMS } from '../content/faq-items';
-import { SERVICES } from '../content/services';
+import { SERVICES, servicePath } from '../content/services';
 
 /**
  * El guion de Aura. Determinista y cerrado: cada respuesta que Aura puede dar
@@ -13,8 +13,6 @@ export interface AuraAction {
   readonly label: string;
   /** Ruta interna a la que lleva la acción. */
   readonly path: string;
-  /** Ancla dentro de la ruta, p. ej. la ficha de un servicio. */
-  readonly fragment?: string;
   /** Parámetro `motivo`, el mismo que ya usan las CTA del sitio. */
   readonly motivo?: 'diagnostico';
 }
@@ -69,15 +67,14 @@ const IR_A_FAQ: AuraAction = { label: 'Ver todas las preguntas frecuentes', path
 
 /**
  * Los servicios, contados como los cuenta una pyme. Los textos salen de
- * shared/content/services.ts, la misma fuente que /servicios: Aura no puede
- * decir algo que la ficha no diga.
+ * shared/content/services.ts, la misma fuente que las páginas de servicio:
+ * Aura no puede decir algo que la página no diga.
  */
-const PRACTICAS: readonly { id: string; label: string; path: string; fragment?: string; resumen: readonly string[] }[] = [
+const PRACTICAS: readonly { id: string; label: string; path: string; resumen: readonly string[] }[] = [
   ...SERVICES.map((service) => ({
     id: `p-${service.id}`,
     label: service.need,
-    path: '/servicios',
-    fragment: service.id as string,
+    path: servicePath(service.id),
     resumen: [
       `Para eso está ${service.name}. ${service.subtitle.replace(/\.$/, '')}.`,
       service.summary,
@@ -137,7 +134,7 @@ export const AURA_FLOW: readonly AuraStep[] = [
       id: p.id,
       says: [...p.resumen],
       options: [OTRO_PROBLEMA, PERSONA, VOLVER],
-      actions: [IR_A_CONTACTO, { label: 'Leer más sobre esto', path: p.path, fragment: p.fragment }],
+      actions: [IR_A_CONTACTO, { label: 'Leer más sobre esto', path: p.path }],
     }),
   ),
   {

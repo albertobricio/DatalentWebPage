@@ -31,8 +31,10 @@ import { existsSync } from 'node:fs';
 import { join, extname, dirname } from 'node:path';
 import puppeteer from 'puppeteer';
 // Node 22.18 o posterior lee el .ts tal cual (también en GitHub Actions, que
-// usa la última 22). Es el mismo archivo que pinta /ofertas.
+// usa la última 22). Son los mismos archivos que pintan /ofertas y las
+// páginas de servicio.
 import { OFFERS, isOpen } from './src/app/shared/content/offers.ts';
+import { SERVICES, servicePath } from './src/app/shared/content/services.ts';
 
 const DIST = 'dist/datalent-web-page';
 const PORT = 4321;
@@ -47,14 +49,16 @@ const ROUTES = [
   '/home',
   '/faq',
   '/servicios',
+  // Una página por servicio (/servicios/nexum, /servicios/praxis, /servicios/norma).
+  ...SERVICES.map((service) => servicePath(service.id)),
   '/por-que-datalent',
   '/confianza',
   '/contacto',
   '/ofertas',
   // Una página por oferta, salga o no en el sitemap (ver más abajo).
   ...OFFERS.map((offer) => `/ofertas/${offer.id}`),
-  // Páginas retiradas en dic. 2026: el router las redirige a /servicios. Se
-  // prerenderizan por lo mismo que /home.
+  // Páginas retiradas en dic. 2026: el router las redirige al servicio más
+  // cercano o a /servicios. Se prerenderizan por lo mismo que /home.
   '/servicios/gobernanza-ia',
   '/servicios/agentic-ai-rrhh',
   '/servicios/compensacion-total-rewards',
@@ -66,11 +70,11 @@ const ROUTES = [
 // canónico, y por eso no van en el sitemap.
 const REDIRIGIDAS = new Map([
   ['/home', '/'],
-  ['/servicios/gobernanza-ia', '/servicios'],
+  ['/servicios/gobernanza-ia', '/servicios/norma'],
   ['/servicios/agentic-ai-rrhh', '/servicios'],
-  ['/servicios/compensacion-total-rewards', '/servicios'],
+  ['/servicios/compensacion-total-rewards', '/servicios/norma'],
   ['/servicios/workforce-intelligence', '/servicios'],
-  ['/servicios/people-analytics', '/servicios'],
+  ['/servicios/people-analytics', '/servicios/praxis'],
 ]);
 
 // Página de error. Se renderiza pidiendo una ruta que no existe, para que el
@@ -201,7 +205,7 @@ for (const route of [...ROUTES, NOT_FOUND.route]) {
       throw new Error('la página 404 se ha renderizado sin noindex');
     }
     // Una ruta retirada tiene que declarar como canónica la página a la que
-    // redirige. Si no, el buscador indexaría copias de /servicios.
+    // redirige. Si no, el buscador indexaría copias de otras páginas.
     const canonico = html.match(/<link rel="canonical" href="https:\/\/datalentsolutions\.com([^"]*)"/)?.[1] || '/';
     const esperado = REDIRIGIDAS.get(route) ?? (route === NOT_FOUND.route ? '/404' : route);
     if (canonico !== esperado) {

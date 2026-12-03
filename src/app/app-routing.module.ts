@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './pages/home/home.component';
+import { SERVICES, servicePath } from './shared/content/services';
 
 const routes: Routes = [
   // La portada vive en "/", no en "/home". Antes la raíz redirigía a /home:
@@ -26,13 +27,23 @@ const routes: Routes = [
         (m) => m.ServicesHubComponent,
       ),
   },
+  // Una página por servicio: /servicios/nexum, /servicios/praxis y
+  // /servicios/norma. prerender.mjs las saca de la misma lista.
+  ...SERVICES.map((service) => ({
+    path: servicePath(service.id).slice(1),
+    loadComponent: () =>
+      import('./pages/services/service-detail/service-detail.component').then(
+        (m) => m.ServiceDetailComponent,
+      ),
+    data: { service: service.id },
+  })),
   // Las cinco páginas de práctica se retiraron en dic. 2026 con el cambio a
-  // Nexum, Praxis y Norma. Sus direcciones llevan a la ficha más cercana para
+  // Nexum, Praxis y Norma. Sus direcciones llevan al servicio más cercano para
   // no romper los enlaces que ya circulan ni los resultados del buscador.
-  // prerender.mjs genera un HTML para cada una, con canónico a /servicios.
-  { path: 'servicios/gobernanza-ia', pathMatch: 'full', redirectTo: '/servicios#norma' },
-  { path: 'servicios/compensacion-total-rewards', pathMatch: 'full', redirectTo: '/servicios#norma' },
-  { path: 'servicios/people-analytics', pathMatch: 'full', redirectTo: '/servicios#praxis' },
+  // prerender.mjs genera un HTML para cada una, con canónico a su destino.
+  { path: 'servicios/gobernanza-ia', pathMatch: 'full', redirectTo: '/servicios/norma' },
+  { path: 'servicios/compensacion-total-rewards', pathMatch: 'full', redirectTo: '/servicios/norma' },
+  { path: 'servicios/people-analytics', pathMatch: 'full', redirectTo: '/servicios/praxis' },
   { path: 'servicios/agentic-ai-rrhh', pathMatch: 'full', redirectTo: '/servicios' },
   { path: 'servicios/workforce-intelligence', pathMatch: 'full', redirectTo: '/servicios' },
   {
@@ -72,8 +83,8 @@ const routes: Routes = [
     // Sin scrollPositionRestoration, Angular conserva el scroll entre rutas:
     // pulsar una tarjeta al final de Home abría la página de destino a media
     // altura. 'enabled' sube arriba en cada navegación y restaura la posición
-    // al volver atrás. anchorScrolling hace que /servicios#norma baje a la
-    // ficha (el menú y el pie enlazan así a cada servicio).
+    // al volver atrás. anchorScrolling hace que un enlace con ancla baje a
+    // ella (p. ej. los antiguos /servicios#norma, que llevan a su tarjeta).
     //
     // initialNavigation 'enabledBlocking': Angular no pinta nada hasta haber
     // resuelto la primera ruta, incluida la descarga de su chunk. Sin esto,
