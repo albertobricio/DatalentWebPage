@@ -10,6 +10,10 @@ Datalent no vende programas ni sistemas de IA, y no presta asesoría jurídica n
 - [Praxis](https://datalentsolutions.com/servicios/praxis): formación aplicada en personas, datos e IA para equipos sin perfil técnico, con datos ficticios o anonimizados.
 - [Norma](https://datalentsolutions.com/servicios/norma): orden de los datos de personal, transparencia retributiva (registro retributivo, criterios salariales, respuesta a solicitudes) y pauta de uso de IA en RR. HH. No sustituye a la asesoría laboral ni al delegado de protección de datos.
 
+## Guías
+
+- [Transparencia retributiva: qué te exige la ley si tienes una pyme](https://datalentsolutions.com/guias/transparencia-retributiva): obligaciones del Real Decreto-ley 39/2026 para cualquier empresa (sueldo y convenio en las ofertas, registro retributivo, criterios salariales, respuesta en dos meses) y las que dependen del tamaño, cada una con su artículo. Revisada en el BOE el 3 de diciembre de 2026.
+
 ## Empresa
 
 - [Nuestro enfoque](https://datalentsolutions.com/por-que-datalent): desde dónde se trabaja y qué no se hace.

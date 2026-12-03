@@ -47,6 +47,8 @@ export interface Service {
    * revisarlas aquí.
    */
   readonly faq: readonly number[];
+  /** Guía práctica relacionada, si la hay. */
+  readonly guide?: { readonly label: string; readonly path: string };
 }
 
 /** Dirección de la página de un servicio. */
@@ -97,6 +99,10 @@ export const SERVICES: readonly Service[] = [
     },
     // IA en la selección, sesgos, datos de las candidaturas y precio.
     faq: [3, 5, 4, 10],
+    guide: {
+      label: 'Qué debe llevar una oferta de empleo desde noviembre de 2026',
+      path: '/guias/transparencia-retributiva',
+    },
   },
   {
     id: 'praxis',
@@ -171,6 +177,10 @@ export const SERVICES: readonly Service[] = [
     },
     // Transparencia retributiva, límites de Norma, programas y precio.
     faq: [6, 7, 8, 10],
+    guide: {
+      label: 'Transparencia retributiva: qué te exige la ley si tienes una pyme',
+      path: '/guias/transparencia-retributiva',
+    },
   },
 ];
 

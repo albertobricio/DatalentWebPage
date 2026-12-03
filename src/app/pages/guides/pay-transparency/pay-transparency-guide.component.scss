@@ -1,0 +1,248 @@
+@use 'tokens' as *;
+
+h2 {
+  margin-bottom: var(--space-lg);
+}
+
+// Artículo de la norma bajo cada obligación.
+.guide__source {
+  display: block;
+  margin-top: var(--space-xs);
+  color: var(--color-slate);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-body);
+}
+
+.guide__limits {
+  max-width: var(--measure-body);
+  margin: 0 0 var(--space-xl);
+  padding-left: var(--space-md);
+  border-left: 3px solid var(--color-signal);
+}
+
+.guide__note {
+  max-width: var(--measure-body);
+  margin: var(--space-xl) 0 0;
+  color: var(--color-slate);
+}
+
+// Comprobador por tamaño.
+.checker {
+  max-width: 48rem;
+}
+
+.checker__sizes {
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: var(--space-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+.checker__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.checker__option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper);
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--motion-easing);
+
+  &:hover,
+  &:has(input:checked) {
+    border-color: var(--color-signal);
+  }
+
+  input {
+    accent-color: var(--color-signal);
+  }
+}
+
+.checker__hint {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-slate);
+  font-size: var(--font-size-label);
+}
+
+.checker__result {
+  margin-top: var(--space-lg);
+  padding: var(--space-lg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper);
+
+  p {
+    margin: 0;
+  }
+}
+
+.checker__empty {
+  color: var(--color-slate);
+}
+
+.checker__lead {
+  font-weight: var(--font-weight-semibold);
+}
+
+.checker__result .checker__none {
+  margin-top: var(--space-sm);
+}
+
+.checker__list {
+  display: grid;
+  gap: var(--space-md);
+  margin: var(--space-md) 0 0;
+  padding-left: var(--space-lg);
+  line-height: var(--line-height-body);
+}
+
+// Obligaciones de cualquier empresa, numeradas.
+.duties {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-2xl);
+  }
+}
+
+.duty {
+  display: flex;
+  gap: var(--space-md);
+
+  p {
+    margin: 0;
+    line-height: var(--line-height-body);
+  }
+}
+
+.duty__number {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--color-signal);
+  color: var(--color-paper);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-semibold);
+}
+
+.duty__title,
+.consequence__title {
+  margin: 0 0 var(--space-xs);
+}
+
+// Lo que depende del tamaño.
+.sized {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+}
+
+.sized__item {
+  padding: var(--space-lg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper);
+
+  p {
+    margin: 0;
+    line-height: var(--line-height-body);
+  }
+}
+
+.sized__range {
+  display: inline-block;
+  margin-bottom: var(--space-sm);
+  color: var(--color-signal);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+}
+
+// Consecuencias.
+.consequences {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  p {
+    margin: 0;
+    line-height: var(--line-height-body);
+  }
+}
+
+// Por dónde empezar.
+.steps {
+  display: grid;
+  gap: var(--space-md);
+  max-width: var(--measure-body);
+  margin: 0;
+  padding-left: var(--space-lg);
+  line-height: var(--line-height-body);
+}
+
+// Cómo te ayudamos.
+.help {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2xl);
+  }
+}
+
+.help__item {
+  h3 {
+    margin: 0 0 var(--space-xs);
+  }
+
+  p {
+    margin: 0 0 var(--space-md);
+    line-height: var(--line-height-body);
+  }
+}
+
+.sources {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: var(--measure-body);
+  margin: 0;
+  padding-left: var(--space-lg);
+  line-height: var(--line-height-body);
+}
