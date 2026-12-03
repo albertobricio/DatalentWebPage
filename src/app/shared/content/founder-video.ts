@@ -23,8 +23,12 @@ export const FOUNDER_VIDEO = {
   aiNotice: 'Hecho con IA (art. 50 del AI Act)',
   src: 'assets/video/presentacion-fundadora.mp4',
   poster: 'assets/video/presentacion-fundadora.jpg',
-  /** Duración en formato ISO 8601, para los datos estructurados. */
-  duration: 'PT46S',
+  /**
+   * Duración en formato ISO 8601, para los datos estructurados. Incluye los
+   * 2,5 s finales con el logo de Datalent, en los que se queda el vídeo al
+   * acabar (lo pidió Gema el 3 dic. 2026).
+   */
+  duration: 'PT48S',
   uploadDate: '2026-12-02',
   transcript: [
     'Hola, soy Gema Morales, la creadora de este proyecto, y me alegra mucho que estés en Datalent Solutions.',
