@@ -60,9 +60,9 @@ jobs:
       # cambian allí (una ruta nueva, por ejemplo), tienen que cambiar aquí.
       - name: Verificar el build
         run: |
-          # 16 páginas fijas (tres de ellas, una por servicio) más una por oferta
+          # 17 páginas fijas (tres de servicio y una guía) más una por oferta
           # (src/app/shared/content/offers.ts).
-          expected=$(node --no-warnings --input-type=module -e "import { OFFERS } from './src/app/shared/content/offers.ts'; console.log(16 + OFFERS.length)")
+          expected=$(node --no-warnings --input-type=module -e "import { OFFERS } from './src/app/shared/content/offers.ts'; console.log(17 + OFFERS.length)")
           count=$(find dist/datalent-web-page -name index.html | wc -l)
           echo "index.html encontrados: $count (se esperaban $expected)"
           find dist/datalent-web-page -name index.html | sort

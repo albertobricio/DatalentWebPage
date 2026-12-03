@@ -89,6 +89,27 @@ h2 {
   list-style: circle;
 }
 
+// Más específico que `.detail__col p`, que anula el margen de los párrafos.
+.detail__col .detail__guide {
+  margin-top: var(--space-xl);
+  padding: var(--space-md) var(--space-lg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper);
+
+  a {
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+.detail__guide-label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  color: var(--color-signal);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+}
+
 .detail__more {
   margin: var(--space-xl) 0 0;
 }

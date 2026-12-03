@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './pages/home/home.component';
 import { SERVICES, servicePath } from './shared/content/services';
+import { PAY_GUIDE } from './shared/content/pay-transparency-guide';
 
 const routes: Routes = [
   // La portada vive en "/", no en "/home". Antes la raíz redirigía a /home:
@@ -46,6 +47,14 @@ const routes: Routes = [
   { path: 'servicios/people-analytics', pathMatch: 'full', redirectTo: '/servicios/praxis' },
   { path: 'servicios/agentic-ai-rrhh', pathMatch: 'full', redirectTo: '/servicios' },
   { path: 'servicios/workforce-intelligence', pathMatch: 'full', redirectTo: '/servicios' },
+  // Guía práctica de transparencia retributiva (dic. 2026).
+  {
+    path: PAY_GUIDE.path.slice(1),
+    loadComponent: () =>
+      import('./pages/guides/pay-transparency/pay-transparency-guide.component').then(
+        (m) => m.PayTransparencyGuideComponent,
+      ),
+  },
   {
     path: 'ofertas',
     loadComponent: () =>

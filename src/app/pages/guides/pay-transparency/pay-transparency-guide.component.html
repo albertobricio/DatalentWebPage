@@ -1,0 +1,190 @@
+<article>
+  <app-hero
+    [eyebrow]="guide.eyebrow"
+    [title]="guide.title"
+    [description]="guide.intro"
+    [note]="'Revisada en el BOE el ' + guide.reviewedLabel + '.'"
+    [withCta]="false"
+    [breadcrumbItems]="breadcrumbItems"
+  />
+
+  <app-section background="secondary">
+    <div class="container">
+      <p class="guide__limits">{{ guide.limits }}</p>
+
+      <h2>¿Qué te toca según tu tamaño?</h2>
+      <p class="section-intro">
+        Elige cuántas personas trabajan en tu empresa y verás qué obligaciones se suman a las que
+        tiene cualquier empresa.
+      </p>
+
+      <form class="checker" (submit)="$event.preventDefault()">
+        <fieldset class="checker__sizes">
+          <legend>¿Cuántas personas trabajan en tu empresa?</legend>
+          <div class="checker__options">
+            @for (option of bands; track option.id) {
+              <label class="checker__option">
+                <input
+                  type="radio"
+                  name="tamano"
+                  [value]="option.id"
+                  [checked]="band()?.id === option.id"
+                  (change)="band.set(option)"
+                />
+                <span>{{ option.label }}</span>
+              </label>
+            }
+          </div>
+        </fieldset>
+        <p class="checker__hint">
+          Si dudas de cómo contar a tu plantilla (contratos temporales o a tiempo parcial),
+          pregúntalo a tu asesoría.
+        </p>
+
+        <div class="checker__result" aria-live="polite">
+          @if (band(); as current) {
+            @if (sized().length) {
+              <p class="checker__lead">
+                Con {{ current.phrase }}, además de las {{ allCompanies.length }} obligaciones de
+                cualquier empresa (las tienes justo debajo), te toca:
+              </p>
+              <ul class="checker__list">
+                @for (item of sized(); track item.text) {
+                  <li>
+                    {{ item.text }}
+                    <span class="guide__source">{{ item.source }}</span>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="checker__lead">
+                Con {{ current.phrase }}, te tocan las {{ allCompanies.length }} obligaciones de
+                cualquier empresa, que tienes justo debajo.
+              </p>
+              <p class="checker__none">{{ under50 }}</p>
+            }
+          } @else {
+            <p class="checker__empty">Elige una opción y verás la lista.</p>
+          }
+        </div>
+      </form>
+    </div>
+  </app-section>
+
+  <app-section>
+    <div class="container">
+      <h2>Lo que te toca seas del tamaño que seas</h2>
+      <ol class="duties" role="list">
+        @for (item of allCompanies; track item.title; let n = $index) {
+          <li class="duty">
+            <span class="duty__number" aria-hidden="true">{{ n + 1 }}</span>
+            <div>
+              <h3 class="duty__title">{{ item.title }}</h3>
+              <p>{{ item.text }}</p>
+              <p class="guide__source">{{ item.source }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </app-section>
+
+  <app-section background="secondary">
+    <div class="container">
+      <h2>Lo que depende del número de personas</h2>
+      <ul class="sized" role="list">
+        @for (item of bySize; track item.text) {
+          <li class="sized__item">
+            <span class="sized__range">{{ sizeLabel(item) }}</span>
+            <p>{{ item.text }}</p>
+            <p class="guide__source">{{ item.source }}</p>
+          </li>
+        }
+      </ul>
+      <p class="guide__note">{{ under50 }}</p>
+    </div>
+  </app-section>
+
+  <app-section>
+    <div class="container">
+      <h2>Qué pasa si no se cumple</h2>
+      <ul class="consequences" role="list">
+        @for (item of consequences; track item.title) {
+          <li class="consequence">
+            <h3 class="consequence__title">{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+            <p class="guide__source">{{ item.source }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </app-section>
+
+  <app-section background="secondary">
+    <div class="container">
+      <h2>Por dónde empezar</h2>
+      <ol class="steps">
+        @for (step of firstSteps; track step) {
+          <li>{{ step }}</li>
+        }
+      </ol>
+    </div>
+  </app-section>
+
+  <app-section>
+    <div class="container">
+      <h2>Si quieres que lo hagamos contigo</h2>
+      <div class="help">
+        <div class="help__item">
+          <h3>Con Norma</h3>
+          <p>
+            Ordenamos los datos de tu plantilla, preparamos contigo el registro retributivo y los
+            criterios salariales por escrito, y dejamos un procedimiento para responder a tiempo a
+            quien pregunte por su sueldo. Norma no sustituye a tu asesoría laboral, y la auditoría
+            retributiva del plan de igualdad no forma parte del servicio.
+          </p>
+          <a class="text-link" [routerLink]="normaPath">
+            Ver qué incluye Norma <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="help__item">
+          <h3>Con Nexum</h3>
+          <p>
+            Si vas a contratar, cada oferta sale con el sueldo inicial y el convenio, y en las
+            entrevistas nadie pregunta por el sueldo anterior.
+          </p>
+          <a class="text-link" [routerLink]="nexumPath">
+            Ver qué incluye Nexum <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </app-section>
+
+  <app-section background="secondary">
+    <div class="container">
+      <h2>Fuentes</h2>
+      <p class="section-intro">
+        Todas las obligaciones de esta guía se han leído en el Boletín Oficial del Estado. Última
+        revisión: {{ guide.reviewedLabel }}.
+      </p>
+      <ul class="sources">
+        @for (source of sources; track source.url) {
+          <li>
+            <a [href]="source.url" rel="noopener">{{ source.label }}</a>
+          </li>
+        }
+      </ul>
+    </div>
+  </app-section>
+
+  <app-section background="inverse">
+    <div class="container cta-banner">
+      <h2>{{ closing.title }}</h2>
+      <p>{{ closing.text }}</p>
+      <div class="cta-banner__actions">
+        <app-cta variant="diagnostico" />
+      </div>
+    </div>
+  </app-section>
+</article>

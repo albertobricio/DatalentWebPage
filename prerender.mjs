@@ -31,10 +31,11 @@ import { existsSync } from 'node:fs';
 import { join, extname, dirname } from 'node:path';
 import puppeteer from 'puppeteer';
 // Node 22.18 o posterior lee el .ts tal cual (también en GitHub Actions, que
-// usa la última 22). Son los mismos archivos que pintan /ofertas y las
-// páginas de servicio.
+// usa la última 22). Son los mismos archivos que pintan /ofertas, las
+// páginas de servicio y la guía.
 import { OFFERS, isOpen } from './src/app/shared/content/offers.ts';
 import { SERVICES, servicePath } from './src/app/shared/content/services.ts';
+import { PAY_GUIDE } from './src/app/shared/content/pay-transparency-guide.ts';
 
 const DIST = 'dist/datalent-web-page';
 const PORT = 4321;
@@ -51,6 +52,8 @@ const ROUTES = [
   '/servicios',
   // Una página por servicio (/servicios/nexum, /servicios/praxis, /servicios/norma).
   ...SERVICES.map((service) => servicePath(service.id)),
+  // Guías prácticas.
+  PAY_GUIDE.path,
   '/por-que-datalent',
   '/confianza',
   '/contacto',

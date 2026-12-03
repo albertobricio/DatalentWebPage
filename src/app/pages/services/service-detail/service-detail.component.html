@@ -49,6 +49,13 @@
           <a class="text-link" routerLink="/contacto" [queryParams]="{ motivo: service.id }">
             Consultar sobre {{ service.name }} <span aria-hidden="true">→</span>
           </a>
+
+          @if (service.guide; as guide) {
+            <p class="detail__guide">
+              <span class="detail__guide-label">Guía práctica</span>
+              <a [routerLink]="guide.path">{{ guide.label }}</a>
+            </p>
+          }
         </div>
       </div>
     </div>
