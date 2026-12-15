@@ -1,7 +1,8 @@
 /**
  * Secciones que pidió la auditoría del 15 dic. 2026 y que necesitan datos
- * reales de Gema: su perfil con foto, un caso por servicio y una referencia
- * de precio. No se inventa nada: cada dato que falta lleva PENDING.
+ * reales de Gema: su perfil con foto y una referencia de precio. No se
+ * inventa nada: cada dato que falta lleva PENDING. Los casos por servicio se
+ * quitaron el 15 dic. a petición de Gema.
  *
  * Solo se ven en la vista previa local (environment.showPending). Para
  * publicarlas: rellenar los datos, quitar el PENDING y mostrarlas también en
@@ -25,31 +26,6 @@ export const FOUNDER_PROFILE = {
   experience: `Años de experiencia y en qué: ${PENDING}`,
   linkedin: `Enlace a tu perfil personal de LinkedIn: ${PENDING}`,
 } as const;
-
-export interface PendingCase {
-  readonly situation: string;
-  readonly work: string;
-  readonly result: string;
-}
-
-/** Un caso por servicio, anonimizado y con permiso del cliente. */
-export const SERVICE_CASES: Record<ServiceId, PendingCase> = {
-  nexum: {
-    situation: `Situación de la empresa (sector, tamaño y puesto, sin nombres): ${PENDING}`,
-    work: `Qué se hizo en el proceso: ${PENDING}`,
-    result: `Resultado comprobable y con permiso del cliente para contarlo: ${PENDING}`,
-  },
-  praxis: {
-    situation: `Situación de la empresa y quién se formó: ${PENDING}`,
-    work: `Qué se trabajó en la formación: ${PENDING}`,
-    result: `Qué cambió después, con permiso del cliente para contarlo: ${PENDING}`,
-  },
-  norma: {
-    situation: `Situación de la empresa y qué tenía sin ordenar: ${PENDING}`,
-    work: `Qué se hizo: ${PENDING}`,
-    result: `Con qué se quedó la empresa, con permiso del cliente para contarlo: ${PENDING}`,
-  },
-};
 
 export interface PendingPrice {
   readonly typical: string;
