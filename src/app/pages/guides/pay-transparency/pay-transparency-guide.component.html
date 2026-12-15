@@ -72,6 +72,10 @@
               </p>
               <p class="checker__none">{{ under50 }}</p>
             }
+            <p class="checker__cta">
+              ¿Quieres saber qué te falta?
+              <a routerLink="/contacto" [queryParams]="{ motivo: 'norma' }">Pide la revisión gratuita</a>
+            </p>
           } @else {
             <p class="checker__empty">Elige una opción y verás la lista.</p>
           }

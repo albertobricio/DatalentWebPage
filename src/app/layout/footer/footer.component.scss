@@ -13,18 +13,15 @@
 }
 
 .footer__grid {
+  // Dos columnas desde el móvil, con la presentación ocupando la fila entera.
+  // En una sola columna el pie medía 1,35 pantallas en un móvil de 375px
+  // (auditoría de uso del 15 dic. 2026).
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-xl);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-lg);
 
-  // Con cuatro bloques, una sola columna en tablet dejaba el pie más alto que
-  // muchas páginas. Dos columnas, con la presentación ocupando la fila entera.
-  @include respond-to('tablet') {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    .footer__about {
-      grid-column: 1 / -1;
-    }
+  .footer__about {
+    grid-column: 1 / -1;
   }
 
   @include respond-to('desktop') {

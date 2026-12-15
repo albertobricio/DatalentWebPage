@@ -50,3 +50,9 @@
 .measure {
   max-width: var(--measure-body);
 }
+
+// Con el menú móvil abierto, el botón flotante de Aura quedaba encima del
+// panel, sobre «Cuéntanos tu caso» (auditoría de uso del 15 dic. 2026).
+body:has(.mobile-menu--open) app-aura {
+  display: none;
+}

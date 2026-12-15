@@ -35,3 +35,13 @@
   font-size: var(--font-size-body-lg);
   line-height: var(--line-height-body-lg);
 }
+
+// Títulos de tema entre los grupos de preguntas.
+.faq__group {
+  margin: var(--space-2xl) 0 var(--space-sm);
+  font-size: var(--font-size-h3);
+
+  @include respond-to('desktop') {
+    font-size: var(--font-size-h3-desktop);
+  }
+}
