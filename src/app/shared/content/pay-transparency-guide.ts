@@ -24,6 +24,10 @@
  *     LISOS: no se afirma ninguna (.claude/memory/compliance-glossary.md).
  *   · El preámbulo del Real Decreto-ley dice 7 de junio de 2027 y el
  *     articulado 8 de junio: vale el articulado.
+ *   · La lista en PDF (src/assets/guias/lista-transparencia-retributiva.pdf)
+ *     resume esta guía: sale de scripts/lista-transparencia.html con
+ *     `npm run lista`. Si cambias una obligación aquí, cámbiala allí y
+ *     vuelve a generar el PDF.
  *   · Lo que se ofrece al final tiene que coincidir con services.ts. La
  *     auditoría retributiva no forma parte de Norma, y la guía lo dice.
  */
