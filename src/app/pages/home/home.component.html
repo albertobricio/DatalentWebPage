@@ -73,12 +73,31 @@
   </app-section>
 
   <app-section background="inverse">
-    <div class="container cta-banner">
-      <h2>{{ closing.title }}</h2>
-      <p>{{ closing.text }}</p>
-      <div class="cta-banner__actions">
-        <app-cta variant="diagnostico" />
-      </div>
+    <div class="container">
+      <h2 class="visually-hidden">{{ founderQuote.heading }}</h2>
+      <figure class="founder-quote">
+        <img
+          class="founder-quote__photo"
+          [src]="founderQuote.photo"
+          [alt]="founderQuote.photoAlt"
+          width="160"
+          height="160"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="founder-quote__body">
+          <blockquote class="founder-quote__text">
+            <p>«{{ founderQuote.quote }}»</p>
+          </blockquote>
+          <figcaption class="founder-quote__author">
+            {{ founderQuote.name }}, {{ founderQuote.role }}
+          </figcaption>
+          <div class="cta-banner__actions">
+            <app-cta variant="diagnostico" />
+            <span class="founder-quote__note">{{ founderQuote.note }}</span>
+          </div>
+        </div>
+      </figure>
     </div>
   </app-section>
 </article>

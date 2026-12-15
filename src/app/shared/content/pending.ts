@@ -20,7 +20,7 @@ export const FOUNDER_PROFILE = {
   name: 'Gema Morales',
   role: 'Fundadora de Datalent Solutions',
   photoAlt: 'Gema Morales, fundadora de Datalent Solutions',
-  photo: `Foto: ${PENDING}`,
+  photo: 'assets/gema-morales.webp',
   background:
     'Formación en Psicología y Recursos Humanos, especialización en People Analytics y Gestión del Talento Digital, y formación de fundamentos en gobierno y gestión de datos (enfoque DAMA).',
   experience: `Años de experiencia y en qué: ${PENDING}`,
