@@ -8,7 +8,7 @@ import { TimelineComponent, TimelineStep } from '../../../shared/components/time
 import { BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb.component';
 import { CONTACT_CLOSING } from '../../../shared/content/approach';
 import { SERVICES, SERVICES_TOGETHER, servicePath } from '../../../shared/content/services';
-import { SeoService } from '../../../shared/seo.service';
+import { SeoService, pageUrl } from '../../../shared/seo.service';
 
 /**
  * Resumen de Nexum, Praxis y Norma, con un enlace a la página de cada uno
@@ -53,7 +53,7 @@ export class ServicesHubComponent {
     inject(SeoService).set({
       title: 'Servicios para pymes: Nexum, Praxis y Norma | Datalent',
       description:
-        'Nexum, selección de personal con criterio. Praxis, formación en personas, datos e IA. Norma, orden de datos y cumplimiento en RR. HH. Para pymes.',
+        'Tres servicios para pymes que contratas por separado: Nexum para seleccionar, Praxis para formar y Norma para ordenar datos y cumplimiento. Cuéntanos tu caso.',
       keywords:
         'selección de personal para pymes, formación en IA para RRHH, registro retributivo pymes, cumplimiento RRHH pymes',
       path: '/servicios',
@@ -72,7 +72,7 @@ export class ServicesHubComponent {
               '@type': 'Service',
               name: `${service.name}: ${service.subtitle}`,
               description: service.summary,
-              url: `https://datalentsolutions.com${servicePath(service.id)}`,
+              url: pageUrl(servicePath(service.id)),
               provider: { '@id': 'https://datalentsolutions.com/#organization' },
               areaServed: { '@type': 'Country', name: 'España' },
             },

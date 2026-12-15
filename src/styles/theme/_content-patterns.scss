@@ -305,3 +305,61 @@
     }
   }
 }
+
+// Secciones a la espera de datos de Gema (content/pending.ts). Solo existen
+// en la vista previa local; el amarillo deja claro que no son definitivas.
+.pending-block {
+  padding: var(--space-lg);
+  border: 2px dashed #8a6d00;
+  border-radius: var(--radius-md, 8px);
+  background-color: #fffbea;
+}
+
+.pending-block__flag {
+  display: inline-block;
+  margin: 0 0 var(--space-md);
+  padding: 2px var(--space-sm);
+  background-color: #8a6d00;
+  color: #fff;
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.pending-block__missing {
+  background-color: #fff3c4;
+}
+
+.founder {
+  display: grid;
+  grid-template-columns: minmax(0, 160px) 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+
+  @media (max-width: 599px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.founder__photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  max-width: 160px;
+  padding: var(--space-sm);
+  border-radius: 50%;
+  background-color: #fff3c4;
+  font-size: var(--font-size-body-sm);
+  text-align: center;
+}
+
+.founder__name {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  font-size: 1.25rem;
+}
+
+.founder__role {
+  margin: 0 0 var(--space-md);
+  color: var(--color-slate);
+}

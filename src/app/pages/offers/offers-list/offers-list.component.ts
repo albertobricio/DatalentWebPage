@@ -66,7 +66,7 @@ export class OffersListComponent {
     inject(SeoService).set({
       title: 'Ofertas de empleo con sueldo y convenio a la vista | Datalent',
       description:
-        'Procesos de selección abiertos en empresas clientes de Datalent Solutions. Cada oferta dice el sueldo, el convenio y qué se va a valorar.',
+        'Procesos de selección abiertos en pymes clientes de Datalent, cada uno con su sueldo, su convenio y lo que se valora. Míralos aquí, en LinkedIn o en InfoJobs.',
       keywords: 'ofertas de empleo Cuenca, ofertas de empleo con sueldo, trabajo en pymes, selección de personal',
       path: '/ofertas',
       breadcrumbs: this.breadcrumbItems,

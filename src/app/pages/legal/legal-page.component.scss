@@ -1,0 +1,77 @@
+@use 'tokens' as *;
+
+:host {
+  display: block;
+}
+
+.legal__updated {
+  margin: 0 0 var(--space-xl);
+  color: var(--text-muted-on-light);
+  font-size: var(--font-size-body-sm);
+}
+
+.legal__section {
+  margin-bottom: var(--space-xl);
+
+  h2 {
+    margin-bottom: var(--space-md);
+  }
+
+  p,
+  ul {
+    margin: 0 0 var(--space-md);
+  }
+
+  li + li {
+    margin-top: var(--space-xs);
+  }
+}
+
+// Lo que falta se ve a la primera en la vista previa. prerender.mjs impide
+// publicar una página que lo contenga.
+.legal__pending {
+  background-color: #fff3c4;
+  outline: 2px dashed #8a6d00;
+  outline-offset: 2px;
+}
+
+.legal__table-wrap {
+  overflow-x: auto;
+  margin: 0 0 var(--space-md);
+}
+
+.legal__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-body-sm);
+
+  caption {
+    padding-bottom: var(--space-sm);
+    text-align: left;
+    font-weight: var(--font-weight-bold);
+  }
+
+  th,
+  td {
+    padding: var(--space-sm);
+    border: var(--border-width) solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background-color: var(--surface-secondary);
+  }
+}
+
+.legal__more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: var(--border-width) solid var(--border-color);
+
+  a {
+    text-decoration: underline;
+  }
+}

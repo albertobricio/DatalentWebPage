@@ -36,6 +36,7 @@ import puppeteer from 'puppeteer';
 import { OFFERS, isOpen } from './src/app/shared/content/offers.ts';
 import { SERVICES, servicePath } from './src/app/shared/content/services.ts';
 import { PAY_GUIDE } from './src/app/shared/content/pay-transparency-guide.ts';
+import { READY_LEGAL_PAGES } from './src/app/shared/content/legal.ts';
 
 const DIST = 'dist/datalent-web-page';
 const PORT = 4321;
@@ -58,6 +59,8 @@ const ROUTES = [
   '/confianza',
   '/contacto',
   '/ofertas',
+  // Aviso legal, privacidad y cookies: solo las que no tienen datos pendientes.
+  ...READY_LEGAL_PAGES.map((page) => page.path),
   // Una página por oferta, salga o no en el sitemap (ver más abajo).
   ...OFFERS.map((offer) => `/ofertas/${offer.id}`),
   // Páginas retiradas en dic. 2026: el router las redirige al servicio más
@@ -195,6 +198,12 @@ for (const route of [...ROUTES, NOT_FOUND.route]) {
     // Fail loudly rather than silently shipping an empty shell.
     if (!h1) throw new Error('rendered without an <h1>');
 
+    // Ningún dato pendiente llega a la web publicada. Para revisarlos en un
+    // build local: ALLOW_PENDING=1 npm run build:prod.
+    if (html.includes('[PENDIENTE') && process.env.ALLOW_PENDING !== '1') {
+      throw new Error('quedan datos [PENDIENTE DE CONFIRMAR POR LA FUNDADORA] en la página');
+    }
+
     const outPath =
       route === NOT_FOUND.route
         ? join(DIST, NOT_FOUND.out)
@@ -210,7 +219,9 @@ for (const route of [...ROUTES, NOT_FOUND.route]) {
     // Una ruta retirada tiene que declarar como canónica la página a la que
     // redirige. Si no, el buscador indexaría copias de otras páginas.
     const canonico = html.match(/<link rel="canonical" href="https:\/\/datalentsolutions\.com([^"]*)"/)?.[1] || '/';
-    const esperado = REDIRIGIDAS.get(route) ?? (route === NOT_FOUND.route ? '/404' : route);
+    // Con barra final, como el sitemap: GitHub Pages redirige /faq a /faq/.
+    const conBarra = (r) => (r.endsWith('/') ? r : `${r}/`);
+    const esperado = conBarra(REDIRIGIDAS.get(route) ?? (route === NOT_FOUND.route ? '/404' : route));
     if (canonico !== esperado) {
       throw new Error(`canónico ${canonico}, se esperaba ${esperado}`);
     }
@@ -257,7 +268,7 @@ const sitemap =
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   enSitemap
-    .map((r) => `  <url>\n    <loc>${ORIGIN}${r === '/' ? '/' : r}</loc>\n    <lastmod>${hoy}</lastmod>\n  </url>`)
+    .map((r) => `  <url>\n    <loc>${ORIGIN}${r === '/' ? '/' : `${r}/`}</loc>\n    <lastmod>${hoy}</lastmod>\n  </url>`)
     .join('\n') +
   '\n</urlset>\n';
 

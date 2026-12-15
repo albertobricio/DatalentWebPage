@@ -2,6 +2,7 @@
   <div class="container">
     <div class="contact__layout">
       <div class="contact__intro">
+        <app-breadcrumb class="contact__breadcrumb" [items]="breadcrumbItems" />
         <h1>Cuéntanos qué te está costando</h1>
         <p class="contact__promise">
           Con dos o tres frases basta: qué pasa, desde cuándo y qué te gustaría resolver.
@@ -93,7 +94,7 @@
 
             <div class="form-field">
               <label for="telefono">
-                Teléfono <span class="form-field__optional">(opcional)</span>
+                Teléfono&nbsp;<span class="form-field__optional">(opcional)</span>
               </label>
               <input
                 id="telefono"
@@ -120,7 +121,7 @@
           <div class="contact-form__row">
             <div class="form-field">
               <label for="empresa">
-                Empresa <span class="form-field__optional">(opcional)</span>
+                Empresa&nbsp;<span class="form-field__optional">(opcional)</span>
               </label>
               <input
                 id="empresa"
@@ -133,7 +134,7 @@
 
             <div class="form-field">
               <label for="tamano">
-                Tamaño de la empresa <span class="form-field__optional">(opcional)</span>
+                Tamaño de la empresa&nbsp;<span class="form-field__optional">(opcional)</span>
               </label>
               <select id="tamano" formControlName="tamano">
                 @for (size of companySizes; track size.value) {
@@ -220,9 +221,9 @@
             />
             <label for="privacidad">
               He leído y acepto la
-              <a href="assets/data-privacy.pdf" target="_blank" rel="noopener noreferrer"
+              @if (privacyLink.path) {<a [routerLink]="privacyLink.path">política de privacidad</a>} @else {<a [href]="privacyLink.href" target="_blank" rel="noopener noreferrer"
                 >política de privacidad<span class="visually-hidden"> (PDF, se abre en una pestaña nueva)</span></a
-              >
+              >}
               <span class="visually-hidden">(obligatorio)</span>
             </label>
             @if (form.controls.privacidad.invalid && form.controls.privacidad.touched) {
@@ -261,6 +262,15 @@
             </li>
           </ol>
         </div>
+        <!--
+          Segunda vía, a petición de Gema (15 dic. 2026): el formulario sigue
+          siendo la principal. Es el mismo correo del aviso legal.
+        -->
+        <p class="contact__email">
+          ¿Prefieres el correo? Escríbenos a
+          <a [href]="'mailto:' + publicEmail">{{ publicEmail }}</a>.
+          Tampoco ahí incluyas datos de tu plantilla ni de candidaturas.
+        </p>
       </aside>
     </div>
   </div>

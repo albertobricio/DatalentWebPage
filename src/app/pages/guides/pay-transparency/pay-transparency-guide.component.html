@@ -178,12 +178,22 @@
     </div>
   </app-section>
 
+  <!--
+    Cierre propio de la guía (auditoría del 15 dic. 2026): quien llega hasta
+    aquí ya sabe qué le pide la ley, y lo siguiente es saber qué le falta a
+    su empresa. Lleva al formulario con Norma ya elegido.
+  -->
   <app-section background="inverse">
     <div class="container cta-banner">
-      <h2>{{ closing.title }}</h2>
-      <p>{{ closing.text }}</p>
+      <h2>¿Qué le falta a tu empresa?</h2>
+      <p>
+        En una videollamada gratuita de 30 minutos repasamos contigo lo que pide esta guía y te
+        decimos qué tienes resuelto y por dónde empezar.
+      </p>
       <div class="cta-banner__actions">
-        <app-cta variant="diagnostico" />
+        <app-button variant="primary" routerLink="/contacto" [queryParams]="{ motivo: 'norma' }">
+          Pedir la revisión gratuita
+        </app-button>
       </div>
     </div>
   </app-section>

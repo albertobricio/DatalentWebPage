@@ -54,7 +54,7 @@ export class FaqComponent {
     this.seo.set({
       title: 'Preguntas frecuentes | Datalent Solutions',
       description:
-        'Respuestas para pymes sobre selección, formación, transparencia retributiva, uso de IA en RR. HH., protección de datos, precios y cómo empezar.',
+        'Respuestas claras para pymes sobre selección, formación, transparencia retributiva, IA en RR. HH., protección de datos y precios. ¿No está tu duda? Escríbenos.',
       path: '/faq',
       breadcrumbs: this.breadcrumbItems,
       faq: this.items,
