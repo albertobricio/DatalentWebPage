@@ -14,9 +14,13 @@
         <p class="pending-block__flag">Pendiente de datos: no se publica</p>
         <h2>{{ founder.heading }}</h2>
         <div class="founder">
-          <div class="founder__photo" role="img" [attr.aria-label]="founder.photoAlt">
-            <span>{{ founder.photo }}</span>
-          </div>
+          <img
+            class="founder__photo"
+            [src]="founder.photo"
+            [alt]="founder.photoAlt"
+            width="160"
+            height="160"
+          />
           <div>
             <p class="founder__name">{{ founder.name }}</p>
             <p class="founder__role">{{ founder.role }}</p>

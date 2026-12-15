@@ -341,16 +341,10 @@
 }
 
 .founder__photo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 1;
-  max-width: 160px;
-  padding: var(--space-sm);
+  width: 160px;
+  height: 160px;
   border-radius: 50%;
-  background-color: #fff3c4;
-  font-size: var(--font-size-body-sm);
-  text-align: center;
+  object-fit: cover;
 }
 
 .founder__name {

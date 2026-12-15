@@ -34,3 +34,17 @@ export const CONTACT_CLOSING = {
   title: 'Cuéntanos qué te está costando',
   text: 'Te respondemos en menos de 24 horas.',
 } as const;
+
+/**
+ * Cierre de Inicio: foto y frase de la fundadora. Frase y foto, de Gema
+ * (15 dic. 2026). La foto está recortada de la imagen que ella pasó.
+ */
+export const FOUNDER_QUOTE = {
+  heading: 'Habla con quien hace el trabajo',
+  quote: 'Creé Datalent para que las pymes cuiden a su equipo sin complicarse.',
+  name: 'Gema Morales',
+  role: 'fundadora de Datalent Solutions',
+  photo: 'assets/gema-morales.webp',
+  photoAlt: 'Gema Morales',
+  note: CONTACT_CLOSING.text,
+} as const;
