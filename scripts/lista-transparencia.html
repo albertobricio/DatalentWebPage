@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  Lista descargable de transparencia retributiva (una página A4).
+  De aquí sale src/assets/guias/lista-transparencia-retributiva.pdf con
+  `npm run lista`. Resume la guía (src/app/shared/content/pay-transparency-guide.ts):
+  cada casilla lleva el mismo artículo que la guía y no dice nada que la guía
+  no diga. Si cambia la guía, se cambia esto y se vuelve a generar el PDF.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Transparencia retributiva: lista para tu pyme | Datalent Solutions</title>
+<style>
+  @font-face { font-family: 'Inter'; src: url('../src/assets/fonts/inter-latin.woff2') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'Inter'; src: url('../src/assets/fonts/inter-latin-ext.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+0100-024F; }
+  @font-face { font-family: 'Source Serif 4'; src: url('../src/assets/fonts/source-serif-4-700-latin.woff2') format('woff2'); font-weight: 700; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 210mm; height: 297mm; padding: 11mm 15mm 9mm;
+    font-family: 'Inter', Arial, sans-serif; font-size: 8.9pt; line-height: 1.38;
+    color: #1a1815; background: #faf9f6;
+    display: flex; flex-direction: column;
+  }
+  .top { display: flex; justify-content: space-between; align-items: center; font-size: 8pt; color: #5e594e; }
+  .brand { display: flex; align-items: center; gap: 2mm; font-weight: 700; color: #1a1815; font-size: 9pt; }
+  .brand svg { width: 11mm; height: auto; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 20pt; line-height: 1.12; margin: 4mm 0 2mm; }
+  .lead { margin: 0 0 2.5mm; color: #3c3830; font-size: 9.4pt; max-width: 165mm; }
+  h2 { font-size: 10.5pt; margin: 3.2mm 0 1.6mm; color: #1f3d7a; }
+  h2 small { font-weight: 400; color: #5e594e; font-size: 8.4pt; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 5mm 1fr; gap: 2.4mm; padding: 1.2mm 0; border-bottom: 0.25mm solid #e3ded2; break-inside: avoid; }
+  .box { width: 4mm; height: 4mm; border: 0.35mm solid #1f3d7a; border-radius: 0.7mm; margin-top: 0.4mm; background: #fff; }
+  .src { display: block; color: #5e594e; font-size: 7.6pt; margin-top: 0.4mm; }
+  .note { margin: 2mm 0 0; font-size: 8.2pt; color: #3c3830; }
+  .warn { margin-top: 2.5mm; padding: 2.6mm 3.2mm; border-left: 0.9mm solid #1f3d7a; background: #f2f0ea; font-size: 8.4pt; }
+  .warn strong { color: #1f3d7a; }
+  footer { margin-top: auto; padding-top: 3mm; border-top: 0.3mm solid #c1baa8; font-size: 7.8pt; color: #5e594e; display: grid; grid-template-columns: 1fr auto; gap: 4mm; align-items: end; }
+  footer strong { color: #1a1815; }
+  .cta { text-align: right; }
+  .cta strong { color: #1f3d7a; font-size: 8.6pt; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <span class="brand"><!--LOGO-->Datalent Solutions</span>
+    <span>Guía práctica · Revisada en el BOE el 3 de diciembre de 2026</span>
+  </div>
+
+  <h1>Transparencia retributiva:<br>lista para tu pyme</h1>
+  <p class="lead">Marca lo que ya tienes resuelto. Lo que quede sin marcar es por donde empezar. Son obligaciones en vigor desde el 19 de noviembre de 2026 (Real Decreto-ley 39/2026), con el artículo de cada una.</p>
+
+  <h2>Para cualquier empresa, sea del tamaño que sea</h2>
+  <ul>
+    <li><span class="box"></span><span>Mis ofertas de empleo indican la retribución inicial del puesto y el convenio que se aplica, con un nombre de puesto neutro.<span class="src">Art. 5.g de la Ley 3/2023, de Empleo, añadido por el Real Decreto-ley 39/2026.</span></span></li>
+    <li><span class="box"></span><span>En mis procesos de selección nadie pregunta a las personas candidatas cuánto cobran o cobraban en otros trabajos.<span class="src">Art. 5.g de la Ley 3/2023, de Empleo.</span></span></li>
+    <li><span class="box"></span><span>Pago igual por un trabajo de igual valor, sin diferencias por sexo en ningún concepto.<span class="src">Art. 28.1 del Estatuto de los Trabajadores y art. 4 del RD 902/2020.</span></span></li>
+    <li><span class="box"></span><span>Tengo el registro retributivo del último año natural: media y mediana por sexo, por grupo, categoría o puesto, al año y por hora, desglosadas por concepto. Lo guardo cuatro años con los datos que lo sostienen.<span class="src">Art. 28.2 del Estatuto de los Trabajadores y art. 5 del RD 902/2020.</span></span></li>
+    <li><span class="box"></span><span>Si hay representación legal de la plantilla, la consulto al menos diez días antes de hacer o cambiar el registro, y sé qué parte del registro puede ver cada persona.<span class="src">Art. 28.2 del Estatuto de los Trabajadores y art. 5 del RD 902/2020.</span></span></li>
+    <li><span class="box"></span><span>Mi plantilla puede consultar, explicados de forma comprensible, los criterios con los que fijo los sueldos, incluidos los pluses que pago fuera de convenio.<span class="src">Art. 3.4 del RD 902/2020.</span></span></li>
+    <li><span class="box"></span><span>Sé quién contesta por escrito, en dos meses como máximo, a quien pida información sobre su sueldo y la media de su puesto, y recuerdo ese derecho a toda la plantilla una vez al año.<span class="src">Art. 10 del RD 902/2020.</span></span></li>
+    <li><span class="box"></span><span>Ningún contrato prohíbe contar lo que cobra cada persona. Esa cláusula sería nula.<span class="src">Art. 28.4 del Estatuto de los Trabajadores.</span></span></li>
+  </ul>
+
+  <h2>Además, si tienes 50 personas o más <small>en plantilla</small></h2>
+  <ul>
+    <li><span class="box"></span><span>Informo de los criterios de progresión salarial, es decir, de cómo se pasa a cobrar más, si están previstos.<span class="src">Art. 3.4.c del RD 902/2020.</span></span></li>
+    <li><span class="box"></span><span>Tengo un plan de igualdad negociado con la representación legal de la plantilla, que incluye una auditoría retributiva.<span class="src">Art. 45.2 de la Ley Orgánica 3/2007 y arts. 7 y 8.1.c del RD 902/2020.</span></span></li>
+    <li><span class="box"></span><span>Si lo que cobra de media un sexo supera al otro en un 25 % o más (de 50 a 99 personas) o en un 5 % o más (100 o más), lo justifico en el registro.<span class="src">Art. 28.3 del Estatuto de los Trabajadores.</span></span></li>
+    <li><span class="box"></span><span>Tengo apuntada la fecha de mi primer envío de datos de brecha salarial a la Comisión: antes del 8 de junio de 2031 si tengo de 50 a 149 personas, y antes del 8 de junio de 2027 si tengo 150 o más.<span class="src">Art. 11 y disposición transitoria segunda del RD 902/2020.</span></span></li>
+  </ul>
+  <p class="note">Con menos de 50 personas no se te añade nada de este bloque, salvo que tu convenio te pida un plan de igualdad (art. 45.3 de la Ley Orgánica 3/2007).</p>
+
+  <p class="warn"><strong>Si no se cumple.</strong> No cumplir las obligaciones del registro retributivo es una infracción grave, con multa de 751 a 7.500 euros (arts. 7.15 y 40.1.b de la LISOS).</p>
+
+  <footer>
+    <span>Esta lista resume la norma y no sustituye a tu asesoría laboral.<br>Guía completa, con todos los artículos y enlaces al BOE: <strong>datalentsolutions.com/guias/transparencia-retributiva</strong></span>
+    <span class="cta"><strong>¿Quieres saber qué te falta?</strong><br>Pide la revisión gratuita en datalentsolutions.com/contacto</span>
+  </footer>
+</body>
+</html>

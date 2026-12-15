@@ -54,6 +54,8 @@ export class PayTransparencyGuideComponent {
   ] as const;
 
   protected readonly guide = PAY_GUIDE;
+  /** Lista de una página para imprimir (npm run lista). */
+  protected readonly checklistPdf = '/assets/guias/lista-transparencia-retributiva.pdf';
   protected readonly allCompanies = GUIDE_ALL_COMPANIES;
   protected readonly bySize = GUIDE_BY_SIZE;
   protected readonly consequences = GUIDE_CONSEQUENCES;

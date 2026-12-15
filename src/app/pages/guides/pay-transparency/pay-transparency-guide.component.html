@@ -141,6 +141,13 @@
           <li>{{ step }}</li>
         }
       </ol>
+      <!-- Lista de una página para imprimir y marcar (scripts/lista-transparencia.html). -->
+      <p class="download">
+        <a class="text-link" [href]="checklistPdf" download>
+          Descarga la lista para marcar lo que ya tienes
+          <span class="download__meta">(PDF, una página)</span>
+        </a>
+      </p>
     </div>
   </app-section>
 
@@ -206,6 +213,9 @@
       <div class="cta-banner__actions">
         <app-button variant="primary" routerLink="/contacto" [queryParams]="{ motivo: 'norma' }">
           Pedir la revisión gratuita
+        </app-button>
+        <app-button variant="secondary" [href]="checklistPdf">
+          Descargar la lista (PDF)
         </app-button>
       </div>
     </div>

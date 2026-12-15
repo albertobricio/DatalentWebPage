@@ -10,7 +10,8 @@
     "lint": "ng lint",
     "e2e": "ng e2e",
     "prerender": "node prerender.mjs",
-    "marca": "node scripts/generar-marca.mjs"
+    "marca": "node scripts/generar-marca.mjs",
+    "lista": "node scripts/generar-lista-transparencia.mjs"
   },
   "private": true,
   "dependencies": {
