@@ -10,7 +10,7 @@ import { CONTACT_CLOSING } from '../../../shared/content/approach';
 import { SITE_FAQ_ITEMS } from '../../../shared/content/faq-items';
 import { SERVICES, SERVICES_TOGETHER, Service, ServiceId, servicePath } from '../../../shared/content/services';
 import { SeoService } from '../../../shared/seo.service';
-import { PendingCase, PendingPrice, SERVICE_CASES, SERVICE_PRICES } from '../../../shared/content/pending';
+import { PendingPrice, SERVICE_PRICES } from '../../../shared/content/pending';
 import { environment } from '../../../../environments/environment';
 
 const ORIGIN = 'https://datalentsolutions.com';
@@ -47,7 +47,6 @@ export class ServiceDetailComponent {
   protected readonly closing = CONTACT_CLOSING;
   protected readonly servicePath = servicePath;
   protected readonly showPending = environment.showPending;
-  protected readonly serviceCase: PendingCase;
   protected readonly servicePrice: PendingPrice;
 
   constructor() {
@@ -57,7 +56,6 @@ export class ServiceDetailComponent {
       throw new Error(`No hay ningún servicio con el id «${id}»`);
     }
     this.service = service;
-    this.serviceCase = SERVICE_CASES[service.id];
     this.servicePrice = SERVICE_PRICES[service.id];
     this.faq = service.faq.map((index) => SITE_FAQ_ITEMS[index]).filter((item): item is FaqItem => !!item);
     this.others = SERVICES.filter((other) => other.id !== service.id);

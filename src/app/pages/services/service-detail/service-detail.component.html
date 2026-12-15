@@ -65,31 +65,16 @@
     <app-section>
       <div class="container pending-block">
         <p class="pending-block__flag">Pendiente de datos: no se publica</p>
-        <div class="detail__grid">
-          <div class="detail__col">
-            <h2>Un caso real, sin nombres</h2>
-            <dl class="term-list">
-              <dt>La situación</dt>
-              <dd class="pending-block__missing">{{ serviceCase.situation }}</dd>
-              <dt>Qué hicimos</dt>
-              <dd class="pending-block__missing">{{ serviceCase.work }}</dd>
-              <dt>El resultado</dt>
-              <dd class="pending-block__missing">{{ serviceCase.result }}</dd>
-            </dl>
-          </div>
-          <div class="detail__col">
-            <h2>Cuánto cuesta</h2>
-            <p>Cada proyecto se presupuesta cerrado, antes de empezar. Como referencia:</p>
-            <dl class="term-list">
-              <dt>Proyecto típico</dt>
-              <dd class="pending-block__missing">{{ servicePrice.typical }}</dd>
-              <dt>Qué incluye</dt>
-              <dd class="pending-block__missing">{{ servicePrice.includes }}</dd>
-              <dt>Precio orientativo</dt>
-              <dd class="pending-block__missing">{{ servicePrice.price }}</dd>
-            </dl>
-          </div>
-        </div>
+        <h2>Cuánto cuesta</h2>
+        <p>Cada proyecto se presupuesta cerrado, antes de empezar. Como referencia:</p>
+        <dl class="term-list">
+          <dt>Proyecto típico</dt>
+          <dd class="pending-block__missing">{{ servicePrice.typical }}</dd>
+          <dt>Qué incluye</dt>
+          <dd class="pending-block__missing">{{ servicePrice.includes }}</dd>
+          <dt>Precio orientativo</dt>
+          <dd class="pending-block__missing">{{ servicePrice.price }}</dd>
+        </dl>
       </div>
     </app-section>
   }
