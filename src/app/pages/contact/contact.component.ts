@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { OWNER, PRIVACY_LINK } from '../../shared/content/legal';
+import { PRIVACY_LINK } from '../../shared/content/legal';
 import { BreadcrumbComponent, BreadcrumbItem } from '../../shared/components/breadcrumb/breadcrumb.component';
 import { environment } from '../../../environments/environment';
 import { CONTACT_LIMITS, EmailService } from '../../providers/email.service';
@@ -100,14 +100,12 @@ export class ContactComponent {
   protected readonly companySizes = COMPANY_SIZES;
   protected readonly limits = CONTACT_LIMITS;
   /**
-   * Destinatario del formulario (EmailJS). No se muestra: desde el 15 dic.
-   * 2026 el correo visible es el genérico de content/legal.ts (decisión de
-   * Gema, auditoría del 15 dic.).
+   * Destinatario del formulario (EmailJS) y correo visible junto a él. Gema
+   * decidió el 15 dic. 2026 que en Contacto se vea este y no el genérico
+   * privacidad@, que queda para las páginas legales (content/legal.ts).
    */
   private readonly contactEmail = environment.contactEmail;
-
-  /** El correo visible junto al formulario: el del aviso legal (content/legal.ts). */
-  protected readonly publicEmail = OWNER.email;
+  protected readonly publicEmail = environment.contactEmail;
   protected readonly privacyLink = PRIVACY_LINK;
 
   /** Migas visibles, como en el resto de páginas (auditoría del 15 dic. 2026). */
