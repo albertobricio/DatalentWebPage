@@ -4,7 +4,6 @@ import { HeroComponent } from '../../shared/components/hero/hero.component';
 import { SectionComponent } from '../../shared/components/section/section.component';
 import { ServiceSymbolComponent } from '../../shared/components/service-symbol/service-symbol.component';
 import { ApproachBlockComponent } from '../../shared/components/approach-block/approach-block.component';
-import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { TimelineComponent, TimelineStep } from '../../shared/components/timeline/timeline.component';
 import { APPROACH, FOUNDER_QUOTE } from '../../shared/content/approach';
 import { AUDIENCES, SERVICES, SERVICES_TOGETHER, servicePath } from '../../shared/content/services';
@@ -29,7 +28,6 @@ import { SeoService } from '../../shared/seo.service';
     SectionComponent,
     ServiceSymbolComponent,
     ApproachBlockComponent,
-    CtaComponent,
     TimelineComponent,
   ],
   templateUrl: './home.component.html',

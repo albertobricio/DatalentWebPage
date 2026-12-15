@@ -152,10 +152,7 @@ h2 {
 }
 
 .founder-quote__author {
-  margin: var(--space-sm) 0 var(--space-lg);
-  font-size: var(--font-size-body-sm);
-}
-
-.founder-quote__note {
+  // Sin botón debajo desde el 15 dic. 2026 (Gema lo quitó): la firma cierra.
+  margin: var(--space-sm) 0 0;
   font-size: var(--font-size-body-sm);
 }
