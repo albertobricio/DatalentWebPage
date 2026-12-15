@@ -24,13 +24,19 @@
 
   <app-section background="secondary">
     <div class="container">
-      <h2>¿Por dónde empezar?</h2>
+      <div class="home__measure">
+        <h2>¿Por dónde empezar?</h2>
+        <p class="section-intro">
+          Tres servicios que puedes contratar por separado. Elige el que se parece a lo que te pasa.
+        </p>
+      </div>
       <ul class="entry" role="list">
         @for (service of services; track service.id) {
           <li>
             <a class="entry__link symbol-trigger" [routerLink]="servicePath(service.id)">
               <app-service-symbol class="entry__symbol" [service]="service.id" />
               <span class="entry__situation">«{{ service.situation }}»</span>
+              <span class="entry__summary">{{ service.summary }}</span>
               <span class="entry__service">
                 {{ service.name }}: {{ service.subtitle }} <span aria-hidden="true">→</span>
               </span>
@@ -38,12 +44,6 @@
           </li>
         }
       </ul>
-    </div>
-  </app-section>
-
-  <app-section background="inverse">
-    <div class="container">
-      <app-service-pillars />
     </div>
   </app-section>
 

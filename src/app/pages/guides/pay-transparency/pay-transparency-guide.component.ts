@@ -41,6 +41,18 @@ const ORIGIN = 'https://datalentsolutions.com';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PayTransparencyGuideComponent {
+  /** Índice de la guía: cada entrada baja a su título (anchorScrolling). */
+  protected readonly guidePath = '/guias/transparencia-retributiva';
+  protected readonly toc = [
+    { id: 'tamano', label: 'Qué te toca según tu tamaño' },
+    { id: 'obligaciones', label: 'Lo que te toca seas del tamaño que seas' },
+    { id: 'segun-plantilla', label: 'Lo que depende del número de personas' },
+    { id: 'sanciones', label: 'Qué pasa si no se cumple' },
+    { id: 'por-donde-empezar', label: 'Por dónde empezar' },
+    { id: 'contigo', label: 'Si quieres que lo hagamos contigo' },
+    { id: 'fuentes', label: 'Fuentes' },
+  ] as const;
+
   protected readonly guide = PAY_GUIDE;
   protected readonly allCompanies = GUIDE_ALL_COMPANIES;
   protected readonly bySize = GUIDE_BY_SIZE;

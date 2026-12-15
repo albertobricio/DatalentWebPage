@@ -92,6 +92,10 @@ h2 {
   line-height: var(--line-height-body-lg);
 }
 
+.entry__summary {
+  color: var(--color-slate);
+}
+
 .entry__service {
   margin-top: auto;
   color: var(--color-signal);

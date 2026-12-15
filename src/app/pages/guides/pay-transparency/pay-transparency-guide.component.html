@@ -12,7 +12,16 @@
     <div class="container">
       <p class="guide__limits">{{ guide.limits }}</p>
 
-      <h2>¿Qué te toca según tu tamaño?</h2>
+      <nav class="toc" aria-labelledby="toc-title">
+        <p id="toc-title" class="toc__title">En esta guía</p>
+        <ul class="toc__list" role="list">
+          @for (entry of toc; track entry.id) {
+            <li><a [routerLink]="guidePath" [fragment]="entry.id">{{ entry.label }}</a></li>
+          }
+        </ul>
+      </nav>
+
+      <h2 id="tamano">¿Qué te toca según tu tamaño?</h2>
       <p class="section-intro">
         Elige cuántas personas trabajan en tu empresa y verás qué obligaciones se suman a las que
         tiene cualquier empresa.
@@ -73,7 +82,7 @@
 
   <app-section>
     <div class="container">
-      <h2>Lo que te toca seas del tamaño que seas</h2>
+      <h2 id="obligaciones">Lo que te toca seas del tamaño que seas</h2>
       <ol class="duties" role="list">
         @for (item of allCompanies; track item.title; let n = $index) {
           <li class="duty">
@@ -91,7 +100,7 @@
 
   <app-section background="secondary">
     <div class="container">
-      <h2>Lo que depende del número de personas</h2>
+      <h2 id="segun-plantilla">Lo que depende del número de personas</h2>
       <ul class="sized" role="list">
         @for (item of bySize; track item.text) {
           <li class="sized__item">
@@ -107,7 +116,7 @@
 
   <app-section>
     <div class="container">
-      <h2>Qué pasa si no se cumple</h2>
+      <h2 id="sanciones">Qué pasa si no se cumple</h2>
       <ul class="consequences" role="list">
         @for (item of consequences; track item.title) {
           <li class="consequence">
@@ -122,7 +131,7 @@
 
   <app-section background="secondary">
     <div class="container">
-      <h2>Por dónde empezar</h2>
+      <h2 id="por-donde-empezar">Por dónde empezar</h2>
       <ol class="steps">
         @for (step of firstSteps; track step) {
           <li>{{ step }}</li>
@@ -133,7 +142,7 @@
 
   <app-section>
     <div class="container">
-      <h2>Si quieres que lo hagamos contigo</h2>
+      <h2 id="contigo">Si quieres que lo hagamos contigo</h2>
       <div class="help">
         <div class="help__item">
           <h3>Con Norma</h3>
@@ -163,7 +172,7 @@
 
   <app-section background="secondary">
     <div class="container">
-      <h2>Fuentes</h2>
+      <h2 id="fuentes">Fuentes</h2>
       <p class="section-intro">
         Todas las obligaciones de esta guía se han leído en el Boletín Oficial del Estado. Última
         revisión: {{ guide.reviewedLabel }}.

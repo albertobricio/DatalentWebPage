@@ -41,7 +41,9 @@
   // transform: typography-rules.md explicitly overrides design-tokens.md's
   // original all-caps spec, correcting the current site's all-caps button
   // treatment (see logo-principles.md's matching correction on the wordmark).
-  --font-size-label: 0.8125rem; // 13px
+  // 15px desde la auditoría de uso del 15 dic. 2026: a 13px los botones, las
+  // etiquetas del formulario y los enlaces sueltos se leían mal en móvil.
+  --font-size-label: 0.9375rem; // 15px
   --line-height-label: 1.2;
   --font-weight-label: 600;
 
