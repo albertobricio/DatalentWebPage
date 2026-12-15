@@ -7,7 +7,10 @@
         Selección, formación, datos, IA y precios, respondidas sin rodeos.
       </p>
 
-      <app-faq-accordion [items]="items" group="faq" />
+      @for (group of groups; track group.id) {
+        <h2 class="faq__group" [id]="group.id">{{ group.title }}</h2>
+        <app-faq-accordion [items]="group.items" group="faq" />
+      }
     </div>
   </section>
 

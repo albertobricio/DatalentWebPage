@@ -45,6 +45,20 @@ export class FaqComponent {
 
   protected readonly items = SITE_FAQ_ITEMS;
 
+  /**
+   * Las 14 preguntas, agrupadas por tema para poder ojearlas (auditoría de
+   * uso del 15 dic. 2026). Van por posición en SITE_FAQ_ITEMS, como en
+   * services.ts y Aura: el orden del array no cambia, así que el marcado
+   * FAQPage y las demás referencias siguen igual. Si se añade una pregunta,
+   * hay que ponerla también en un grupo.
+   */
+  protected readonly groups = [
+    { id: 'datalent', title: 'Sobre Datalent', indexes: [0, 2, 12, 13] },
+    { id: 'seleccion', title: 'Selección, IA y datos de las personas', indexes: [3, 5, 4] },
+    { id: 'ley', title: 'Ley y cumplimiento', indexes: [6, 7] },
+    { id: 'trabajar', title: 'Precio, programas y forma de trabajar', indexes: [9, 10, 11, 1, 8] },
+  ].map((group) => ({ ...group, items: group.indexes.map((index) => SITE_FAQ_ITEMS[index]) }));
+
   protected readonly breadcrumbItems: BreadcrumbItem[] = [
     { label: 'Inicio', url: '/' },
     { label: 'Preguntas frecuentes' },
