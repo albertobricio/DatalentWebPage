@@ -66,7 +66,7 @@ export const SERVICES: readonly Service[] = [
     summary:
       'Definimos el puesto contigo, evaluamos a las personas candidatas con método y te explicamos por qué te proponemos a cada una.',
     audience:
-      'Para pymes que van a cubrir un puesto y no tienen quien lleve la selección, o que ya han contratado a alguien que no encajó y quieren entender por qué.',
+      'Para pymes que van a cubrir un puesto y no tienen quien lleve la selección, para equipos de RR. HH. que quieren un método de selección estructurado y documentado, o para quien ya contrató a alguien que no encajó y quiere entender por qué.',
     includes: [
       {
         text: 'Definición del puesto contigo: qué hará la persona, qué necesita saber y en qué equipo entra.',
@@ -113,7 +113,7 @@ export const SERVICES: readonly Service[] = [
     summary:
       'Formación práctica para quienes gestionan personas: entrevistar con método, leer los datos de la plantilla y usar IA con criterio.',
     audience:
-      'Para responsables de RR. HH., administración y mandos que gestionan personas en su día a día y no tienen perfil técnico.',
+      'Para responsables de administración y mandos que gestionan personas sin tener perfil técnico, y para equipos de RR. HH. que empiezan a trabajar con datos e IA y quieren hacerlo con criterio.',
     includes: [
       { text: 'Sesiones prácticas con situaciones de tu empresa y datos ficticios o anonimizados.' },
       {
@@ -147,7 +147,7 @@ export const SERVICES: readonly Service[] = [
     summary:
       'Ponemos en orden los datos de tu plantilla, aclaramos qué te obliga en sueldos, privacidad e IA y te decimos por dónde empezar.',
     audience:
-      'Para pymes con los datos de personal repartidos entre hojas de cálculo, correos y programas que no coinciden, o con dudas sobre qué les obliga en sueldos, privacidad e IA.',
+      'Para pymes con los datos de personal repartidos entre hojas de cálculo, correos y programas que no coinciden, para departamentos de RR. HH. que están digitalizando su gestión y quieren hacerlo con los datos en orden, y para quien tiene dudas sobre qué le obliga en sueldos, privacidad e IA.',
     includes: [
       {
         text: 'Revisión inicial: qué datos de personas tienes, dónde están, quién accede y de cuáles no te puedes fiar.',
@@ -176,7 +176,7 @@ export const SERVICES: readonly Service[] = [
         'registro retributivo pymes, transparencia retributiva, protección de datos de la plantilla, Reglamento de IA en RR. HH.',
     },
     // Transparencia retributiva, límites de Norma, programas y precio.
-    faq: [6, 7, 8, 10],
+    faq: [6, 7, 8, 10, 13],
     guide: {
       label: 'Transparencia retributiva: qué te exige la ley si tienes una pyme',
       path: '/guias/transparencia-retributiva',
@@ -185,6 +185,26 @@ export const SERVICES: readonly Service[] = [
 ];
 
 /** «Cómo se complementan». Es un ejemplo, y el texto lo dice: no es un cliente. */
+/**
+ * Los dos tipos de empresa con los que trabaja Datalent (decidido por Gema el
+ * 15 de diciembre de 2026): sin departamento de RR. HH., o con uno que necesita
+ * acompañamiento para trabajar con datos e IA. Datalent no vende ni implanta
+ * programas: el acompañamiento es Nexum, Praxis y Norma.
+ */
+export const AUDIENCES = {
+  title: 'Con o sin departamento de RR. HH.',
+  items: [
+    {
+      title: 'Si no tienes departamento de RR. HH.',
+      text: 'La selección, la formación y los datos de la plantilla los lleva la dirección o administración, además de todo lo demás. Te damos método para contratar, formación para quien gestiona personas y los datos y las obligaciones en orden, sin tener que montar un departamento.',
+    },
+    {
+      title: 'Si ya tienes departamento de RR. HH.',
+      text: 'Tu equipo quiere trabajar con datos y con IA, y necesita hacerlo con orden. Te acompañamos en ese paso: datos de personal fiables, pautas para usar la IA, formación práctica y un método de selección común. Trabajamos con las herramientas que ya usáis y no vendemos programas.',
+    },
+  ],
+} as const;
+
 export const SERVICES_TOGETHER = {
   title: 'Cómo se complementan',
   intro: 'Imagina una empresa de 30 personas que abre una vacante.',

@@ -19,7 +19,7 @@ export const SITE_FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: '¿Qué hace exactamente Datalent Solutions?',
     answer:
-      '<p>Ayudamos a pymes a gestionar mejor a las personas con tres servicios: <strong>Nexum</strong> (selección de personal con criterio), <strong>Praxis</strong> (formación aplicada en personas, datos e IA) y <strong>Norma</strong> (orden de datos, IA y cumplimiento en RR. HH.). Puedes contratar uno solo.</p>',
+      '<p>Ayudamos a pymes a gestionar mejor a las personas, tengan o no departamento de RR. HH., con tres servicios: <strong>Nexum</strong> (selección de personal con criterio), <strong>Praxis</strong> (formación aplicada en personas, datos e IA) y <strong>Norma</strong> (orden de datos, IA y cumplimiento en RR. HH.). Puedes contratar uno solo.</p>',
   },
   // 1
   {
@@ -92,5 +92,11 @@ export const SITE_FAQ_ITEMS: readonly FaqItem[] = [
     question: '¿Trabajáis con empresas pequeñas o sin departamento de RR. HH.?',
     answer:
       '<p>Sí. Trabajamos con pymes, y no hace falta tener departamento de RR. HH. ni los datos ordenados. Si vemos que todavía no te compensa, te lo decimos.</p>',
+  },
+  // 13
+  {
+    question: 'Ya tenemos departamento de RR. HH. ¿En qué nos podéis ayudar?',
+    answer:
+      '<p>En el paso a trabajar con datos e IA. Ponemos en orden los datos de personal (Norma), formamos al equipo para leerlos y para usar la IA con criterio (Praxis) y, si lo necesitáis, os ayudamos a tener un método de selección común y documentado (Nexum).</p><p>No vendemos ni implantamos programas: trabajamos con las herramientas que ya usáis. Si alguna filtra o evalúa candidaturas, es de alto riesgo según el Reglamento europeo de IA (anexo III, punto 4, del Reglamento (UE) 2024/1689) y una persona tiene que revisar cada caso.</p>',
   },
 ];
