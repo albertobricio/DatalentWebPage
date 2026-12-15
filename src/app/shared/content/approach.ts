@@ -41,7 +41,7 @@ export const CONTACT_CLOSING = {
 
 /**
  * Cierre de Inicio: foto y frase de la fundadora. Frase y foto, de Gema
- * (15 dic. 2026). La foto está recortada de la imagen que ella pasó.
+ * (15 dic. 2026). La foto es la original que pasó Gema el 15 dic. 2026, recortada en cuadrado (480 px).
  */
 export const FOUNDER_QUOTE = {
   heading: 'Habla con quien hace el trabajo',
