@@ -2,14 +2,13 @@
   <app-hero
     eyebrow="Nuestro enfoque"
     [title]="approach.title"
-    [description]="approach.founder"
+    [description]="approach.pageIntro"
     ctaVariant="diagnostico"
     [breadcrumbItems]="breadcrumbItems"
   />
 
-  <app-section>
+  <app-section class="why__founder">
     <div class="container">
-      <h2>{{ founder.heading }}</h2>
       <div class="founder">
         <img
           class="founder__photo"
@@ -19,7 +18,7 @@
           height="160"
         />
         <div>
-          <p class="founder__name">{{ founder.name }}</p>
+          <h2 class="founder__name">{{ founder.name }}</h2>
           <p class="founder__role">{{ founder.role }}</p>
           <p>{{ founder.background }}</p>
           <p>{{ founder.experience }}</p>

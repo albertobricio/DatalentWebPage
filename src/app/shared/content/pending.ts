@@ -17,7 +17,6 @@ export { PENDING };
 /** Perfil de la fundadora para Nuestro enfoque. Formación: la única versión
  * aprobada (.claude/memory/positioning-decisions.md), sin certificación DAMA. */
 export const FOUNDER_PROFILE = {
-  heading: 'Quién hace el trabajo',
   name: 'Gema Morales',
   role: 'Fundadora de Datalent Solutions',
   photoAlt: 'Gema Morales, fundadora de Datalent Solutions',

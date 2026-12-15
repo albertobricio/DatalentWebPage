@@ -9,6 +9,10 @@ export const APPROACH = {
   title: 'El mismo criterio para elegir, formar y ordenar',
   founder:
     'Detrás de Datalent Solutions está su fundadora, con formación en Psicología y Recursos Humanos, especializada en People Analytics y Gestión del Talento Digital, y con fundamentos en gobierno y gestión de datos (enfoque DAMA).',
+  /** Entradilla de Nuestro enfoque. La formación ya está en el bloque de la
+   * fundadora, justo debajo: aquí no se repite (Gema, 15 dic. 2026). */
+  pageIntro:
+    'Cada proyecto lo lleva su fundadora de principio a fin. Aquí tienes quién es y en qué se apoya para trabajar.',
   lead: 'Cada base tiene un uso concreto:',
   bases: [
     { name: 'Psicología', use: 'Evaluar con método y vigilar los sesgos al entrevistar.' },
