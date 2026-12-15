@@ -50,5 +50,4 @@ export const FOUNDER_QUOTE = {
   role: 'fundadora de Datalent Solutions',
   photo: 'assets/gema-morales.webp',
   photoAlt: 'Gema Morales',
-  note: CONTACT_CLOSING.text,
 } as const;
