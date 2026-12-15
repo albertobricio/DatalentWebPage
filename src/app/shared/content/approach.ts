@@ -29,8 +29,8 @@ export const APPROACH = {
       use: 'Que cada dato tenga una definición, un responsable y una calidad conocida.',
     },
   ],
-  closing:
-    'Quien habla contigo es quien hace el trabajo. No vendemos programas ni sistemas de IA. Si tu caso necesita un perfil técnico o jurídico, te lo decimos al principio.',
+  // «Quien habla contigo es quien hace el trabajo…» se quitó de Nuestro
+  // enfoque y de Inicio a petición de Gema (15 dic. 2026).
 } as const;
 
 /** Cierre de todas las páginas. El texto del bloque de contacto, en corto. */
