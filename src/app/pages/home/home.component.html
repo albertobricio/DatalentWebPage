@@ -71,29 +71,4 @@
       </a>
     </div>
   </app-section>
-
-  <app-section background="inverse">
-    <div class="container">
-      <h2 class="visually-hidden">{{ founderQuote.heading }}</h2>
-      <figure class="founder-quote">
-        <img
-          class="founder-quote__photo"
-          [src]="founderQuote.photo"
-          [alt]="founderQuote.photoAlt"
-          width="160"
-          height="160"
-          loading="lazy"
-          decoding="async"
-        />
-        <div class="founder-quote__body">
-          <blockquote class="founder-quote__text">
-            <p>«{{ founderQuote.quote }}»</p>
-          </blockquote>
-          <figcaption class="founder-quote__author">
-            {{ founderQuote.name }}, {{ founderQuote.role }}
-          </figcaption>
-        </div>
-      </figure>
-    </div>
-  </app-section>
 </article>

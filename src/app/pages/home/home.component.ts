@@ -5,7 +5,7 @@ import { SectionComponent } from '../../shared/components/section/section.compon
 import { ServiceSymbolComponent } from '../../shared/components/service-symbol/service-symbol.component';
 import { ApproachBlockComponent } from '../../shared/components/approach-block/approach-block.component';
 import { TimelineComponent, TimelineStep } from '../../shared/components/timeline/timeline.component';
-import { APPROACH, FOUNDER_QUOTE } from '../../shared/content/approach';
+import { APPROACH } from '../../shared/content/approach';
 import { AUDIENCES, SERVICES, SERVICES_TOGETHER, servicePath } from '../../shared/content/services';
 import { SeoService } from '../../shared/seo.service';
 
@@ -40,7 +40,6 @@ export class HomeComponent {
   protected readonly audiences = AUDIENCES;
   protected readonly together = SERVICES_TOGETHER;
   protected readonly approach = APPROACH;
-  protected readonly founderQuote = FOUNDER_QUOTE;
   protected readonly steps: TimelineStep[] = SERVICES_TOGETHER.steps.map((step) => ({ ...step }));
 
   constructor() {
