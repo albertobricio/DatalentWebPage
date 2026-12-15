@@ -1,10 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HeroComponent } from '../../../shared/components/hero/hero.component';
-import { CtaComponent } from '../../../shared/components/cta/cta.component';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { SectionComponent } from '../../../shared/components/section/section.component';
 import { BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb.component';
-import { CONTACT_CLOSING } from '../../../shared/content/approach';
 import {
   GUIDE_ALL_COMPANIES,
   GUIDE_BY_SIZE,
@@ -36,7 +35,7 @@ const ORIGIN = 'https://datalentsolutions.com';
 @Component({
   selector: 'app-pay-transparency-guide',
   standalone: true,
-  imports: [RouterLink, HeroComponent, CtaComponent, SectionComponent],
+  imports: [RouterLink, HeroComponent, ButtonComponent, SectionComponent],
   templateUrl: './pay-transparency-guide.component.html',
   styleUrl: './pay-transparency-guide.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,7 +49,6 @@ export class PayTransparencyGuideComponent {
   protected readonly bands = GUIDE_SIZE_BANDS;
   protected readonly sources = GUIDE_SOURCES;
   protected readonly under50 = GUIDE_UNDER_50;
-  protected readonly closing = CONTACT_CLOSING;
   protected readonly sizeLabel = sizeLabel;
   protected readonly normaPath = servicePath('norma');
   protected readonly nexumPath = servicePath('nexum');

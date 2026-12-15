@@ -46,6 +46,16 @@ export interface SeoFaq {
 const ORIGIN = 'https://datalentsolutions.com';
 
 /**
+ * URL absoluta de una página, siempre con barra final. GitHub Pages sirve
+ * cada página desde su carpeta y responde a /faq con una redirección 301 a
+ * /faq/: un canónico sin barra apuntaba a una URL que redirige (auditoría del
+ * 15 dic. 2026). prerender.mjs genera el sitemap con la misma regla.
+ */
+export function pageUrl(path: string): string {
+  return `${ORIGIN}${path.endsWith('/') ? path : `${path}/`}`;
+}
+
+/**
  * La directiva de index.html. Antes `set()` la sustituía por un escueto
  * "index, follow" en cuanto arrancaba cualquier página, con lo que se perdían
  * max-snippet y max-image-preview: los permisos que dejan al buscador mostrar
@@ -94,7 +104,7 @@ export class SeoService {
   private static readonly JSON_LD_ID = 'page-structured-data';
 
   set(cfg: SeoConfig): void {
-    const url = `${ORIGIN}${cfg.path === '/' ? '' : cfg.path}`;
+    const url = pageUrl(cfg.path);
 
     this.titleService.setTitle(cfg.title);
     this.meta.updateTag({ name: 'description', content: cfg.description });
@@ -150,7 +160,7 @@ export class SeoService {
           item:
             index === cfg.breadcrumbs!.length - 1 || !crumb.url
               ? url
-              : `${ORIGIN}${crumb.url === '/' ? '/' : crumb.url}`,
+              : pageUrl(crumb.url),
         })),
       });
     }

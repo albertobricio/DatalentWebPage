@@ -87,19 +87,15 @@
         <ul class="footer__list">
           @for (item of legalLinks; track item.label) {
             <li>
-              <a [href]="item.href" target="_blank" rel="noopener noreferrer"
-                >{{ item.label }}<span class="visually-hidden"> (PDF, se abre en una pestaña nueva)</span></a
-              >
+              @if (item.path) {
+                <a [routerLink]="item.path">{{ item.label }}</a>
+              } @else {
+                <a [href]="item.href" target="_blank" rel="noopener noreferrer"
+                  >{{ item.label }}<span class="visually-hidden"> (PDF, se abre en una pestaña nueva)</span></a
+                >
+              }
             </li>
           }
-          <li>
-            <a routerLink="/confianza">Cómo tratamos los datos</a>
-          </li>
-          <li>
-            <button type="button" class="footer__consent" (click)="openCookieSettings()">
-              Configurar cookies
-            </button>
-          </li>
         </ul>
       </div>
     </div>

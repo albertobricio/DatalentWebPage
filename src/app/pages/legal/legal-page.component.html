@@ -1,0 +1,71 @@
+<article>
+  <app-hero
+    [eyebrow]="page.eyebrow"
+    [title]="page.title"
+    [description]="page.intro"
+    [withCta]="false"
+    [breadcrumbItems]="breadcrumbItems"
+  />
+
+  <app-section>
+    <div class="container container--prose legal">
+      <p class="legal__updated">Última actualización: {{ page.updated }}</p>
+
+      @for (section of page.sections; track section.heading) {
+        <section class="legal__section">
+          <h2>{{ section.heading }}</h2>
+          @for (text of section.paragraphs ?? []; track text) {
+            <p [class.legal__pending]="isPending(text)">{{ text }}</p>
+          }
+          @if (section.list) {
+            <ul>
+              @for (item of section.list; track item) {
+                <li [class.legal__pending]="isPending(item)">{{ item }}</li>
+              }
+            </ul>
+          }
+          @if (section.table; as table) {
+            <div class="legal__table-wrap" role="region" [attr.aria-label]="table.caption" tabindex="0">
+              <table class="legal__table">
+                <caption>{{ table.caption }}</caption>
+                <thead>
+                  <tr>
+                    @for (cell of table.head; track cell) {
+                      <th scope="col">{{ cell }}</th>
+                    }
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of table.rows; track $index) {
+                    <tr>
+                      @for (cell of row; track $index) {
+                        <td [class.legal__pending]="isPending(cell)">{{ cell }}</td>
+                      }
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+          @for (text of section.after ?? []; track text) {
+            <p [class.legal__pending]="isPending(text)">{{ text }}</p>
+          }
+        </section>
+      }
+
+      <nav class="legal__more" aria-label="Más información legal">
+        @for (link of legalLinks; track link.label) {
+          @if (link.path) {
+            @if (link.path !== page.path) {
+              <a [routerLink]="link.path">{{ link.label }}</a>
+            }
+          } @else {
+            <a [href]="link.href" target="_blank" rel="noopener noreferrer"
+              >{{ link.label }}<span class="visually-hidden"> (PDF, se abre en una pestaña nueva)</span></a
+            >
+          }
+        }
+      </nav>
+    </div>
+  </app-section>
+</article>

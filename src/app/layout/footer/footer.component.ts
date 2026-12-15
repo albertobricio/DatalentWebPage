@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LogoComponent } from '../../shared/components/logo/logo.component';
 import { SERVICES, servicePath } from '../../shared/content/services';
-import { CookieConsentService } from '../../shared/cookie-consent.service';
+import { FOOTER_LEGAL_LINKS } from '../../shared/content/legal';
 
 interface FooterLink {
   readonly label: string;
@@ -31,10 +31,8 @@ const COMPANY_LINKS: readonly FooterLink[] = [
   { label: 'Contacto', path: '/contacto' },
 ];
 
-const LEGAL_LINKS: readonly FooterLink[] = [
-  { label: 'Política de privacidad', href: 'assets/data-privacy.pdf' },
-  { label: 'Política de cookies', href: 'assets/cookie-policy.pdf' },
-];
+/** Páginas legales completas y, mientras falte, el PDF de privacidad (content/legal.ts). */
+const LEGAL_LINKS: readonly FooterLink[] = FOOTER_LEGAL_LINKS;
 
 @Component({
   selector: 'app-footer',
@@ -48,13 +46,6 @@ export class FooterComponent {
   protected readonly practices = PRACTICES;
   protected readonly companyLinks = COMPANY_LINKS;
   protected readonly legalLinks = LEGAL_LINKS;
-  /** Desde dic. 2026 el pie dice 2027. A partir de 2028 sigue el año en curso. */
-  protected readonly currentYear = Math.max(2027, new Date().getFullYear());
-
-  private readonly consent = inject(CookieConsentService);
-
-  /** Reabre el aviso de cookies para cambiar la decisión (RGPD, art. 7.3). */
-  protected openCookieSettings(): void {
-    this.consent.reopen();
-  }
+  /** El año en curso: lo pone el navegador de quien visita la web. */
+  protected readonly currentYear = new Date().getFullYear();
 }

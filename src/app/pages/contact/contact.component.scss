@@ -197,3 +197,19 @@ app-badge {
   gap: var(--space-lg);
   margin-top: var(--space-lg);
 }
+
+.contact__email {
+  margin: var(--space-lg) 0 0;
+  color: var(--text-muted-on-light);
+
+  a {
+    color: var(--text-primary);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+}
+
+.contact__breadcrumb {
+  display: block;
+  margin-bottom: var(--space-md);
+}

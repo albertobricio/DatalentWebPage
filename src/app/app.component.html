@@ -13,28 +13,8 @@
   pantalla y el tabulador la encuentran al final, cuando ya han recorrido la
   página. Un asistente que se cuela antes del contenido estorba.
 
-  Y no aparece mientras el aviso de cookies siga sin resolver. Los dos son
-  elementos fijos en la esquina inferior, así que el panel de Aura quedaba
-  tapado por el banner; pero además superponer un asistente comercial a una
-  puerta de consentimiento es exactamente lo que no debe hacer una firma que
-  vende gobernanza. Primero el consentimiento, luego todo lo demás.
+  Desde el 15 dic. 2026 no hay aviso de cookies: la web solo guarda un dato
+  técnico del formulario (art. 22.2 LSSI) y Aura está a la vista desde la
+  primera carga. Detalle en /cookies.
 -->
-@if (!showCookieBanner()) {
-  <app-aura />
-}
-
-@if (showCookieBanner()) {
-  <div #cookieBanner class="cookie-banner" role="region" aria-label="Aviso de cookies" tabindex="-1">
-    <p class="cookie-banner__text">
-      Usamos cookies para mejorar tu experiencia y analizar el uso del sitio. Puedes
-      aceptar o rechazar su uso. Consulta nuestra
-      <a href="assets/cookie-policy.pdf" target="_blank" rel="noopener noreferrer"
-        >política de cookies</a
-      >.
-    </p>
-    <div class="cookie-banner__actions">
-      <app-button variant="secondary" (click)="rejectCookies()">Rechazar</app-button>
-      <app-button variant="primary" (click)="acceptCookies()">Aceptar</app-button>
-    </div>
-  </div>
-}
+<app-aura />

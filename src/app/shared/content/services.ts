@@ -93,7 +93,7 @@ export const SERVICES: readonly Service[] = [
     seo: {
       title: 'Nexum: selección de personal para pymes | Datalent',
       description:
-        'Selección de personal con criterio para pymes. Definimos el puesto contigo, evaluamos con método y te explicamos por qué te proponemos a cada persona.',
+        'Selección de personal con criterio para pymes: definimos el puesto contigo, evaluamos con método y te explicamos cada propuesta. Pide tu videollamada inicial.',
       keywords:
         'selección de personal para pymes, entrevista estructurada, oferta de empleo con salario y convenio, contratar en una pyme',
     },
@@ -131,7 +131,7 @@ export const SERVICES: readonly Service[] = [
     seo: {
       title: 'Praxis: formación en personas, datos e IA | Datalent',
       description:
-        'Formación práctica para quienes gestionan personas en una pyme: entrevistar con método, leer los datos de la plantilla y usar IA con criterio.',
+        'Formación práctica para quien gestiona personas en una pyme: entrevistar con método, leer los datos de la plantilla y usar la IA con criterio. Pide información.',
       keywords:
         'formación en RR. HH. para pymes, formación en IA para RR. HH., alfabetización en IA, formación para mandos',
     },
@@ -171,7 +171,7 @@ export const SERVICES: readonly Service[] = [
     seo: {
       title: 'Norma: datos, IA y cumplimiento en RR. HH. | Datalent',
       description:
-        'Orden de los datos de personal, transparencia retributiva y pauta de uso de IA en RR. HH. para pymes. Sabes qué tienes, qué te obliga y por dónde empezar.',
+        'Datos de personal en orden, transparencia retributiva y pautas de uso de IA en RR. HH. para pymes. Sabrás qué te obliga y por dónde empezar. Cuéntanos tu caso.',
       keywords:
         'registro retributivo pymes, transparencia retributiva, protección de datos de la plantilla, Reglamento de IA en RR. HH.',
     },

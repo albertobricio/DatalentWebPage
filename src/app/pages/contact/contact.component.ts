@@ -8,6 +8,8 @@ import {
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { OWNER, PRIVACY_LINK } from '../../shared/content/legal';
+import { BreadcrumbComponent, BreadcrumbItem } from '../../shared/components/breadcrumb/breadcrumb.component';
 import { environment } from '../../../environments/environment';
 import { CONTACT_LIMITS, EmailService } from '../../providers/email.service';
 import { ButtonComponent } from '../../shared/components/button/button.component';
@@ -79,7 +81,7 @@ const MIN_FILL_MS = 3000;
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink, ButtonComponent, BadgeComponent],
+  imports: [ReactiveFormsModule, RouterLink, ButtonComponent, BadgeComponent, BreadcrumbComponent],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -98,10 +100,21 @@ export class ContactComponent {
   protected readonly companySizes = COMPANY_SIZES;
   protected readonly limits = CONTACT_LIMITS;
   /**
-   * Solo como destinatario del formulario (EmailJS). No se muestra en ninguna
-   * página: desde dic. 2026 la web no publica el correo (decisión de Gema).
+   * Destinatario del formulario (EmailJS). No se muestra: desde el 15 dic.
+   * 2026 el correo visible es el genérico de content/legal.ts (decisión de
+   * Gema, auditoría del 15 dic.).
    */
   private readonly contactEmail = environment.contactEmail;
+
+  /** El correo visible junto al formulario: el del aviso legal (content/legal.ts). */
+  protected readonly publicEmail = OWNER.email;
+  protected readonly privacyLink = PRIVACY_LINK;
+
+  /** Migas visibles, como en el resto de páginas (auditoría del 15 dic. 2026). */
+  protected readonly breadcrumbItems: BreadcrumbItem[] = [
+    { label: 'Inicio', url: '/' },
+    { label: 'Contacto' },
+  ];
 
   protected readonly submitting = signal(false);
   /** Enviado con éxito: el formulario se sustituye por la confirmación. */
@@ -130,9 +143,9 @@ export class ContactComponent {
     this.seo.set({
       title: 'Contacto: cuéntanos tu caso | Datalent Solutions',
       description:
-        'Cuéntanos qué te está costando en selección, formación o cumplimiento de RR. HH. Respuesta en menos de 24 horas y videollamada inicial de 30 minutos.',
+        'Cuéntanos qué te está costando en selección, formación o cumplimiento de RR. HH. Te respondemos en menos de 24 horas y hacemos una videollamada de 30 minutos.',
       path: '/contacto',
-      breadcrumbs: [{ label: 'Inicio', url: '/' }, { label: 'Contacto' }],
+      breadcrumbs: this.breadcrumbItems,
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'ContactPage',

@@ -3,6 +3,8 @@ import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './pages/home/home.component';
 import { SERVICES, servicePath } from './shared/content/services';
 import { PAY_GUIDE } from './shared/content/pay-transparency-guide';
+import { LEGAL_PAGES, isLegalPageReady } from './shared/content/legal';
+import { environment } from '../environments/environment';
 
 const routes: Routes = [
   // La portada vive en "/", no en "/home". Antes la raíz redirigía a /home:
@@ -75,6 +77,15 @@ const routes: Routes = [
     loadComponent: () =>
       import('./pages/trust/trust.component').then((m) => m.TrustComponent),
   },
+  // Aviso legal, privacidad y cookies (dic. 2026): una página cada uno, con
+  // el texto en shared/content/legal.ts. En producción solo existen las que
+  // no tienen datos pendientes; en la vista previa se ven todas.
+  ...LEGAL_PAGES.filter((page) => environment.showPending || isLegalPageReady(page)).map((page) => ({
+    path: page.path.slice(1),
+    data: { page },
+    loadComponent: () =>
+      import('./pages/legal/legal-page.component').then((m) => m.LegalPageComponent),
+  })),
   // Una URL que no existe muestra una página de error con salidas, no la
   // portada. Redirigir todo a "/" hacía que un enlace roto pareciera
   // funcionar: el visitante aterrizaba en Home sin saber que lo que buscaba

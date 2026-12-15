@@ -22,10 +22,9 @@ import { SeoService } from '../../shared/seo.service';
  *     (CSP de index.html, fuentes autoalojadas, guion cerrado de Aura,
  *     EmailJS como único destino de connect-src). Ver docs/seguridad.md.
  *
- * Lo que deliberadamente NO dice: nada sobre cookies (el aviso se mantiene
- * por decisión de Gema y la política publicada está pendiente de revisión,
- * ver docs/seguridad.md), nada sobre dónde se aloja el sitio, y ninguna
- * certificación.
+ * Cookies: desde el 15 dic. 2026 no hay aviso porque la web no usa cookies;
+ * el detalle está en /cookies (content/legal.ts). Lo que deliberadamente NO
+ * dice: nada sobre dónde se aloja el sitio, y ninguna certificación.
  */
 @Component({
   selector: 'app-trust',
@@ -46,7 +45,7 @@ export class TrustComponent {
     inject(SeoService).set({
       title: 'Confianza y cumplimiento: RGPD y Reglamento de IA | Datalent',
       description:
-        'Cómo tratamos los datos en cada proyecto y en esta web: solo los necesarios, revisión humana, aviso si se usa IA y ningún rastreador de terceros.',
+        'Cómo tratamos los datos en cada proyecto y en esta web: solo los necesarios, revisión humana, aviso si se usa IA y ningún rastreador. Léelo antes de contratar.',
       keywords:
         'cumplimiento RGPD recursos humanos, Reglamento Europeo de IA RRHH, protección de datos selección de personal',
       path: '/confianza',

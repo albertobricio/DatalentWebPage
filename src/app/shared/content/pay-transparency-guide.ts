@@ -66,7 +66,7 @@ export const PAY_GUIDE = {
   seo: {
     title: 'Transparencia retributiva en pymes: guía práctica | Datalent',
     description:
-      'Qué te exige la ley desde el 19 de noviembre de 2026 si tienes una pyme: sueldo en las ofertas, registro retributivo, criterios salariales y plazos.',
+      'Qué te exige la ley a tu pyme desde el 19 de noviembre de 2026: sueldo en las ofertas, registro retributivo y plazos. Mira qué te aplica según tu tamaño.',
     keywords:
       'transparencia retributiva pymes, Real Decreto-ley 39/2026, registro retributivo obligatorio, salario en ofertas de empleo, igualdad retributiva',
   },
