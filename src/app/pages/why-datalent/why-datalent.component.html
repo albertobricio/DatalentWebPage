@@ -7,31 +7,31 @@
     [breadcrumbItems]="breadcrumbItems"
   />
 
-  @if (showPending) {
-    <!-- Solo en la vista previa local hasta que Gema dé los datos (content/pending.ts). -->
-    <app-section>
-      <div class="container pending-block">
-        <p class="pending-block__flag">Pendiente de datos: no se publica</p>
-        <h2>{{ founder.heading }}</h2>
-        <div class="founder">
-          <img
-            class="founder__photo"
-            [src]="founder.photo"
-            [alt]="founder.photoAlt"
-            width="160"
-            height="160"
-          />
-          <div>
-            <p class="founder__name">{{ founder.name }}</p>
-            <p class="founder__role">{{ founder.role }}</p>
-            <p>{{ founder.background }}</p>
-            <p class="pending-block__missing">{{ founder.experience }}</p>
-            <p class="pending-block__missing">{{ founder.linkedin }}</p>
-          </div>
+  <app-section>
+    <div class="container">
+      <h2>{{ founder.heading }}</h2>
+      <div class="founder">
+        <img
+          class="founder__photo"
+          [src]="founder.photo"
+          [alt]="founder.photoAlt"
+          width="160"
+          height="160"
+        />
+        <div>
+          <p class="founder__name">{{ founder.name }}</p>
+          <p class="founder__role">{{ founder.role }}</p>
+          <p>{{ founder.background }}</p>
+          <p>{{ founder.experience }}</p>
+          <p>
+            <a [href]="founder.linkedin" target="_blank" rel="noopener noreferrer">
+              Gema Morales en LinkedIn<span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+            </a>
+          </p>
         </div>
       </div>
-    </app-section>
-  }
+    </div>
+  </app-section>
 
   <app-section background="secondary">
     <div class="container">
