@@ -2,10 +2,9 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { HeroComponent } from '../../shared/components/hero/hero.component';
 import { ApproachBlockComponent } from '../../shared/components/approach-block/approach-block.component';
 import { CardComponent } from '../../shared/components/card/card.component';
-import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { SectionComponent } from '../../shared/components/section/section.component';
 import { BreadcrumbItem } from '../../shared/components/breadcrumb/breadcrumb.component';
-import { APPROACH, CONTACT_CLOSING } from '../../shared/content/approach';
+import { APPROACH } from '../../shared/content/approach';
 import { SeoService } from '../../shared/seo.service';
 import { FOUNDER_PROFILE } from '../../shared/content/pending';
 
@@ -21,7 +20,6 @@ import { FOUNDER_PROFILE } from '../../shared/content/pending';
     HeroComponent,
     ApproachBlockComponent,
     CardComponent,
-    CtaComponent,
     SectionComponent,
   ],
   templateUrl: './why-datalent.component.html',
@@ -30,7 +28,6 @@ import { FOUNDER_PROFILE } from '../../shared/content/pending';
 })
 export class WhyDatalentComponent {
   protected readonly approach = APPROACH;
-  protected readonly closing = CONTACT_CLOSING;
   protected readonly founder = FOUNDER_PROFILE;
 
   protected readonly limits: readonly { readonly title: string; readonly text: string }[] = [
