@@ -97,6 +97,14 @@
   }
 }
 
+.hero__visual--team {
+  @include respond-to('desktop') {
+    max-width: 30rem;
+    height: auto;
+    aspect-ratio: 6 / 5;
+  }
+}
+
 .hero__visual--field {
   @include respond-to('desktop') {
     max-width: none;

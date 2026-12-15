@@ -9,7 +9,7 @@
 <div class="container">
   <div
     class="hero"
-    [class.hero--with-visual]="dotsVariant()"
+    [class.hero--with-visual]="dotsVariant() || visual()"
     (pointermove)="dots()?.setPointer($event.clientX, $event.clientY)"
     (pointerleave)="dots()?.clearPointer()"
   >
@@ -46,6 +46,8 @@
         [class.hero__visual--field]="variant === 'field'"
         [variant]="variant"
       />
+    } @else if (visual() === 'team') {
+      <app-team-illustration class="hero__visual hero__visual--team" />
     }
   </div>
 </div>
