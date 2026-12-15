@@ -369,6 +369,23 @@
   font-size: 1.25rem;
 }
 
+.founder__quote {
+  margin: 0 0 var(--space-md);
+  padding-left: var(--space-md);
+  border-left: 3px solid var(--color-signal-on-dark);
+
+  p {
+    margin: 0;
+    font-family: var(--font-family-display);
+    font-size: var(--font-size-h3);
+    line-height: 1.35;
+
+    @include respond-to('desktop') {
+      font-size: var(--font-size-h3-desktop);
+    }
+  }
+}
+
 .founder__role {
   margin: 0 0 var(--space-md);
   color: var(--color-slate);

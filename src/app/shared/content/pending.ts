@@ -19,6 +19,9 @@ export { PENDING };
 export const FOUNDER_PROFILE = {
   name: 'Gema Morales',
   role: 'Fundadora de Datalent Solutions',
+  // Frase de Gema (15 dic. 2026). Estaba en el cierre de Inicio; Gema la pasó
+  // a esta ficha el mismo día.
+  quote: 'Creé Datalent para que las pymes cuiden a su equipo sin complicarse.',
   photoAlt: 'Gema Morales, fundadora de Datalent Solutions',
   photo: 'assets/gema-morales.webp',
   background:
