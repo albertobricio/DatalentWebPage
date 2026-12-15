@@ -8,7 +8,6 @@ import { BreadcrumbItem } from '../../shared/components/breadcrumb/breadcrumb.co
 import { APPROACH, CONTACT_CLOSING } from '../../shared/content/approach';
 import { SeoService } from '../../shared/seo.service';
 import { FOUNDER_PROFILE } from '../../shared/content/pending';
-import { environment } from '../../../environments/environment';
 
 /**
  * «Nuestro enfoque». Conserva la dirección /por-que-datalent para no romper
@@ -32,7 +31,6 @@ import { environment } from '../../../environments/environment';
 export class WhyDatalentComponent {
   protected readonly approach = APPROACH;
   protected readonly closing = CONTACT_CLOSING;
-  protected readonly showPending = environment.showPending;
   protected readonly founder = FOUNDER_PROFILE;
 
   protected readonly limits: readonly { readonly title: string; readonly text: string }[] = [

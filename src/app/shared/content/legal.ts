@@ -173,10 +173,16 @@ export const PRIVACY_POLICY: LegalPage = {
     },
     {
       heading: 'Quién más los recibe',
+      // Proveedores comprobados el 15 dic. 2026: EmailJS en
+      // emailjs.com/legal/privacy-policy (8 sep. 2026) y su DPA (28 sep. 2026);
+      // el correo de datalentsolutions.com es Google (registro MX
+      // smtp.google.com) y la adhesión de Google LLC al DPF está en
+      // policies.google.com/privacy/frameworks; GitHub en su General Privacy
+      // Statement (27 abr. 2026). Gema confirma que estos son sus proveedores.
       list: [
-        `EmailJS, que envía por correo el formulario cuando pulsas «Enviar y hablar». ${PENDING}: entidad responsable de EmailJS, país y garantías si los datos salen del Espacio Económico Europeo`,
-        `El proveedor de correo electrónico de Datalent Solutions. ${PENDING}: nombre del proveedor y, si está fuera del Espacio Económico Europeo, garantías`,
-        `GitHub, Inc. (Estados Unidos), que aloja la web y registra las direcciones IP de las visitas. ${PENDING}: confirmar la garantía de la transferencia, por ejemplo el Marco de Privacidad de Datos UE-EE. UU.`,
+        'EmailJS Pte. Ltd., que envía por correo el formulario cuando pulsas «Enviar y hablar». Sus servidores están en Estados Unidos y la transferencia se ampara en las cláusulas contractuales tipo de la Comisión Europea.',
+        'Google, que presta el servicio de correo electrónico de Datalent Solutions (Google Workspace). Google LLC está adherida al Marco de Privacidad de Datos UE-EE. UU. y Google usa además las cláusulas contractuales tipo de la Comisión Europea.',
+        'GitHub, Inc. (Estados Unidos), que aloja la web y registra las direcciones IP de las visitas. GitHub está adherida al Marco de Privacidad de Datos UE-EE. UU. y usa además las cláusulas contractuales tipo de la Comisión Europea.',
         'Las administraciones públicas y juzgados, solo cuando una ley nos obligue.',
       ],
       after: ['No vendemos ni cedemos tus datos a nadie más.'],

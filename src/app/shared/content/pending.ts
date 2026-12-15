@@ -1,10 +1,11 @@
 /**
  * Secciones que pidió la auditoría del 15 dic. 2026 y que necesitan datos
- * reales de Gema: su perfil con foto y una referencia de precio. No se
- * inventa nada: cada dato que falta lleva PENDING. Los casos por servicio se
+ * reales de Gema. El perfil de la fundadora ya está completo y se publica en
+ * Nuestro enfoque. La referencia de precio sigue pendiente. No se inventa
+ * nada: cada dato que falta lleva PENDING. Los casos por servicio se
  * quitaron el 15 dic. a petición de Gema.
  *
- * Solo se ven en la vista previa local (environment.showPending). Para
+ * Los precios solo se ven en la vista previa local (environment.showPending). Para
  * publicarlas: rellenar los datos, quitar el PENDING y mostrarlas también en
  * producción. prerender.mjs no deja publicar una página con PENDING.
  */
@@ -23,8 +24,12 @@ export const FOUNDER_PROFILE = {
   photo: 'assets/gema-morales.webp',
   background:
     'Formación en Psicología y Recursos Humanos, especialización en People Analytics y Gestión del Talento Digital, y formación de fundamentos en gobierno y gestión de datos (enfoque DAMA).',
-  experience: `Años de experiencia y en qué: ${PENDING}`,
-  linkedin: `Enlace a tu perfil personal de LinkedIn: ${PENDING}`,
+  // Dato de Gema, 15 dic. 2026: «más de 6 años trabajando dentro de este área
+  // de especialización».
+  experience: 'Más de seis años de experiencia profesional en esta especialidad.',
+  // Gema escribió www.linkedin.com/gemamoralesm, que da 404; los perfiles
+  // personales van bajo /in/. Pendiente de que Gema confirme que abre el suyo.
+  linkedin: 'https://www.linkedin.com/in/gemamoralesm',
 } as const;
 
 export interface PendingPrice {
