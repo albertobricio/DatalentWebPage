@@ -8,7 +8,7 @@ import { ApproachBlockComponent } from '../../shared/components/approach-block/a
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { TimelineComponent, TimelineStep } from '../../shared/components/timeline/timeline.component';
 import { APPROACH, CONTACT_CLOSING } from '../../shared/content/approach';
-import { SERVICES, SERVICES_TOGETHER, servicePath } from '../../shared/content/services';
+import { AUDIENCES, SERVICES, SERVICES_TOGETHER, servicePath } from '../../shared/content/services';
 import { SeoService } from '../../shared/seo.service';
 
 /**
@@ -39,6 +39,7 @@ import { SeoService } from '../../shared/seo.service';
 export class HomeComponent {
   protected readonly services = SERVICES;
   protected readonly servicePath = servicePath;
+  protected readonly audiences = AUDIENCES;
   protected readonly together = SERVICES_TOGETHER;
   protected readonly approach = APPROACH;
   protected readonly closing = CONTACT_CLOSING;
@@ -49,7 +50,7 @@ export class HomeComponent {
     inject(SeoService).set({
       title: 'Selección, formación y datos de RR. HH. en pymes | Datalent',
       description:
-        'Selección de personal, formación y datos de RR. HH. en orden para pymes sin departamento de personas. Pide una videollamada inicial gratuita de 30 minutos.',
+        'Selección, formación y datos de RR. HH. en orden para pymes, con o sin departamento de personas. Pide una videollamada inicial gratuita de 30 minutos.',
       keywords:
         'selección de personal pymes, formación RRHH pymes, transparencia retributiva pymes, registro retributivo, IA en recursos humanos pymes',
       path: '/',
