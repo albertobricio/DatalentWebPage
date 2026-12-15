@@ -52,6 +52,7 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
+  min-height: 2.75rem;
   padding: var(--space-xs) var(--space-md);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-md);
@@ -65,7 +66,47 @@ h2 {
   }
 
   input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
     accent-color: var(--color-signal);
+  }
+}
+
+// Índice de la guía: la página mide unas 14 pantallas en móvil.
+.toc {
+  margin: var(--space-lg) 0 var(--space-xl);
+  padding: var(--space-md) var(--space-lg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper);
+}
+
+.toc__title {
+  margin: 0 0 var(--space-xs);
+  font-weight: var(--font-weight-label);
+}
+
+.toc__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-xl);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-block: var(--space-xs);
+    line-height: var(--line-height-body-sm);
+    color: var(--color-signal);
+    font-weight: var(--font-weight-label);
   }
 }
 

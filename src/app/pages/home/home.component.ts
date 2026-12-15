@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HeroComponent } from '../../shared/components/hero/hero.component';
 import { SectionComponent } from '../../shared/components/section/section.component';
-import { ServicePillarsComponent } from '../../shared/components/service-pillars/service-pillars.component';
 import { ServiceSymbolComponent } from '../../shared/components/service-symbol/service-symbol.component';
 import { ApproachBlockComponent } from '../../shared/components/approach-block/approach-block.component';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
@@ -12,9 +11,11 @@ import { AUDIENCES, SERVICES, SERVICES_TOGETHER, servicePath } from '../../share
 import { SeoService } from '../../shared/seo.service';
 
 /**
- * Portada (dic. 2026). Orden: qué hacemos → por dónde empezar, contado como lo
- * contaría una pyme → los tres servicios → cómo se complementan → nuestro
- * enfoque → contacto.
+ * Portada (dic. 2026). Orden: qué hacemos → con o sin departamento de RR. HH.
+ * → por dónde empezar (los tres servicios, contados como los contaría una
+ * pyme) → cómo se complementan → nuestro enfoque → la fundadora y contacto.
+ * La sección aparte de los tres servicios se quitó el 15 dic. 2026: repetía
+ * las tarjetas de «¿Por dónde empezar?».
  *
  * Los textos de servicios y enfoque salen de shared/content: no se escriben
  * aquí. El Organization de JSON-LD vive una vez, en index.html.
@@ -26,7 +27,6 @@ import { SeoService } from '../../shared/seo.service';
     RouterLink,
     HeroComponent,
     SectionComponent,
-    ServicePillarsComponent,
     ServiceSymbolComponent,
     ApproachBlockComponent,
     CtaComponent,

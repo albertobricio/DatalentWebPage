@@ -16,5 +16,10 @@
   Desde el 15 dic. 2026 no hay aviso de cookies: la web solo guarda un dato
   técnico del formulario (art. 22.2 LSSI) y Aura está a la vista desde la
   primera carga. Detalle en /cookies.
+
+  En Contacto no sale (auditoría de uso del 15 dic. 2026): quien llega ya está
+  escribiendo, y en el móvil el botón flotante tapaba campos del formulario.
 -->
-<app-aura />
+@if (showAura()) {
+  <app-aura />
+}
