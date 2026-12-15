@@ -191,6 +191,26 @@ app-badge {
   }
 }
 
+.contact-done__lead {
+  color: var(--text-primary);
+}
+
+.contact-done__steps {
+  margin: 0 0 var(--space-md);
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-sm);
+
+  li {
+    color: var(--color-slate);
+  }
+
+  strong {
+    color: var(--text-primary);
+  }
+}
+
 .contact-done__links {
   display: flex;
   flex-wrap: wrap;

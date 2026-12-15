@@ -28,14 +28,26 @@
           seguía abierto, y el formulario vacío justo encima invitaba a pensar
           que el envío se había perdido.
         -->
+        <!--
+          Qué pasa ahora, en pasos (Gema, 15 dic. 2026). Gema quitó las
+          direcciones de correo y la línea del correo equivocado el mismo día.
+        -->
         <div #confirmation class="contact-done" tabindex="-1" role="status">
           <h2>Solicitud recibida</h2>
-          <p>
-            Gracias. Te respondemos en menos de 24 horas.
-          </p>
-          <p>
-            Si no ves nuestra respuesta, revisa la carpeta de correo no deseado.
-          </p>
+          <p class="contact-done__lead">Gracias. Ya tenemos tu mensaje.</p>
+          <ol class="contact-done__steps">
+            <li>
+              <strong>En menos de 24 horas te escribimos.</strong>
+            </li>
+            <li>
+              <strong>Si no lo ves en tu bandeja de entrada</strong>, mira en la carpeta de correo
+              no deseado o de promociones.
+            </li>
+            <li>
+              <strong>Si quieres, hacemos una videollamada de 30 minutos</strong> para entender tu
+              caso. Te decimos por dónde empezar, o que no podemos ayudarte si es lo que vemos.
+            </li>
+          </ol>
           <div class="contact-done__links">
             <a class="text-link" routerLink="/faq">
               Ver preguntas frecuentes <span aria-hidden="true">→</span>
