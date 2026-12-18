@@ -10,7 +10,7 @@
   <div
     class="hero"
     [class.hero--with-visual]="dotsVariant() || visual()"
-    [class.hero--wide-visual]="visual() === 'deliverables'"
+    [class.hero--wide-visual]="visual() === 'compass'"
     (pointermove)="dots()?.setPointer($event.clientX, $event.clientY)"
     (pointerleave)="dots()?.clearPointer()"
   >
@@ -31,7 +31,7 @@
           </app-button>
         }
         @if (secondaryLink(); as link) {
-          <a class="hero__link" [class.hero__link--pill]="visual() === 'deliverables'" [routerLink]="link.path">
+          <a class="hero__link" [class.hero__link--pill]="visual() === 'compass'" [routerLink]="link.path">
             {{ link.label }} <span aria-hidden="true">→</span>
           </a>
         }
@@ -47,8 +47,8 @@
         [class.hero__visual--field]="variant === 'field'"
         [variant]="variant"
       />
-    } @else if (visual() === 'deliverables') {
-      <app-hero-deliverables class="hero__deliverables" />
+    } @else if (visual() === 'compass') {
+      <app-hero-compass class="hero__deliverables" />
     } @else if (visual() === 'team') {
       <app-team-illustration class="hero__visual hero__visual--team" />
     }

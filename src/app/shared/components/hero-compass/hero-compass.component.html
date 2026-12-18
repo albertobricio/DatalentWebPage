@@ -1,0 +1,49 @@
+<div class="compass">
+  <p class="compass__question" id="brujula-pregunta">¿Qué te preocupa hoy?</p>
+
+  <div class="compass__dial" role="group" aria-labelledby="brujula-pregunta">
+    <svg class="compass__svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <circle cx="100" cy="100" r="84" class="c-face" />
+      <circle cx="100" cy="100" r="76" class="c-ring" />
+      @for (t of [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]; track t) {
+        <line x1="100" y1="24" x2="100" [attr.y2]="t % 90 === 0 ? 34 : 30" class="c-tick" [attr.transform]="'rotate(' + t + ' 100 100)'" />
+      }
+      <text x="100" y="50" text-anchor="middle" class="c-north">criterio</text>
+      <g class="c-needle" [style.transform]="'rotate(' + angle() + 'deg)'">
+        <path d="M100 58 L109 100 L100 138 L91 100 Z" class="c-needle-back" />
+        <path d="M100 58 L109 100 L91 100 Z" class="c-needle-front" />
+      </g>
+      <circle cx="100" cy="100" r="6" class="c-pin" />
+    </svg>
+
+    @for (p of points; track p.id) {
+      <button
+        type="button"
+        class="compass__point"
+        [class.compass__point--on]="selected() === p.id"
+        [style.left.%]="p.x"
+        [style.top.%]="p.y"
+        [attr.aria-pressed]="selected() === p.id"
+        (click)="choose(p.id)"
+        (mouseenter)="choose(p.id)"
+      >
+        <span class="compass__point-label">{{ p.label }}</span>
+        <span class="compass__point-name">{{ p.name }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="compass__answer" aria-live="polite">
+    @if (service(); as s) {
+      <div class="compass__card fade-in">
+        <p class="compass__situation">«{{ s.situation }}»</p>
+        <p class="compass__summary">{{ s.summary }}</p>
+        <a class="compass__link" [routerLink]="servicePath(s.id)">
+          Ver {{ s.name }} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    } @else {
+      <p class="compass__hint">Elige una opción y la brújula te dice por dónde empezar.</p>
+    }
+  </div>
+</div>
