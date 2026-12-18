@@ -4,6 +4,13 @@
 
 Trabaja con empresas sin departamento de RR. HH. y con departamentos de RR. HH. que quieren ordenar sus datos y usar la IA con criterio. Datalent no vende programas ni sistemas de IA, y no presta asesoría jurídica ni laboral. Atiende en español e inglés.
 
+## Datos básicos
+
+- Fundadora: Gema Morales. Formación en Psicología y Recursos Humanos, especialización en People Analytics y Gestión del Talento Digital, y formación de fundamentos en gobierno y gestión de datos (enfoque DAMA). Más de seis años de experiencia profesional en esta especialidad.
+- Cómo se empieza: se escribe en el formulario de contacto, la respuesta llega en menos de 24 horas y, si se quiere, se hace una videollamada inicial gratuita de 30 minutos.
+- Precio: cada proyecto tiene un precio y un plazo cerrados que se conocen antes de empezar; no se cobra por horas.
+- Zona: España, con sede en Tarancón (Cuenca).
+
 ## Servicios
 
 - [Nexum](https://datalentsolutions.com/servicios/nexum/): selección de personal con criterio. Definición del puesto, oferta con retribución inicial y convenio, entrevistas estructuradas con base en psicología y un informe por finalista. Si se usa IA para filtrar o evaluar candidaturas (alto riesgo según el anexo III, punto 4, del Reglamento (UE) 2024/1689, con obligaciones aplicables desde el 2 de diciembre de 2027), se avisa antes y una persona revisa cada caso.
@@ -13,10 +20,11 @@ Trabaja con empresas sin departamento de RR. HH. y con departamentos de RR. HH. 
 ## Guías
 
 - [Transparencia retributiva: qué te exige la ley si tienes una pyme](https://datalentsolutions.com/guias/transparencia-retributiva/): obligaciones del Real Decreto-ley 39/2026 para cualquier empresa (sueldo y convenio en las ofertas, registro retributivo, criterios salariales, respuesta en dos meses) y las que dependen del tamaño, cada una con su artículo. Revisada en el BOE el 3 de diciembre de 2026.
+- [Lista de transparencia retributiva (PDF, una página)](https://datalentsolutions.com/assets/guias/lista-transparencia-retributiva.pdf): las mismas obligaciones en casillas para marcar, con el artículo de cada una.
 
 ## Empresa
 
-- [Nuestro enfoque](https://datalentsolutions.com/por-que-datalent/): desde dónde se trabaja y qué no se hace.
+- [Nuestro enfoque](https://datalentsolutions.com/por-que-datalent/): quién es la fundadora, en qué se apoya y qué no hace Datalent.
 - [Ofertas de empleo](https://datalentsolutions.com/ofertas/): procesos de selección abiertos en empresas clientes, cada uno con sueldo, convenio y criterios de valoración. La inscripción se hace en el portal que indica cada oferta.
 - [Confianza y cumplimiento](https://datalentsolutions.com/confianza/): cómo se tratan los datos en cada proyecto y en la web.
 - [Preguntas frecuentes](https://datalentsolutions.com/faq/)
