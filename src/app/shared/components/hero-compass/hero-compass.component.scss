@@ -1,0 +1,163 @@
+@use 'tokens' as *;
+
+:host {
+  display: block;
+}
+
+.compass {
+  max-width: 26rem;
+  margin-inline: auto;
+  padding: var(--space-lg);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-paper-alt);
+}
+
+.compass__question {
+  margin: 0 0 var(--space-sm);
+  text-align: center;
+  font-size: var(--font-size-body-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.compass__dial {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.compass__svg {
+  position: absolute;
+  inset: 9%;
+  width: 82%;
+  height: 82%;
+}
+
+.c-face { fill: var(--color-paper); filter: drop-shadow(0 8px 18px rgba(2, 32, 67, 0.12)); }
+.c-ring { fill: none; stroke: var(--color-sky); stroke-width: 8; }
+.c-tick { stroke: var(--color-border); stroke-width: 2; stroke-linecap: round; }
+.c-north { fill: var(--color-signal); font-size: 10px; font-weight: 700; font-family: var(--font-family-base); }
+.c-needle-back { fill: var(--color-border); }
+.c-needle-front { fill: var(--color-signal); }
+.c-pin { fill: var(--color-ink); }
+
+.c-needle {
+  transform-origin: 100px 100px;
+  transform-box: view-box;
+  transition: transform 0.7s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-needle {
+    transition: none;
+  }
+}
+
+.compass__point {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 6.5rem;
+  min-height: 2.75rem;
+  padding: var(--space-xs) var(--space-md);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow-card);
+  color: var(--color-ink);
+  font-family: var(--font-family-base);
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--motion-easing),
+    box-shadow var(--motion-fast) var(--motion-easing);
+
+  &:hover {
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+.compass__point-label {
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.compass__point-name {
+  font-size: 0.75rem;
+  color: var(--color-signal);
+  font-weight: var(--font-weight-semibold);
+}
+
+.compass__point--on {
+  background-color: var(--color-signal);
+  color: var(--color-paper);
+
+  .compass__point-name {
+    color: var(--color-sky);
+  }
+}
+
+.compass__answer {
+  min-height: 9.5rem;
+  margin-top: var(--space-lg);
+}
+
+.compass__card {
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow-card);
+
+  p {
+    margin: 0;
+  }
+}
+
+.compass__situation {
+  font-weight: var(--font-weight-bold);
+  line-height: 1.35;
+}
+
+.compass__summary {
+  margin-top: var(--space-xs) !important;
+  color: var(--text-muted-on-light);
+  font-size: var(--font-size-body-sm);
+}
+
+.compass__link {
+  display: inline-flex;
+  gap: var(--space-xs);
+  min-height: 2.75rem;
+  align-items: center;
+  margin-top: var(--space-xs);
+  color: var(--color-signal);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.compass__hint {
+  margin: 0;
+  text-align: center;
+  color: var(--text-muted-on-light);
+}
+
+.fade-in {
+  animation: fade 0.35s ease both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+}
