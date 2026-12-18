@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './pages/home/home.component';
 import { SERVICES, servicePath } from './shared/content/services';
 import { PAY_GUIDE } from './shared/content/pay-transparency-guide';
+import { OFFER_GUIDE } from './shared/content/job-offer-guide';
 import { LEGAL_PAGES, isLegalPageReady } from './shared/content/legal';
 import { environment } from '../environments/environment';
 
@@ -49,12 +50,29 @@ const routes: Routes = [
   { path: 'servicios/people-analytics', pathMatch: 'full', redirectTo: '/servicios/praxis' },
   { path: 'servicios/agentic-ai-rrhh', pathMatch: 'full', redirectTo: '/servicios' },
   { path: 'servicios/workforce-intelligence', pathMatch: 'full', redirectTo: '/servicios' },
+  // Guías descargables: resumen de cada guía y sus listas en PDF (dic. 2026).
+  {
+    path: 'guias',
+    pathMatch: 'full',
+    loadComponent: () =>
+      import('./pages/guides/guides-index/guides-index.component').then(
+        (m) => m.GuidesIndexComponent,
+      ),
+  },
   // Guía práctica de transparencia retributiva (dic. 2026).
   {
     path: PAY_GUIDE.path.slice(1),
     loadComponent: () =>
       import('./pages/guides/pay-transparency/pay-transparency-guide.component').then(
         (m) => m.PayTransparencyGuideComponent,
+      ),
+  },
+  // Guía práctica: qué debe llevar una oferta de empleo (dic. 2026).
+  {
+    path: OFFER_GUIDE.path.slice(1),
+    loadComponent: () =>
+      import('./pages/guides/job-offer/job-offer-guide.component').then(
+        (m) => m.JobOfferGuideComponent,
       ),
   },
   {

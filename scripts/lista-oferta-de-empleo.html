@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!--
+  Lista descargable para revisar una oferta de empleo (una página A4).
+  De aquí sale src/assets/guias/lista-oferta-de-empleo.pdf con `npm run lista`.
+  Resume la guía (src/app/shared/content/job-offer-guide.ts): cada casilla
+  lleva el mismo artículo que la guía y no dice nada que la guía no diga.
+  Si cambia la guía, se cambia esto y se vuelve a generar el PDF.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Oferta de empleo: lista para tu pyme | Datalent Solutions</title>
+<style>
+  @font-face { font-family: 'Inter'; src: url('../src/assets/fonts/inter-latin.woff2') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'Inter'; src: url('../src/assets/fonts/inter-latin-ext.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+0100-024F; }
+  @font-face { font-family: 'Source Serif 4'; src: url('../src/assets/fonts/source-serif-4-700-latin.woff2') format('woff2'); font-weight: 700; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 210mm; height: 297mm; padding: 11mm 15mm 9mm;
+    font-family: 'Inter', Arial, sans-serif; font-size: 8.9pt; line-height: 1.38;
+    color: #1a1815; background: #faf9f6;
+    display: flex; flex-direction: column;
+  }
+  .top { display: flex; justify-content: space-between; align-items: center; font-size: 8pt; color: #5e594e; }
+  .brand { display: flex; align-items: center; gap: 2mm; font-weight: 700; color: #1a1815; font-size: 9pt; }
+  .brand svg { width: 11mm; height: auto; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 20pt; line-height: 1.12; margin: 4mm 0 2mm; }
+  .lead { margin: 0 0 2.5mm; color: #3c3830; font-size: 9.4pt; max-width: 165mm; }
+  h2 { font-size: 10.5pt; margin: 3.2mm 0 1.6mm; color: #1f3d7a; }
+  h2 small { font-weight: 400; color: #5e594e; font-size: 8.4pt; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 5mm 1fr; gap: 2.4mm; padding: 1.2mm 0; border-bottom: 0.25mm solid #e3ded2; break-inside: avoid; }
+  .box { width: 4mm; height: 4mm; border: 0.35mm solid #1f3d7a; border-radius: 0.7mm; margin-top: 0.4mm; background: #fff; }
+  .src { display: block; color: #5e594e; font-size: 7.6pt; margin-top: 0.4mm; }
+  .note { margin: 2mm 0 0; font-size: 8.2pt; color: #3c3830; }
+  .model { margin-top: 1mm; display: grid; grid-template-columns: 34mm 1fr; border: 0.25mm solid #e3ded2; border-radius: 1mm; background: #fff; font-size: 8.4pt; }
+  .model dt { padding: 1.1mm 2.5mm; font-weight: 600; border-bottom: 0.25mm solid #e3ded2; }
+  .model dd { margin: 0; padding: 1.1mm 2.5mm; color: #5e594e; border-bottom: 0.25mm solid #e3ded2; }
+  .model dt:nth-last-of-type(1), .model dd:last-child { border-bottom: 0; }
+  .warn { margin-top: 2.5mm; padding: 2.6mm 3.2mm; border-left: 0.9mm solid #1f3d7a; background: #f2f0ea; font-size: 8.4pt; }
+  .warn strong { color: #1f3d7a; }
+  footer { margin-top: auto; padding-top: 3mm; border-top: 0.3mm solid #c1baa8; font-size: 7.8pt; color: #5e594e; display: grid; grid-template-columns: 1fr auto; gap: 4mm; align-items: end; }
+  footer strong { color: #1a1815; }
+  .cta { text-align: right; }
+  .cta strong { color: #1f3d7a; font-size: 8.6pt; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <span class="brand"><!--LOGO-->Datalent Solutions</span>
+    <span>Guía práctica · Revisada en el BOE el 18 de diciembre de 2026</span>
+  </div>
+
+  <h1>Oferta de empleo:<br>lista para tu pyme</h1>
+  <p class="lead">Repasa tu oferta antes de publicarla. Lo que quede sin marcar es lo que tienes que cambiar. Desde el 19 de noviembre de 2026 vale para cualquier empresa, sea del tamaño que sea, y cada punto lleva su artículo.</p>
+
+  <h2>Mi oferta lleva</h2>
+  <ul>
+    <li><span class="box"></span><span>El sueldo inicial del puesto, fijado con criterios objetivos y neutros respecto al género.<span class="src">Art. 5.g de la Ley 3/2023, de Empleo, añadido por el Real Decreto-ley 39/2026.</span></span></li>
+    <li><span class="box"></span><span>El convenio colectivo que se aplica al puesto.<span class="src">Art. 5.g de la Ley 3/2023, de Empleo.</span></span></li>
+    <li><span class="box"></span><span>Un nombre del puesto y un texto neutros, que no se dirigen a hombres ni a mujeres.<span class="src">Art. 5.g de la Ley 3/2023, de Empleo.</span></span></li>
+    <li><span class="box"></span><span>Un formato accesible para personas con discapacidad: el texto se puede leer y no va todo dentro de una imagen.<span class="src">Art. 5.g de la Ley 3/2023, de Empleo.</span></span></li>
+  </ul>
+
+  <h2>En mi oferta y en mi selección nadie pide</h2>
+  <ul>
+    <li><span class="box"></span><span>Cuánto cobra o cobraba la persona candidata en otros trabajos. Tampoco quien seleccione por mí.<span class="src">Art. 5.g de la Ley 3/2023, de Empleo.</span></span></li>
+    <li><span class="box"></span><span>Requisitos que dejen fuera a alguien por sexo, edad, origen, estado civil, discapacidad u otra circunstancia personal, ni de forma directa ni indirecta.<span class="src">Arts. 2.1, 9.1 y 9.2 de la Ley 15/2022, art. 4.2.c del Estatuto de los Trabajadores y art. 5 de la Ley Orgánica 3/2007.</span></span></li>
+    <li><span class="box"></span><span>Datos sobre la salud de quien opta al puesto.<span class="src">Art. 9.5 de la Ley 15/2022.</span></span></li>
+  </ul>
+
+  <h2>Si uso IA o filtros automáticos</h2>
+  <ul>
+    <li><span class="box"></span><span>Una persona revisa cada candidatura antes de descartarla. Los sistemas que filtran o evalúan candidaturas son de alto riesgo, con obligaciones desde el 2 de diciembre de 2027, y la empresa tiene que garantizar que no discriminan.<span class="src">Art. 5.g de la Ley 3/2023; anexo III, punto 4, del Reglamento (UE) 2024/1689, con la fecha del Reglamento (UE) 2026/1744.</span></span></li>
+  </ul>
+
+  <h2>Un modelo para empezar <small>rellena los corchetes</small></h2>
+  <dl class="model">
+    <dt>Puesto</dt><dd>Nombre neutro, por ejemplo «Persona de administración»</dd>
+    <dt>Sueldo inicial</dt><dd>[importe] euros brutos al año, en [número] pagas</dd>
+    <dt>Convenio</dt><dd>[nombre del convenio colectivo que se aplica]</dd>
+    <dt>Jornada y contrato</dt><dd>[horas a la semana], [tipo de contrato]</dd>
+    <dt>Qué harás</dt><dd>[tres o cuatro funciones principales]</dd>
+    <dt>Qué buscamos</dt><dd>[formación y experiencia que de verdad necesita el puesto]</dd>
+    <dt>Cómo inscribirte</dt><dd>[dónde y hasta cuándo]</dd>
+  </dl>
+
+  <p class="warn"><strong>Si no se cumple.</strong> Publicar ofertas con condiciones contrarias a la norma es una infracción grave, con multa de 751 a 7.500 euros (arts. 15.5 y 40.1.b de la LISOS). Fijar en la publicidad condiciones que discriminen en el acceso al empleo es muy grave, con multa de 7.501 a 225.018 euros (arts. 16.1.c y 40.1.c). La ley no dice de forma expresa qué multa corresponde a una oferta sin sueldo.</p>
+
+  <footer>
+    <span>Esta lista resume la norma y no sustituye a tu asesoría laboral.<br>Guía completa, con todos los artículos y enlaces al BOE: <strong>datalentsolutions.com/guias/oferta-de-empleo</strong></span>
+    <span class="cta"><strong>¿Vas a publicar una oferta?</strong><br>Pide la revisión gratuita en datalentsolutions.com/contacto</span>
+  </footer>
+</body>
+</html>

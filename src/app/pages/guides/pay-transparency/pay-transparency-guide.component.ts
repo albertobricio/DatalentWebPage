@@ -18,6 +18,7 @@ import {
   sizeLabel,
 } from '../../../shared/content/pay-transparency-guide';
 import { servicePath } from '../../../shared/content/services';
+import { GUIDES_CRUMB } from '../../../shared/content/guides';
 import { SeoService } from '../../../shared/seo.service';
 
 const ORIGIN = 'https://datalentsolutions.com';
@@ -75,6 +76,7 @@ export class PayTransparencyGuideComponent {
 
   protected readonly breadcrumbItems: BreadcrumbItem[] = [
     { label: 'Inicio', url: '/' },
+    GUIDES_CRUMB,
     { label: 'Guía de transparencia retributiva' },
   ];
 

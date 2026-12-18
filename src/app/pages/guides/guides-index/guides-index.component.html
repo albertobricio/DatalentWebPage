@@ -1,0 +1,69 @@
+<article>
+  <app-hero
+    [eyebrow]="page.eyebrow"
+    [title]="page.title"
+    [description]="page.intro"
+    [withCta]="false"
+    [breadcrumbItems]="breadcrumbItems"
+  />
+
+  <app-section background="secondary">
+    <div class="container">
+      <p class="guides__limits">{{ page.limits }}</p>
+      <h2 id="buenas-practicas">Buenas prácticas en un minuto</h2>
+      <div class="guides">
+        @for (guide of guides; track guide.id) {
+          <section class="guide-card" [attr.aria-labelledby]="'guia-' + guide.id">
+            <h3 class="guide-card__title" [id]="'guia-' + guide.id">{{ guide.title }}</h3>
+            <p class="guide-card__summary">{{ guide.summary }}</p>
+            <ul class="guide-card__list">
+              @for (practice of guide.practices; track practice.text) {
+                <li>
+                  {{ practice.text }}
+                  <span class="guide-card__source">{{ practice.source }}</span>
+                </li>
+              }
+            </ul>
+            <p class="guide-card__date">Revisada en el BOE el {{ guide.reviewedLabel }}.</p>
+            <a class="text-link" [routerLink]="guide.path">
+              Leer la guía completa <span aria-hidden="true">→</span>
+            </a>
+          </section>
+        }
+      </div>
+    </div>
+  </app-section>
+
+  <app-section>
+    <div class="container">
+      <h2 id="descargas">Descarga las listas en PDF</h2>
+      <p class="section-intro">
+        Una página cada una, para imprimir y marcar lo que ya tienes. Cada casilla lleva su artículo.
+      </p>
+      <ul class="downloads" role="list">
+        @for (guide of guides; track guide.id) {
+          <li class="download-card">
+            <p class="download-card__name">{{ guide.pdfName }}</p>
+            <p class="download-card__meta">PDF, una página A4</p>
+            <app-button variant="primary" [href]="guide.pdf">Descargar PDF</app-button>
+          </li>
+        }
+      </ul>
+    </div>
+  </app-section>
+
+  <app-section background="inverse">
+    <div class="container cta-banner">
+      <h2>¿Quieres saber qué le falta a tu empresa?</h2>
+      <p>
+        En una videollamada gratuita de 30 minutos repasamos contigo lo que piden estas guías y te
+        decimos por dónde empezar.
+      </p>
+      <div class="cta-banner__actions">
+        <app-button variant="primary" routerLink="/contacto" [queryParams]="{ motivo: 'diagnostico' }">
+          Pedir la revisión gratuita
+        </app-button>
+      </div>
+    </div>
+  </app-section>
+</article>

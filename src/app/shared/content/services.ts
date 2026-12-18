@@ -101,7 +101,7 @@ export const SERVICES: readonly Service[] = [
     faq: [3, 5, 4, 10],
     guide: {
       label: 'Qué debe llevar una oferta de empleo desde noviembre de 2026',
-      path: '/guias/transparencia-retributiva',
+      path: '/guias/oferta-de-empleo',
     },
   },
   {
