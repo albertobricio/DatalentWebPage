@@ -1,4 +1,4 @@
-<header class="header">
+<header class="header" [class.header--scrolled]="scrolled()">
   <div class="container header__bar">
     <a class="header__logo" routerLink="/" (click)="closeMobileMenu()">
       <app-logo class="header__logo-mark" />
@@ -19,7 +19,7 @@
                 (click)="toggleDropdown(item.label)"
               >
                 {{ item.label }}
-                <span aria-hidden="true" class="header__nav-caret">▾</span>
+                <svg class="header__nav-caret" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
               <ul
                 [id]="item.label + '-menu'"
@@ -28,8 +28,16 @@
               >
                 @for (child of item.children; track child.label) {
                   <li>
-                    @if (child.path) {
-                      <a [routerLink]="child.path" (click)="closeDropdowns()">{{ child.label }}</a>
+                    @if (child.path && child.service) {
+                      <a class="header__service" [routerLink]="child.path" (click)="closeDropdowns()">
+                        <span class="header__service-icon"><app-service-symbol [service]="child.service" /></span>
+                        <span>
+                          <span class="header__service-name">{{ child.name }}</span>
+                          <span class="header__service-desc">{{ child.description }}</span>
+                        </span>
+                      </a>
+                    } @else if (child.path) {
+                      <a class="header__dropdown-all" [routerLink]="child.path" (click)="closeDropdowns()">{{ child.label }} <span aria-hidden="true">→</span></a>
                     } @else {
                       <span class="header__nav-inactive">
                         {{ child.label }}

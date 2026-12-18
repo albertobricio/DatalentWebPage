@@ -86,16 +86,14 @@
     desmentía el "cero peticiones a terceros al cargar" de docs/seguridad.md.
 
     En su lugar se precargan las dos fuentes que pintan lo primero que se ve
-    (el titular en Source Serif y el texto en Inter). Sin esto el navegador no
+    (desde el 18 dic. 2026 todo va en Inter). Sin esto el navegador no
     sabe que las necesita hasta haber descargado y procesado el CSS, y el
     titular se pinta primero con la fuente de reserva y luego salta. Los
     nombres deben coincidir con src/styles/theme/_fonts.scss.
   -->
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/source-serif-4-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Typography: Inter (UI/body) + Source Serif 4 (display headlines only) -->
-  <!-- See projects/datalent-v2/typography-rules.md for the scoped-serif rationale. -->
+  <!-- Tipografía: Inter en todo, títulos con tracking ajustado (rediseño del 18 dic. 2026). -->
 
   <!-- Lucide icons — see projects/datalent-v2/iconography.md -->
 

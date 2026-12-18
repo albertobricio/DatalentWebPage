@@ -10,11 +10,15 @@
  * against dead/unfinished-looking nav links (docs/website-audit.md's
  * "chatbot button that does nothing" finding).
  */
-import { SERVICES, servicePath } from '../shared/content/services';
+import { SERVICES, ServiceId, servicePath } from '../shared/content/services';
 
 export interface NavChild {
   readonly label: string;
   readonly path?: string;
+  /** Solo en los servicios: el desplegable muestra símbolo, nombre y frase. */
+  readonly service?: ServiceId;
+  readonly name?: string;
+  readonly description?: string;
 }
 
 export interface NavItem {
@@ -23,26 +27,26 @@ export interface NavItem {
   readonly children?: readonly NavChild[];
 }
 
+// Rediseño del 18 dic. 2026: barra limpia con Servicios, Nuestro enfoque y
+// Preguntas frecuentes, más el botón «Cuéntanos tu caso». Inicio va en el
+// logo; Ofertas, Guías y Contacto siguen en el pie.
 export const NAV_ITEMS: readonly NavItem[] = [
-  { label: 'Inicio', path: '/' },
   {
-    // Deliberately no `path` on the parent: HeaderComponent checks
-    // `item.children` before `item.path`, so a parent carrying both would
-    // render as a dropdown trigger and silently swallow the link, leaving
-    // the hub unreachable from the header. Exposing it as the first child
-    // is the conventional fix and needs no change to the dropdown's
-    // keyboard/aria behaviour.
+    // Sin `path` en el padre: la cabecera mira `children` antes que `path` y
+    // un padre con los dos se tragaría el enlace. La página de servicios va
+    // como último hijo del desplegable.
     label: 'Servicios',
     children: [
-      { label: 'Ver los tres servicios', path: '/servicios' },
       ...SERVICES.map((service) => ({
         label: `${service.name}: ${service.subtitle}`,
         path: servicePath(service.id),
+        service: service.id,
+        name: service.name,
+        description: service.subtitle,
       })),
+      { label: 'Ver los tres servicios', path: '/servicios' },
     ],
   },
-  { label: 'Ofertas', path: '/ofertas' },
   { label: 'Nuestro enfoque', path: '/por-que-datalent' },
   { label: 'Preguntas frecuentes', path: '/faq' },
-  { label: 'Contacto', path: '/contacto' },
 ];

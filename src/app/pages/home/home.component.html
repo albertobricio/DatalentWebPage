@@ -5,41 +5,71 @@
     description="Ayudamos a pymes con la selección de personal, la formación práctica y el cumplimiento en recursos humanos. Si no tienes departamento de RR. HH., no te hace falta para empezar. Si ya lo tienes, lo acompañamos en el paso a trabajar con datos e IA."
     ctaVariant="diagnostico"
     [secondaryLink]="{ label: 'Ver los tres servicios', path: '/servicios' }"
-    visual="team"
+    visual="deliverables"
   />
 
-  <app-section>
+  <!-- Selector por perfil -->
+  <app-section background="secondary">
     <div class="container">
       <h2>{{ audiences.title }}</h2>
-      <ul class="audiences" role="list">
-        @for (audience of audiences.items; track audience.title) {
-          <li class="audiences__item">
-            <h3>{{ audience.title }}</h3>
-            <p>{{ audience.text }}</p>
-          </li>
+      <p class="section-intro">Elige tu situación y te cuento cómo trabajamos.</p>
+      <div class="tabs" role="tablist" aria-label="Tu situación">
+        @for (item of audiences.items; track item.tab; let i = $index) {
+          <button
+            type="button"
+            role="tab"
+            class="tabs__tab"
+            [id]="'perfil-tab-' + i"
+            aria-controls="perfil-panel"
+            [attr.aria-selected]="audience() === i"
+            [attr.tabindex]="audience() === i ? 0 : -1"
+            (click)="selectAudience(i)"
+            (keydown)="onTabKey($event)"
+          >
+            {{ item.tab }}
+          </button>
         }
-      </ul>
+      </div>
+      @let current = audiences.items[audience()];
+      <div
+        id="perfil-panel"
+        class="profile"
+        role="tabpanel"
+        [attr.aria-labelledby]="'perfil-tab-' + audience()"
+      >
+        @for (item of [current]; track item.tab) {
+          <div class="profile__col fade-in">
+            <p class="profile__label">Tu situación</p>
+            <h3 class="profile__title">{{ item.title }}</h3>
+            <p class="profile__muted">{{ item.diagnosis }}</p>
+          </div>
+          <div class="profile__col fade-in">
+            <p class="profile__label">Cómo trabajamos</p>
+            <p class="profile__how">{{ item.how }}</p>
+          </div>
+          <a class="pill pill--primary profile__cta fade-in" [routerLink]="servicePath(item.service)">
+            Empezar por {{ serviceName[item.service] }} <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        }
+      </div>
     </div>
   </app-section>
 
-  <app-section background="secondary">
+  <!-- Los tres servicios -->
+  <app-section>
     <div class="container">
-      <div class="home__measure">
-        <h2>¿Por dónde empezar?</h2>
-        <p class="section-intro">
-          Tres servicios que puedes contratar por separado. Elige el que se parece a lo que te pasa.
-        </p>
-      </div>
+      <h2>¿Por dónde empezar?</h2>
+      <p class="section-intro">
+        Tres servicios que puedes contratar por separado. Elige el que se parece a lo que te pasa.
+      </p>
       <ul class="entry" role="list">
         @for (service of services; track service.id) {
           <li>
-            <a class="entry__link symbol-trigger" [routerLink]="servicePath(service.id)">
-              <app-service-symbol class="entry__symbol" [service]="service.id" />
+            <a class="entry__link" [routerLink]="servicePath(service.id)">
+              <span class="entry__tag"><span class="entry__dot" aria-hidden="true"></span>{{ areas[service.id] }} · {{ service.name }}</span>
               <span class="entry__situation">«{{ service.situation }}»</span>
               <span class="entry__summary">{{ service.summary }}</span>
-              <span class="entry__service">
-                {{ service.name }}: {{ service.subtitle }} <span aria-hidden="true">→</span>
-              </span>
+              <span class="entry__more">Ver {{ service.name }} <span class="arrow" aria-hidden="true">→</span></span>
             </a>
           </li>
         }
@@ -47,27 +77,138 @@
     </div>
   </app-section>
 
-  <app-section>
+  <!-- Cómo se complementan -->
+  <app-section background="secondary">
     <div class="container">
-      <div class="home__measure">
-        <h2>{{ together.title }}</h2>
-        <p class="section-intro">{{ together.intro }}</p>
+      <h2>{{ together.title }}</h2>
+      <p class="section-intro">{{ together.intro }}</p>
+      <ol class="steps" aria-label="Recorrido en tres pasos">
+        @for (s of together.steps; track s.label; let i = $index) {
+          <li class="steps__item">
+            <button
+              type="button"
+              class="steps__btn"
+              [class.steps__btn--on]="step() === i"
+              [attr.aria-pressed]="step() === i"
+              (click)="step.set(i)"
+            >
+              <span class="steps__num">{{ i + 1 }}</span>
+              <span>
+                <span class="steps__kicker">Paso {{ i + 1 }} · {{ serviceName[s.service] }}</span>
+                <span class="steps__title">{{ s.title }}</span>
+              </span>
+            </button>
+          </li>
+        }
+      </ol>
+      @let s = together.steps[step()];
+      <div class="steps__detail" aria-live="polite">
+        @for (d of [s]; track d.label) {
+          <div class="steps__detail-body fade-in">
+            <div>
+              <p class="profile__label">{{ d.label }}</p>
+              <p class="steps__text">{{ d.description }}</p>
+            </div>
+            @if (step() < together.steps.length - 1) {
+              <button type="button" class="pill pill--outline" (click)="step.set(step() + 1)">
+                Siguiente paso <span class="arrow" aria-hidden="true">→</span>
+              </button>
+            } @else {
+              <a class="pill pill--outline" routerLink="/servicios">
+                Ver los servicios <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            }
+          </div>
+        }
       </div>
-      <app-timeline [steps]="steps" />
       <p class="home__closing">{{ together.closing }}</p>
     </div>
   </app-section>
 
-  <app-section background="secondary">
-    <div class="container">
-      <div class="home__measure">
+  <!-- La fundadora -->
+  <app-section>
+    <div class="container founder">
+      <img
+        class="founder__photo"
+        src="assets/gema-retrato.webp"
+        [alt]="founder.photoAlt"
+        width="640"
+        height="800"
+        loading="lazy"
+      />
+      <div>
         <h2>{{ approach.title }}</h2>
-        <p class="section-intro">{{ approach.founder }} {{ approach.lead }}</p>
+        <p class="founder__intro">
+          Hola, soy Gema Morales, fundadora de Datalent Solutions. Tengo formación en Psicología y
+          Recursos Humanos, especialización en People Analytics y Gestión del Talento Digital, y
+          fundamentos en gobierno y gestión de datos (enfoque DAMA). Ayudo a pymes a tomar
+          decisiones sobre personas con método y sin burocracia innecesaria.
+        </p>
+        <p class="founder__muted">{{ founder.experience }} Cada proyecto lo llevo yo, de principio a fin.</p>
+        <ul class="bases" role="list">
+          @for (base of approach.bases; track base.name; let i = $index) {
+            <li class="bases__item">
+              <span class="bases__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  @switch (baseIcons[i]) {
+                    @case ('psicologia') {
+                      <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+                      <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
+                      <path d="M12 5v13" />
+                    }
+                    @case ('rrhh') {
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    }
+                    @case ('analytics') {
+                      <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+                      <path d="M18 17V9" />
+                      <path d="M13 17V5" />
+                      <path d="M8 17v-3" />
+                    }
+                    @default {
+                      <ellipse cx="12" cy="5" rx="9" ry="3" />
+                      <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                      <path d="M3 12a9 3 0 0 0 18 0" />
+                    }
+                  }
+                </svg>
+              </span>
+              <span>
+                <span class="bases__name">{{ base.name }}</span>
+                <span class="bases__use">{{ base.use }}</span>
+              </span>
+            </li>
+          }
+        </ul>
+        <a class="text-link founder__link" routerLink="/por-que-datalent">
+          Ver mi enfoque <span class="arrow" aria-hidden="true">→</span>
+        </a>
       </div>
-      <app-approach-block />
-      <a class="text-link" routerLink="/por-que-datalent">
-        Ver nuestro enfoque <span aria-hidden="true">→</span>
-      </a>
     </div>
   </app-section>
+
+  <!-- Cierre -->
+  <section class="closing-wrap" aria-labelledby="cierre-titulo">
+    <div class="container">
+      <div class="closing">
+        <div>
+          <h2 id="cierre-titulo">¿Hablamos de tu equipo?</h2>
+          <p class="closing__text">
+            Te atiendo personalmente desde Tarancón (Cuenca) a pymes de toda España. La primera
+            conversación es gratuita y dura 30 minutos.
+          </p>
+          <p class="closing__mail">Correo: gmorales&#64;datalentsolutions.com</p>
+        </div>
+        <div class="closing__actions">
+          <a class="pill pill--light" routerLink="/contacto" [queryParams]="{ motivo: 'diagnostico' }">
+            Reservar una llamada breve
+          </a>
+          <a class="pill pill--ghost-light" href="mailto:gmorales@datalentsolutions.com">Escríbeme</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </article>

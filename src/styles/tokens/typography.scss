@@ -9,18 +9,20 @@
 
 :root {
   --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-family-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  // Rediseño del 18 dic. 2026: títulos en Inter, con tracking ajustado.
+  --font-family-display: var(--font-family-base);
+  --letter-spacing-display: -0.02em;
 
   // type.display — Source Serif 4, page H1 / hero headline only. Never used
   // for a subheading, a button, or nav text (typography-rules.md).
   --font-size-display: 2rem; // 32px, mobile
-  --font-size-display-desktop: 3rem; // 48px, desktop
-  --line-height-display: 1.1;
+  --font-size-display-desktop: 3.5rem; // 56px, desktop
+  --line-height-display: 1.06;
   --font-weight-display: 700;
 
-  --font-size-h2: 1.5rem; // 24px
-  --font-size-h2-desktop: 2rem; // 32px
-  --line-height-h2: 1.2;
+  --font-size-h2: 2rem; // 32px
+  --font-size-h2-desktop: 2.75rem; // 44px
+  --line-height-h2: 1.08;
   --font-weight-h2: 700;
 
   --font-size-h3: 1.1875rem; // 19px

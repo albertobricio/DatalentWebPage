@@ -5,6 +5,7 @@ import { CtaComponent, CTA_LABELS, CtaVariant } from '../cta/cta.component';
 import { ButtonComponent } from '../button/button.component';
 import { DotsCanvasComponent, DotsVariant } from '../dots-canvas/dots-canvas.component';
 import { TeamIllustrationComponent } from '../team-illustration/team-illustration.component';
+import { HeroDeliverablesComponent } from '../hero-deliverables/hero-deliverables.component';
 
 /**
  * PageHeroComponent — see component-library.md. Content is constrained to a
@@ -33,6 +34,7 @@ import { TeamIllustrationComponent } from '../team-illustration/team-illustratio
     ButtonComponent,
     DotsCanvasComponent,
     TeamIllustrationComponent,
+    HeroDeliverablesComponent,
   ],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
@@ -52,7 +54,7 @@ export class HeroComponent {
   readonly breadcrumbItems = input<BreadcrumbItem[] | undefined>(undefined);
   readonly dotsVariant = input<DotsVariant | undefined>(undefined);
   /** Dibujo fijo en lugar de los puntos. Solo 'team', el equipo de Inicio. */
-  readonly visual = input<'team' | undefined>(undefined);
+  readonly visual = input<'team' | 'deliverables' | undefined>(undefined);
 
   /** Texto pequeño bajo el botón: qué cuesta y a qué compromete pulsarlo. */
   readonly note = input<string | undefined>(undefined);
