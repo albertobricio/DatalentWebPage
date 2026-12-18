@@ -2,8 +2,6 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { RouterLink } from '@angular/router';
 import { HeroComponent } from '../../shared/components/hero/hero.component';
 import { SectionComponent } from '../../shared/components/section/section.component';
-import { APPROACH } from '../../shared/content/approach';
-import { FOUNDER_PROFILE } from '../../shared/content/pending';
 import {
   AUDIENCES,
   SERVICES,
@@ -16,8 +14,9 @@ import { SeoService } from '../../shared/seo.service';
 /**
  * Portada. Rediseño aprobado por Gema el 18 dic. 2026 (prototipo en
  * docs/prototipos/inicio): cabecera con dos entregables de ejemplo, selector
- * por perfil, tres tarjetas de servicio, recorrido de tres pasos, la
- * fundadora en primera persona y un cierre en azul marino. Sin Aura.
+ * por perfil, tres tarjetas de servicio, recorrido de tres pasos y un
+ * cierre en azul marino. Sin Aura. La presentación de la fundadora se quitó
+ * a petición de Gema (18 dic. 2026): está en Nuestro enfoque.
  *
  * Los textos salen de shared/content: no se escriben aquí, salvo las
  * etiquetas de área de las tarjetas.
@@ -35,8 +34,6 @@ export class HomeComponent {
   protected readonly servicePath = servicePath;
   protected readonly audiences = AUDIENCES;
   protected readonly together = SERVICES_TOGETHER;
-  protected readonly approach = APPROACH;
-  protected readonly founder = FOUNDER_PROFILE;
 
   protected readonly areas: Record<ServiceId, string> = {
     nexum: 'Selección',
@@ -46,7 +43,6 @@ export class HomeComponent {
   protected readonly serviceName: Record<string, string> = Object.fromEntries(
     SERVICES.map((s) => [s.id, s.name]),
   );
-  protected readonly baseIcons = ['psicologia', 'rrhh', 'analytics', 'dama'] as const;
 
   protected readonly audience = signal(0);
   protected readonly step = signal(0);
