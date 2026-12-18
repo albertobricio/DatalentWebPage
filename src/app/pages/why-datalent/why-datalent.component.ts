@@ -8,6 +8,8 @@ import { APPROACH } from '../../shared/content/approach';
 import { SeoService } from '../../shared/seo.service';
 import { FOUNDER_PROFILE } from '../../shared/content/pending';
 
+const ORIGIN = 'https://datalentsolutions.com';
+
 /**
  * «Nuestro enfoque». Conserva la dirección /por-que-datalent para no romper
  * los enlaces que ya circulan. Los cuatro pilares y «Lo que no somos» de la
@@ -58,10 +60,36 @@ export class WhyDatalentComponent {
     inject(SeoService).set({
       title: 'Nuestro enfoque: psicología, RR. HH., IA y datos | Datalent',
       description:
-        'Selección, formación y orden de datos desde la Psicología, los RR. HH., el People Analytics y el enfoque DAMA. Quien habla contigo hace el trabajo. Conócenos.',
+        'Quién está detrás de Datalent: Gema Morales, con formación en Psicología y RR. HH., People Analytics y fundamentos de datos (DAMA). Conoce cómo trabaja.',
       keywords: 'consultoría RRHH pymes, selección con criterio psicológico, people analytics pymes',
       path: '/por-que-datalent',
       breadcrumbs: this.breadcrumbItems,
+      // La fundadora marcada como persona, para que buscadores y asistentes de
+      // IA sepan quién firma el trabajo. Solo datos ya visibles en la página.
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        url: `${ORIGIN}/por-que-datalent/`,
+        about: { '@id': `${ORIGIN}/#organization` },
+        mainEntity: {
+          '@type': 'Person',
+          '@id': `${ORIGIN}/por-que-datalent/#gema-morales`,
+          name: FOUNDER_PROFILE.name,
+          jobTitle: 'Fundadora',
+          worksFor: { '@id': `${ORIGIN}/#organization` },
+          image: `${ORIGIN}/${FOUNDER_PROFILE.photo}`,
+          description: `${FOUNDER_PROFILE.background} ${FOUNDER_PROFILE.experience}`,
+          knowsAbout: [
+            'Psicología',
+            'Recursos Humanos',
+            'Selección de personal',
+            'People Analytics',
+            'Gestión del Talento Digital',
+            'Gobierno y gestión de datos',
+          ],
+          sameAs: [FOUNDER_PROFILE.linkedin],
+        },
+      },
     });
   }
 }

@@ -102,6 +102,14 @@ export class PayTransparencyGuideComponent {
           legislationIdentifier: 'BOE-A-2026-24121',
           url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24121',
         },
+        // La lista de una página, para que buscadores e IA la encuentren.
+        associatedMedia: {
+          '@type': 'MediaObject',
+          name: 'Transparencia retributiva: lista para tu pyme (PDF, una página)',
+          contentUrl: `${ORIGIN}${this.checklistPdf}`,
+          encodingFormat: 'application/pdf',
+          inLanguage: 'es-ES',
+        },
       },
     });
   }
