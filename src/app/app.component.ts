@@ -26,11 +26,18 @@ export class AppComponent {
   private readonly main = viewChild<ElementRef<HTMLElement>>('main');
   private readonly router = inject(Router);
 
-  /** Aura sale en todas las páginas menos en Contacto, que ya es el formulario. */
+  /**
+   * Aura sale en todas las páginas menos en Contacto, que ya es el
+   * formulario, y en Inicio, que desde el rediseño del 18 dic. 2026 cierra
+   * con el contacto directo con Gema.
+   */
   protected readonly showAura = toSignal(
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd),
-      map((event) => !event.urlAfterRedirects.split(/[?#]/)[0].startsWith('/contacto')),
+      map((event) => {
+        const path = event.urlAfterRedirects.split(/[?#]/)[0];
+        return path !== '/' && path !== '' && !path.startsWith('/contacto');
+      }),
     ),
     { initialValue: true },
   );

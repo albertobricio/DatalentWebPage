@@ -13,6 +13,7 @@ import { LogoComponent } from '../../shared/components/logo/logo.component';
 import { NAV_ITEMS } from '../nav-items';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { MobileMenuComponent } from '../mobile-menu/mobile-menu.component';
+import { ServiceSymbolComponent } from '../../shared/components/service-symbol/service-symbol.component';
 
 /**
  * Sticky site header. Desktop: wordmark, full nav with disclosure dropdowns
@@ -23,7 +24,14 @@ import { MobileMenuComponent } from '../mobile-menu/mobile-menu.component';
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, CtaComponent, MobileMenuComponent, LogoComponent],
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+    CtaComponent,
+    MobileMenuComponent,
+    LogoComponent,
+    ServiceSymbolComponent,
+  ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,6 +40,8 @@ export class HeaderComponent {
   protected readonly navItems = NAV_ITEMS;
   protected readonly mobileMenuOpen = signal(false);
   protected readonly openDropdown = signal<string | null>(null);
+  /** Sombra suave en cuanto la página baja (rediseño del 18 dic. 2026). */
+  protected readonly scrolled = signal(false);
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly router = inject(Router);
@@ -48,6 +58,11 @@ export class HeaderComponent {
     ),
     { initialValue: false },
   );
+
+  @HostListener('window:scroll')
+  protected onScroll(): void {
+    this.scrolled.set(window.scrollY > 8);
+  }
 
   /** Escape cierra el desplegable, como cualquier menú. */
   @HostListener('document:keydown.escape')

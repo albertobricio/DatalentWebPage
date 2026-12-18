@@ -10,8 +10,10 @@
   height: 100%;
   padding: var(--space-lg);
   background-color: var(--color-paper);
-  border: var(--border-width) solid var(--color-border);
+  // Rediseño del 18 dic. 2026: tarjeta blanca elevada, sin borde visible.
+  border: var(--border-width) solid transparent;
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
 }
 
 // Subtle lift only — no glow, no scale-transform. A deliberate correction of
@@ -23,7 +25,7 @@
     transform var(--motion-fast) var(--motion-easing);
 
   &:hover {
-    box-shadow: var(--shadow-sm);
-    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-4px);
   }
 }

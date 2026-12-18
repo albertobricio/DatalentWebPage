@@ -5,13 +5,13 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
-  min-height: 2.75rem; // 44px minimum touch target
-  padding: var(--space-sm) var(--space-lg);
-  border-radius: var(--radius-md);
-  border: var(--border-width) solid transparent;
+  min-height: 3rem; // 48px: altura generosa (rediseño del 18 dic. 2026)
+  padding: var(--space-sm) var(--space-xl);
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
   font-family: var(--font-family-base);
-  font-size: var(--font-size-label);
-  font-weight: var(--font-weight-label);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
   line-height: var(--line-height-label);
   text-decoration: none;
   cursor: pointer;
@@ -26,8 +26,8 @@
     border-color var(--motion-fast) var(--motion-easing);
 
   &:focus-visible {
-    outline: 2px solid var(--focus-ring-color);
-    outline-offset: 2px;
+    outline: 3px solid var(--focus-ring-color);
+    outline-offset: 3px;
   }
 
   &:disabled,
@@ -60,9 +60,9 @@
 // Angular's view encapsulation the way selectors are, so this works without
 // ::ng-deep or a `tone` input duplicating every variant.
 .btn--secondary {
-  background-color: var(--btn-secondary-bg, transparent);
+  background-color: var(--btn-secondary-bg, var(--color-paper));
   color: var(--btn-secondary-color, var(--color-ink));
-  border-color: var(--btn-secondary-border, var(--color-border));
+  border-color: var(--btn-secondary-border, var(--color-ink));
 
   &:hover {
     background-color: var(--btn-secondary-bg-hover, var(--color-paper-alt));

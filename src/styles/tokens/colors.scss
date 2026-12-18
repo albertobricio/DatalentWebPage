@@ -20,37 +20,44 @@
 // anotados en cada token.
 
 :root {
-  // Rampa neutra cálida, de papel a tinta.
-  --color-paper: #faf9f6;
-  --color-paper-alt: #f2f0ea; // 1.08:1 sobre paper, suficiente para separar bandas
-  --color-border: #c1baa8; // 1.84:1. Hairline decorativo, no identifica ningún control
-  --color-mist: #a5a08f; // 6.77:1 sobre ink. Solo para texto atenuado en oscuro
-  --color-slate: #5e594e; // 6.62:1 sobre paper. Texto atenuado en claro
-  --color-border-dark: #37342d; // 1.43:1 sobre ink
-  --color-ink: #1a1815; // 16.83:1 sobre paper
+  // Rediseño del 18 dic. 2026 (propuesta de Inicio aprobada por Gema):
+  // fondo blanco, bandas en azul hielo, azul intenso como acento y azul
+  // marino profundo para el texto. Los nombres de los tokens se mantienen
+  // para no tocar cada componente; cambian los valores.
+  // Contrastes medidos el 18 dic. 2026; van anotados en cada token.
+  --color-paper: #ffffff;
+  --color-paper-alt: #f4f7fa; // azul hielo. Separa bandas sin bordes
+  --color-sky: #ebf3fa; // círculos de iconos y fondos suaves de tarjeta
+  --color-border: #d5dee8; // 1.36:1. Hairline decorativo, no identifica ningún control
+  --color-mist: #c9d6e6; // 11.04:1 sobre ink. Texto atenuado en oscuro
+  --color-slate: #4a5b70; // 6.95:1 sobre paper, 6.46:1 sobre paper-alt
+  --color-border-dark: #1b3a5f; // 1.41:1 sobre ink
+  --color-ink: #022043; // azul marino. 16.28:1 sobre paper
 
-  // Acento frío. Único elemento de la paleta fuera de la familia cálida.
-  --color-signal: #1f3d7a; // 9.94:1 sobre paper
-  --color-signal-dark: #172e5b; // 12.64:1. Hover de enlace en superficie clara
-  // El acento también se usa como PRIMER PLANO sobre ink: hover de enlaces del
-  // footer, hover del enlace del banner CTA, todo focus ring dentro de una
-  // sección oscura y el relleno de los botones primarios de esas secciones.
-  // Ahí --color-signal da 1.69:1, invisible y por debajo del 3:1 que WCAG 2.4.11
-  // exige a un indicador de foco. Las superficies oscuras usan estos dos.
-  --color-signal-on-dark: #93aade; // 7.63:1 sobre ink
-  --color-signal-on-dark-hover: #bccbec; // 10.88:1 sobre ink
+  // Acento: azul intenso.
+  --color-signal: #0057ae; // 7.06:1 sobre paper, 6.57:1 sobre paper-alt
+  --color-signal-dark: #00468c; // 9.31:1. Hover
+  // Sobre ink: enlaces, focos y detalles en secciones oscuras.
+  --color-signal-on-dark: #8cc0f5; // 8.51:1 sobre ink
+  --color-signal-on-dark-hover: #c4defa; // 11.76:1 sobre ink
 
-  // Borde de un CONTROL sobre fondo oscuro, distinto de --color-border-dark.
-  // Ese vale para separadores decorativos (1.43:1 basta), pero en un botón
-  // secundario el borde es lo único que delimita la zona pulsable, y WCAG
-  // 1.4.11 exige 3:1 para eso. 3.28:1 sobre ink.
-  --color-control-border-dark: #6e6a5e;
+  // Borde de un CONTROL sobre fondo oscuro: 4.35:1 sobre ink (WCAG 1.4.11).
+  --color-control-border-dark: #6f86a3;
 
-  // Semánticos de estado. Se salen de la rampa por necesidad: el significado de
-  // verde, ámbar y rojo es convencional y no se puede reasignar por coherencia.
-  --color-success: #1e7a4c; // 5.06:1 sobre paper
-  --color-warning: #8a5a0a; // 5.62:1 sobre paper
-  --color-error: #b3261e; // 6.21:1 sobre paper
+  // Toque cálido, solo para etiquetas pequeñas de acento.
+  --color-amber: #f38b00; // punto decorativo, nunca texto
+  --color-amber-ink: #8a4500; // 6.53:1 sobre amber-bg
+  --color-amber-bg: #fff3e0;
+
+  // Dibujo de la oficina de la cabecera de Inicio (decorativo).
+  --color-illus-glass: #d6e7f7;
+  --color-illus-hill: #bcd6f0;
+  --color-illus-floor: #dce8f4;
+
+  // Semánticos de estado.
+  --color-success: #1e7a4c; // 5.33:1 sobre paper
+  --color-warning: #8a5a0a; // 5.92:1 sobre paper
+  --color-error: #b3261e; // 6.54:1 sobre paper
 
   // Alias semánticos — los componentes consumen estos, nunca la paleta base,
   // para que una futura revisión solo toque este archivo.

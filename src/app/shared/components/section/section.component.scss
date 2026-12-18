@@ -32,14 +32,17 @@
   // buttons. Inverted here so the fill is the light tint and the label is
   // ink: 7.57:1 for the label, and the same 7.57:1 for the button's own edge
   // against the section background.
-  --btn-primary-bg: var(--color-signal-on-dark);
+  // Rediseño del 18 dic. 2026: el primario sobre azul marino es blanco con
+  // texto marino (16.28:1), y el secundario lleva borde blanco.
+  --btn-primary-bg: var(--color-paper);
   --btn-primary-color: var(--color-ink);
-  --btn-primary-bg-hover: var(--color-signal-on-dark-hover);
+  --btn-primary-bg-hover: var(--color-sky);
 
   // El CTA alternativo de cada banner de cierre usa la variante secundaria,
   // que por defecto pinta el texto en tinta y sería invisible aquí. Mismo
   // retematizado que app.component.scss aplica al banner de cookies.
   --btn-secondary-color: var(--text-inverse);
-  --btn-secondary-border: var(--color-control-border-dark);
+  --btn-secondary-bg: transparent;
+  --btn-secondary-border: var(--color-paper);
   --btn-secondary-bg-hover: var(--color-border-dark);
 }

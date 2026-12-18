@@ -192,15 +192,25 @@ export const SERVICES: readonly Service[] = [
  * programas: el acompañamiento es Nexum, Praxis y Norma.
  */
 export const AUDIENCES = {
-  title: 'Con o sin departamento de RR. HH.',
+  title: 'Con o sin departamento de RR.\u00A0HH.',
   items: [
     {
-      title: 'Si no tienes departamento de RR. HH.',
+      title: 'Si no tienes departamento de RR.\u00A0HH.',
       text: 'La selección, la formación y los datos de la plantilla los lleva la dirección o administración, además de todo lo demás. Te damos método para contratar, formación para quien gestiona personas y los datos y las obligaciones en orden, sin tener que montar un departamento.',
+      // Selector de Inicio (18 dic. 2026): el mismo texto, partido en dos.
+      tab: 'No tengo departamento de RR.\u00A0HH.',
+      diagnosis:
+        'La selección, la formación y los datos de la plantilla los lleva la dirección o administración, además de todo lo demás.',
+      how: 'Te doy método para contratar, formación para quien gestiona personas y los datos y las obligaciones en orden, sin tener que montar un departamento.',
+      service: 'nexum',
     },
     {
-      title: 'Si ya tienes departamento de RR. HH.',
+      title: 'Si ya tienes departamento de RR.\u00A0HH.',
       text: 'Tu equipo quiere trabajar con datos y con IA, y necesita hacerlo con orden. Te acompañamos en ese paso: datos de personal fiables, pautas para usar la IA, formación práctica y un método de selección común. Trabajamos con las herramientas que ya usáis y no vendemos programas.',
+      tab: 'Ya tengo departamento de RR.\u00A0HH.',
+      diagnosis: 'Tu equipo quiere trabajar con datos y con IA, y necesita hacerlo con orden.',
+      how: 'Os acompaño en ese paso: datos de personal fiables, pautas para usar la IA, formación práctica y un método de selección común. Trabajo con las herramientas que ya usáis y no vendo programas.',
+      service: 'norma',
     },
   ],
 } as const;
@@ -211,15 +221,21 @@ export const SERVICES_TOGETHER = {
   steps: [
     {
       label: 'Con Nexum',
+      service: 'nexum',
+      title: 'Se define el puesto y se evalúa',
       description: 'Se define el puesto y se evalúa a quienes se presentan.',
     },
     {
       label: 'Con Norma',
+      service: 'norma',
+      title: 'El sueldo y los datos, con criterio',
       description:
         'El sueldo de la oferta sale de un criterio escrito y los datos de las candidaturas se guardan el tiempo justo.',
     },
     {
       label: 'Con Praxis',
+      service: 'praxis',
+      title: 'Quien entrevista aprende a valorar igual',
       description:
         'Quienes entrevistan aprenden a preguntar y valorar igual, también en la próxima vacante.',
     },
