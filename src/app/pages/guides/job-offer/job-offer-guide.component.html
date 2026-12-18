@@ -1,0 +1,238 @@
+<article>
+  <app-hero
+    [eyebrow]="guide.eyebrow"
+    [title]="guide.title"
+    [description]="guide.intro"
+    [note]="'Revisada en el BOE el ' + guide.reviewedLabel + '.'"
+    [withCta]="false"
+    [breadcrumbItems]="breadcrumbItems"
+  />
+
+  <app-section background="secondary">
+    <div class="container">
+      <p class="guide__limits">{{ guide.limits }}</p>
+
+      <nav class="toc" aria-labelledby="toc-title">
+        <p id="toc-title" class="toc__title">En esta guía</p>
+        <ul class="toc__list" role="list">
+          @for (entry of toc; track entry.id) {
+            <li><a [routerLink]="guidePath" [fragment]="entry.id">{{ entry.label }}</a></li>
+          }
+        </ul>
+      </nav>
+
+      <h2 id="revisa">Revisa tu oferta</h2>
+      <p class="section-intro">
+        Marca lo que ya cumple tu oferta y verás qué le falta. Cada punto está explicado más abajo.
+      </p>
+
+      <form class="checker" (submit)="$event.preventDefault()">
+        <fieldset class="offer-check">
+          <legend>¿Qué cumple tu oferta?</legend>
+          <p class="offer-check__group">Lo que tiene que llevar</p>
+          <ul class="offer-check__list" role="list">
+            @for (point of mustInclude; track point.id) {
+              <li>
+                <label class="checker__option">
+                  <input
+                    type="checkbox"
+                    [checked]="checked().has(point.id)"
+                    (change)="toggle(point.id, $any($event.target).checked)"
+                  />
+                  <span>{{ point.check }}</span>
+                </label>
+              </li>
+            }
+          </ul>
+          <p class="offer-check__group">Lo que no se puede pedir</p>
+          <ul class="offer-check__list" role="list">
+            @for (point of mustAvoid; track point.id) {
+              <li>
+                <label class="checker__option">
+                  <input
+                    type="checkbox"
+                    [checked]="checked().has(point.id)"
+                    (change)="toggle(point.id, $any($event.target).checked)"
+                  />
+                  <span>{{ point.check }}</span>
+                </label>
+              </li>
+            }
+          </ul>
+        </fieldset>
+
+        <div class="checker__result" aria-live="polite">
+          @if (!touched()) {
+            <p class="checker__empty">Marca las casillas y verás qué le falta a tu oferta.</p>
+          } @else if (missing().length) {
+            <p class="checker__lead">
+              Tu oferta cumple {{ total - missing().length }} de {{ total }} puntos. Te falta revisar:
+            </p>
+            <ul class="checker__list">
+              @for (point of missing(); track point.id) {
+                <li>
+                  <a [routerLink]="guidePath" [fragment]="point.id">{{ point.title }}</a>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="checker__lead">Tu oferta cumple los {{ total }} puntos de esta guía.</p>
+          }
+          @if (touched()) {
+            <p class="checker__cta">
+              ¿Quieres que la revisemos contigo?
+              <a routerLink="/contacto" [queryParams]="{ motivo: 'nexum' }">Pide la revisión gratuita</a>
+            </p>
+          }
+        </div>
+      </form>
+    </div>
+  </app-section>
+
+  <app-section>
+    <div class="container">
+      <h2 id="debe-llevar">Lo que tiene que llevar</h2>
+      <ol class="duties" role="list">
+        @for (item of mustInclude; track item.id; let n = $index) {
+          <li class="duty" [id]="item.id">
+            <span class="duty__number" aria-hidden="true">{{ n + 1 }}</span>
+            <div>
+              <h3 class="duty__title">{{ item.title }}</h3>
+              <p>{{ item.text }}</p>
+              <p class="guide__source">{{ item.source }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </app-section>
+
+  <app-section background="secondary">
+    <div class="container">
+      <h2 id="no-puede">Lo que no se puede pedir</h2>
+      <ul class="consequences" role="list">
+        @for (item of mustAvoid; track item.id) {
+          <li class="consequence" [id]="item.id">
+            <h3 class="consequence__title">{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+            <p class="guide__source">{{ item.source }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </app-section>
+
+  <app-section>
+    <div class="container">
+      <h2 id="ia">Si usas IA o filtros automáticos</h2>
+      <div class="ai">
+        <p>{{ ai.text }}</p>
+        <p><strong>{{ ai.advice }}</strong></p>
+        <p class="guide__source">{{ ai.sources }}</p>
+      </div>
+    </div>
+  </app-section>
+
+  <app-section background="secondary">
+    <div class="container">
+      <h2 id="modelo">Un modelo para empezar</h2>
+      <p class="section-intro">
+        Copia esta estructura y rellena los huecos entre corchetes con los datos de tu puesto.
+      </p>
+      <dl class="template">
+        @for (row of template; track row.label) {
+          <div>
+            <dt>{{ row.label }}</dt>
+            <dd>{{ row.value }}</dd>
+          </div>
+        }
+      </dl>
+      <!-- Lista de una página para imprimir (scripts/lista-oferta-de-empleo.html). -->
+      <p class="download">
+        <a class="text-link" [href]="checklistPdf" download>
+          Descarga la lista para revisar tu oferta, con este modelo
+          <span class="download__meta">(PDF, una página)</span>
+        </a>
+      </p>
+    </div>
+  </app-section>
+
+  <app-section>
+    <div class="container">
+      <h2 id="sanciones">Qué pasa si no se cumple</h2>
+      <ul class="consequences" role="list">
+        @for (item of consequences; track item.title) {
+          <li class="consequence">
+            <h3 class="consequence__title">{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+            <p class="guide__source">{{ item.source }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </app-section>
+
+  <app-section background="secondary">
+    <div class="container">
+      <h2 id="contigo">Si quieres que lo hagamos contigo</h2>
+      <div class="help">
+        <div class="help__item">
+          <h3>Con Nexum</h3>
+          <p>
+            Definimos el puesto contigo y preparamos la oferta con el sueldo inicial y el convenio.
+            En las entrevistas nadie pregunta por el sueldo anterior, y cada candidatura la revisa
+            una persona.
+          </p>
+          <a class="text-link" [routerLink]="nexumPath">
+            Ver qué incluye Nexum <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="help__item">
+          <h3>El resto de la transparencia retributiva</h3>
+          <p>
+            La oferta es solo una parte. El registro retributivo, los criterios salariales por
+            escrito y lo que cambia según el tamaño de tu empresa están en la otra guía.
+          </p>
+          <a class="text-link" [routerLink]="payGuidePath">
+            Ver la guía de transparencia retributiva <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </app-section>
+
+  <app-section>
+    <div class="container">
+      <h2 id="fuentes">Fuentes</h2>
+      <p class="section-intro">
+        Las obligaciones de esta guía se han leído en el Boletín Oficial del Estado y, la de IA, en
+        el Diario Oficial de la Unión Europea. Última revisión: {{ guide.reviewedLabel }}.
+      </p>
+      <ul class="sources">
+        @for (source of sources; track source.url) {
+          <li>
+            <a [href]="source.url" rel="noopener">{{ source.label }}</a>
+          </li>
+        }
+      </ul>
+    </div>
+  </app-section>
+
+  <app-section background="inverse">
+    <div class="container cta-banner">
+      <h2>¿Vas a publicar una oferta?</h2>
+      <p>
+        En una videollamada gratuita de 30 minutos repasamos tu oferta contigo y te decimos qué le
+        falta antes de publicarla.
+      </p>
+      <div class="cta-banner__actions">
+        <app-button variant="primary" routerLink="/contacto" [queryParams]="{ motivo: 'nexum' }">
+          Pedir la revisión gratuita
+        </app-button>
+        <app-button variant="secondary" [href]="checklistPdf">
+          Descargar la lista (PDF)
+        </app-button>
+      </div>
+    </div>
+  </app-section>
+</article>

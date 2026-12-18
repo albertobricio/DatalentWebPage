@@ -27,7 +27,7 @@ const COMPANY_LINKS: readonly FooterLink[] = [
   { label: 'Ofertas de empleo', path: '/ofertas' },
   { label: 'Nuestro enfoque', path: '/por-que-datalent' },
   { label: 'Preguntas frecuentes', path: '/faq' },
-  { label: 'Guía de transparencia retributiva', path: '/guias/transparencia-retributiva' },
+  { label: 'Guías descargables', path: '/guias' },
   { label: 'Contacto', path: '/contacto' },
 ];
 

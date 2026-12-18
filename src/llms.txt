@@ -19,7 +19,10 @@ Trabaja con empresas sin departamento de RR. HH. y con departamentos de RR. HH. 
 
 ## Guías
 
+- [Guías descargables](https://datalentsolutions.com/guias/): resumen de buenas prácticas de cada guía y descarga de las dos listas en PDF.
 - [Transparencia retributiva: qué te exige la ley si tienes una pyme](https://datalentsolutions.com/guias/transparencia-retributiva/): obligaciones del Real Decreto-ley 39/2026 para cualquier empresa (sueldo y convenio en las ofertas, registro retributivo, criterios salariales, respuesta en dos meses) y las que dependen del tamaño, cada una con su artículo. Revisada en el BOE el 3 de diciembre de 2026.
+- [Qué debe llevar una oferta de empleo si tienes una pyme](https://datalentsolutions.com/guias/oferta-de-empleo/): sueldo inicial, convenio, nombre neutro y formato accesible; lo que no se puede preguntar (sueldo anterior, salud); IA en la selección; modelo de oferta y sanciones, con el artículo de cada punto.
+- [Lista para revisar una oferta de empleo (PDF, una página)](https://datalentsolutions.com/assets/guias/lista-oferta-de-empleo.pdf): los siete puntos de la guía con su artículo, la nota sobre IA, un modelo de oferta con huecos y las sanciones.
 - [Lista de transparencia retributiva (PDF, una página)](https://datalentsolutions.com/assets/guias/lista-transparencia-retributiva.pdf): las mismas obligaciones en casillas para marcar, con el artículo de cada una.
 
 ## Empresa

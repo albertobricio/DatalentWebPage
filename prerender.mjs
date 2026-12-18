@@ -36,6 +36,7 @@ import puppeteer from 'puppeteer';
 import { OFFERS, isOpen } from './src/app/shared/content/offers.ts';
 import { SERVICES, servicePath } from './src/app/shared/content/services.ts';
 import { PAY_GUIDE } from './src/app/shared/content/pay-transparency-guide.ts';
+import { OFFER_GUIDE } from './src/app/shared/content/job-offer-guide.ts';
 import { READY_LEGAL_PAGES } from './src/app/shared/content/legal.ts';
 
 const DIST = 'dist/datalent-web-page';
@@ -53,8 +54,10 @@ const ROUTES = [
   '/servicios',
   // Una página por servicio (/servicios/nexum, /servicios/praxis, /servicios/norma).
   ...SERVICES.map((service) => servicePath(service.id)),
-  // Guías prácticas.
+  // Guías prácticas y su página de descargas.
+  '/guias',
   PAY_GUIDE.path,
+  OFFER_GUIDE.path,
   '/por-que-datalent',
   '/confianza',
   '/contacto',
