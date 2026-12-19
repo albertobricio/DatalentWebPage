@@ -11,13 +11,32 @@
   z-index: 50;
 }
 
+// Material translúcido: el contenido pasa por debajo. Va en ::before y no en
+// .header porque backdrop-filter convertiría la cabecera en el marco del menú
+// móvil, que es position: fixed y vive dentro.
 .header {
-  background-color: var(--color-paper);
-  transition: box-shadow var(--motion-fast) var(--motion-easing);
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--chrome-bg);
+    -webkit-backdrop-filter: var(--chrome-filter);
+    backdrop-filter: var(--chrome-filter);
+    transition: box-shadow var(--motion-fast) var(--motion-easing);
+  }
 }
 
-.header--scrolled {
-  box-shadow: var(--shadow-card);
+.header--scrolled::before {
+  box-shadow: 0 1px 0 rgba(2, 32, 67, 0.1);
+}
+
+@media (prefers-contrast: more) {
+  .header::before {
+    box-shadow: 0 1px 0 var(--color-ink);
+  }
 }
 
 .header__bar {
@@ -94,7 +113,7 @@
   background: none;
   border: none;
   border-radius: var(--radius-pill);
-  padding: var(--space-sm) var(--space-md);
+  padding: var(--space-sm) 0.875rem;
   font-family: var(--font-family-base);
   font-size: var(--font-size-body);
   font-weight: var(--font-weight-semibold);
@@ -106,7 +125,7 @@
 
 .header__nav-link:hover,
 .header__nav-trigger:hover {
-  background-color: var(--color-paper-alt);
+  background-color: var(--color-sky);
   color: var(--color-ink);
   text-decoration: none;
 }
@@ -148,7 +167,7 @@
   padding: var(--space-sm);
   background-color: var(--color-paper);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lift);
+  box-shadow: var(--shadow-float);
 
   a {
     color: var(--color-ink);
@@ -175,7 +194,7 @@
   flex-shrink: 0;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   background-color: var(--color-sky);
 
   app-service-symbol {
@@ -250,21 +269,6 @@
     display: block;
     height: 2px;
     background-color: var(--color-ink);
-    transition:
-      transform var(--motion-fast) var(--motion-easing),
-      opacity var(--motion-fast) var(--motion-easing);
-  }
-}
-
-.header__mobile-icon--open {
-  span:nth-child(1) {
-    transform: translateY(0.45rem) rotate(45deg);
-  }
-  span:nth-child(2) {
-    opacity: 0;
-  }
-  span:nth-child(3) {
-    transform: translateY(-0.45rem) rotate(-45deg);
   }
 }
 

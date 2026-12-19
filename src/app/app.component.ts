@@ -70,9 +70,10 @@ export class AppComponent {
 
     // Hasta el 15 dic. 2026 la web guardaba la respuesta al aviso de cookies.
     // Ya no hay aviso, así que se borra lo que quedara en el navegador: la
-    // política de cookies dice que no se guarda nada más que el dato técnico
-    // del formulario.
+    // política de cookies cuenta lo único que se guarda ahora.
     if (isPlatformBrowser(inject(PLATFORM_ID))) {
+      // Sin ningún oyente táctil, Safari en iPhone no aplica :active al tocar.
+      document.addEventListener('touchstart', () => undefined, { passive: true });
       try {
         localStorage.removeItem('cookiesDatalentConsent');
         localStorage.removeItem('cookiesDatalentAccepted');

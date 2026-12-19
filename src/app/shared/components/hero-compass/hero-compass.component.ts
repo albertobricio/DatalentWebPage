@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SERVICES, ServiceId, servicePath } from '../../content/services';
+import { SAVED_COMPASS, readSaved, writeSaved } from '../../saved-state';
 
 /**
  * Cabecera de Inicio (idea elegida por Gema el 18 dic. 2026): una brújula
@@ -9,6 +10,9 @@ import { SERVICES, ServiceId, servicePath } from '../../content/services';
  *
  * Botones de verdad (teclado y lector de pantalla). Con
  * prefers-reduced-motion la aguja cambia sin girar.
+ *
+ * Los botones van fuera de la esfera, así que no tapan ningún texto a ningún
+ * ancho. La elección se guarda en el navegador (shared/saved-state.ts).
  */
 @Component({
   selector: 'app-hero-compass',
@@ -27,26 +31,34 @@ export class HeroCompassComponent {
     norma: 'Cumplir la ley',
   };
 
-  protected readonly points = SERVICES.map((s) => {
-    const a = (this.angles[s.id] * Math.PI) / 180;
-    return {
-      id: s.id,
-      name: s.name,
-      label: this.labels[s.id],
-      x: 50 + 44 * Math.sin(a),
-      y: 50 - 44 * Math.cos(a),
-    };
-  });
+  protected readonly points = SERVICES.map((s) => ({
+    id: s.id,
+    name: s.name,
+    label: this.labels[s.id],
+  }));
 
-  protected readonly selected = signal<ServiceId | null>(null);
-  protected readonly angle = computed(() => {
-    const id = this.selected();
-    return id ? this.angles[id] : 0;
-  });
+  protected readonly selected = signal<ServiceId | null>(this.restore());
+  /** Giro acumulado: la aguja va siempre por el camino más corto. */
+  protected readonly angle = signal(this.targetAngle());
   protected readonly service = computed(() => SERVICES.find((s) => s.id === this.selected()));
   protected readonly servicePath = servicePath;
 
   protected choose(id: ServiceId): void {
     this.selected.set(id);
+    writeSaved(SAVED_COMPASS, [id]);
+    this.angle.update((now) => now + ((((this.targetAngle() - now) % 360) + 540) % 360) - 180);
+  }
+
+  private targetAngle(): number {
+    const id = this.selected();
+    return id ? this.angles[id] : 0;
+  }
+
+  private restore(): ServiceId | null {
+    const [saved] = readSaved(
+      SAVED_COMPASS,
+      SERVICES.map((s) => s.id),
+    );
+    return (saved as ServiceId | undefined) ?? null;
   }
 }

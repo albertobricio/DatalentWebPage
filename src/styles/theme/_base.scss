@@ -66,7 +66,7 @@ h1 {
 
 h2 {
   font-family: var(--font-family-base);
-  letter-spacing: var(--letter-spacing-display);
+  letter-spacing: var(--letter-spacing-h2);
   font-size: var(--font-size-h2);
   line-height: var(--line-height-h2);
   font-weight: var(--font-weight-h2);
@@ -79,6 +79,7 @@ h2 {
 h3,
 h4 {
   font-family: var(--font-family-base);
+  letter-spacing: var(--letter-spacing-h3);
   font-size: var(--font-size-h3);
   line-height: var(--line-height-h3);
   font-weight: var(--font-weight-h3);
@@ -144,4 +145,80 @@ ol {
 ::selection {
   background-color: var(--color-signal);
   color: var(--color-paper);
+}
+
+// Respuesta al pulsar (skill apple-design §1): se ve en cuanto baja el dedo o
+// el botón del ratón, sin esperar a soltar. Al soltar vuelve con la curva común.
+a,
+button,
+summary,
+label {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button:not(:disabled):active,
+a.btn:active,
+a.pill:active,
+a.hero__link--pill:active,
+a.aura__accion:active,
+label.checker__option:active {
+  transform: scale(var(--press-scale));
+  filter: brightness(0.92);
+  opacity: 1;
+  transition: transform var(--motion-press) ease-out;
+}
+
+a.entry__link:active,
+a.guides-band:active,
+a.others__link:active,
+a.offer-card:active,
+a.not-found__link:active {
+  filter: brightness(0.96);
+  opacity: 1;
+}
+
+a:active {
+  opacity: 0.75;
+}
+
+// Casilla con el radio pequeño del sistema. En alto contraste forzado vuelve
+// la del navegador.
+input[type='checkbox'] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  border: 2px solid var(--color-control);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  cursor: pointer;
+
+  &::before {
+    content: '';
+    width: 0.3rem;
+    height: 0.6rem;
+    margin-top: -0.15rem;
+    border: solid var(--color-paper);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+    opacity: 0;
+  }
+
+  &:checked {
+    border-color: var(--color-signal);
+    background-color: var(--color-signal);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  @media (forced-colors: active) {
+    appearance: auto;
+
+    &::before {
+      content: none;
+    }
+  }
 }

@@ -79,7 +79,7 @@ app-badge {
   gap: var(--space-lg);
   padding: var(--space-lg);
   background-color: var(--color-paper-alt);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
 
   @include respond-to('desktop') {
     padding: var(--space-xl);
@@ -150,8 +150,8 @@ app-badge {
       width: 1.5rem;
       height: 1.5rem;
       border: var(--border-width) solid var(--color-signal);
-      border-radius: 50%;
-      font-size: 0.75rem;
+      border-radius: var(--radius-pill);
+      font-size: var(--font-size-body-sm);
       font-weight: var(--font-weight-bold);
       color: var(--color-signal);
     }
@@ -166,7 +166,7 @@ app-badge {
 .contact-done {
   padding: var(--space-lg);
   background-color: var(--color-paper-alt);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   border-left: 4px solid var(--color-success);
 
   @include respond-to('desktop') {

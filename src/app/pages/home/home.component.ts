@@ -9,6 +9,7 @@ import {
   ServiceId,
   servicePath,
 } from '../../shared/content/services';
+import { GUIDES_PAGE } from '../../shared/content/guides';
 import { SeoService } from '../../shared/seo.service';
 
 /**
@@ -33,6 +34,7 @@ export class HomeComponent {
   protected readonly services = SERVICES;
   protected readonly servicePath = servicePath;
   protected readonly audiences = AUDIENCES;
+  protected readonly guides = GUIDES_PAGE;
   protected readonly together = SERVICES_TOGETHER;
 
   protected readonly areas: Record<ServiceId, string> = {

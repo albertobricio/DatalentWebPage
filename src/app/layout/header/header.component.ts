@@ -5,6 +5,7 @@ import {
   HostListener,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
@@ -40,10 +41,11 @@ export class HeaderComponent {
   protected readonly navItems = NAV_ITEMS;
   protected readonly mobileMenuOpen = signal(false);
   protected readonly openDropdown = signal<string | null>(null);
-  /** Sombra suave en cuanto la página baja (rediseño del 18 dic. 2026). */
+  /** Filo bajo la cabecera en cuanto el contenido pasa por debajo. */
   protected readonly scrolled = signal(false);
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
   private readonly router = inject(Router);
 
   /**
@@ -84,6 +86,12 @@ export class HeaderComponent {
 
   protected closeMobileMenu(): void {
     this.mobileMenuOpen.set(false);
+  }
+
+  /** Al cerrar el menú el foco vuelve al botón que lo abrió. */
+  protected onMenuClosed(): void {
+    this.closeMobileMenu();
+    this.trigger().nativeElement.focus({ preventScroll: true });
   }
 
   protected toggleDropdown(label: string): void {

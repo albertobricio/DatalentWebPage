@@ -1,7 +1,11 @@
 @use 'tokens' as *;
 
 .section {
-  padding-block: var(--space-2xl);
+  padding-block: 3rem;
+
+  @include respond-to('tablet') {
+    padding-block: var(--space-2xl);
+  }
 
   @include respond-to('desktop') {
     padding-block: var(--space-3xl);
@@ -10,11 +14,13 @@
 
 .section--primary {
   background-color: var(--surface-primary);
+  --card-bg: var(--color-paper-alt); // tarjeta: el tono contrario al de la sección
   color: var(--text-primary);
 }
 
 .section--secondary {
   background-color: var(--surface-secondary);
+  --card-bg: var(--color-paper);
   color: var(--text-primary);
 }
 
@@ -36,7 +42,7 @@
   // texto marino (16.28:1), y el secundario lleva borde blanco.
   --btn-primary-bg: var(--color-paper);
   --btn-primary-color: var(--color-ink);
-  --btn-primary-bg-hover: var(--color-sky);
+  --btn-primary-bg-hover: var(--color-signal-on-dark-hover);
 
   // El CTA alternativo de cada banner de cierre usa la variante secundaria,
   // que por defecto pinta el texto en tinta y sería invisible aquí. Mismo

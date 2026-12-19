@@ -19,7 +19,7 @@
   justify-content: center;
   width: 2rem;
   height: 2rem;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   border: var(--border-width) solid var(--color-ink);
   font-size: var(--font-size-body-sm);
   font-weight: var(--font-weight-semibold);

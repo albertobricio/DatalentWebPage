@@ -2,15 +2,60 @@
 
 :host {
   display: block;
+  background-color: var(--color-ink); // la franja se lee como parte del pie
 }
 
 // ---------------------------------------------------------------- lanzador
 
+// Por defecto, franja propia entre el contenido y el pie: no tapa nada.
+// Desde 100rem (1600 px) caben el botón y su equis en el margen libre a la
+// derecha del contenedor de 1200 px, y solo ahí flota.
+.aura__barra {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding: var(--space-md);
+
+  @include respond-to('desktop') {
+    padding-inline: var(--space-xl);
+  }
+
+  @media (min-width: 100rem) {
+    position: fixed;
+    right: var(--space-md);
+    bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+    z-index: 40; // por debajo de la cabecera y del menú
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.aura__barra--oculta {
+  visibility: hidden;
+}
+
+.aura__ocultar {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-paper-alt);
+  color: var(--color-ink);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-sky);
+  }
+}
+
 .aura__lanzador {
-  position: fixed;
-  right: var(--space-md);
-  bottom: var(--space-md);
-  z-index: 60; // desde el 15 dic. 2026 no hay aviso de cookies que la tape
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
@@ -21,8 +66,8 @@
   font-weight: var(--font-weight-label);
   color: var(--text-inverse);
   background-color: var(--color-ink);
-  border: var(--border-width) solid var(--color-ink);
-  border-radius: var(--radius-lg);
+  border: var(--border-width) solid var(--color-control-border-dark);
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition: background-color var(--motion-fast) var(--motion-easing);
 
@@ -36,9 +81,8 @@
     outline-offset: 2px;
   }
 
-  @include respond-to('desktop') {
-    right: var(--space-xl);
-    bottom: var(--space-xl);
+  @media (min-width: 100rem) {
+    box-shadow: var(--shadow-float);
   }
 }
 
@@ -60,8 +104,8 @@
   display: flex;
   flex-direction: column;
   background-color: var(--color-paper);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
 
   // En móvil ocupa la pantalla salvo un margen: un panel flotante pequeño en
   // 375px deja el hilo en cuatro líneas visibles y obliga a hacer scroll
@@ -104,7 +148,7 @@
   width: 2.5rem;
   height: 2.5rem;
   background-color: var(--color-ink);
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
 
   svg {
     display: block;
@@ -136,7 +180,7 @@
   color: var(--color-ink);
   background: none;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   cursor: pointer;
 
   &:hover {
@@ -218,7 +262,7 @@
   color: var(--text-inverse);
   background-color: var(--color-signal);
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   text-decoration: none;
 
   &:hover {

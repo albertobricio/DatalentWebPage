@@ -1,26 +1,37 @@
 <!--
   El lanzador se marca con aria-expanded y aria-controls porque abre un panel
-  que vive en el mismo documento. Y se oculta con [hidden] mientras el panel
+  que vive en el mismo documento. Y se oculta mientras el panel
   está abierto para que no quede un botón "abrir" detrás de lo que ya abrió.
+
+  Sitio (19 dic. 2026): flota solo en pantallas con margen libre a la derecha
+  del texto. En el resto va en su propia franja antes del pie, así que no tapa
+  nunca el contenido. La equis lo quita hasta que se recargue la página.
 -->
-<button
-  #lanzador
-  type="button"
-  class="aura__lanzador"
-  [attr.aria-expanded]="abierto()"
-  aria-controls="aura-panel"
-  [hidden]="abierto()"
-  (click)="abrir()"
->
-  <span class="aura__lanzador-marca" aria-hidden="true">
-    <svg viewBox="0 0 24 24" focusable="false">
-      <circle cx="12" cy="12" r="4" />
-      <path d="M 12 3 A 9 9 0 1 1 4.1 16.5" fill="none" stroke-width="2" stroke-linecap="round" />
-    </svg>
-  </span>
-  ¿Te ayudo?
-  <span class="visually-hidden">Abre Aura, el asistente automático de la web</span>
-</button>
+@if (!oculta()) {
+  <div class="aura__barra" [class.aura__barra--oculta]="abierto()">
+    <button
+      #lanzador
+      type="button"
+      class="aura__lanzador"
+      [attr.aria-expanded]="abierto()"
+      aria-controls="aura-panel"
+      (click)="abrir()"
+    >
+      <span class="aura__lanzador-marca" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M 12 3 A 9 9 0 1 1 4.1 16.5" fill="none" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </span>
+      ¿Te ayudo?
+      <span class="visually-hidden">Abre Aura, el asistente automático de la web</span>
+    </button>
+    <button type="button" class="aura__ocultar" (click)="ocultar()">
+      <span class="visually-hidden">Ocultar este botón</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+}
 
 @if (abierto()) {
   <div

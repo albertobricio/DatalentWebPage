@@ -8,7 +8,7 @@
   max-width: 26rem;
   margin-inline: auto;
   padding: var(--space-lg);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-md);
   background-color: var(--color-paper-alt);
 }
 
@@ -20,18 +20,27 @@
 }
 
 .compass__dial {
-  position: relative;
-  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    'nexum praxis'
+    'esfera esfera'
+    'norma norma';
+  gap: var(--space-md) var(--space-sm);
+  justify-items: center;
 }
 
 .compass__svg {
-  position: absolute;
-  inset: 9%;
-  width: 82%;
-  height: 82%;
+  grid-area: esfera;
+  width: min(100%, 13rem);
+  aspect-ratio: 1;
 }
 
-.c-face { fill: var(--color-paper); filter: drop-shadow(0 8px 18px rgba(2, 32, 67, 0.12)); }
+.compass__point--nexum { grid-area: nexum; }
+.compass__point--praxis { grid-area: praxis; }
+.compass__point--norma { grid-area: norma; }
+
+.c-face { fill: var(--color-paper); }
 .c-ring { fill: none; stroke: var(--color-sky); stroke-width: 8; }
 .c-tick { stroke: var(--color-border); stroke-width: 2; stroke-linecap: round; }
 .c-north { fill: var(--color-signal); font-size: 10px; font-weight: 700; font-family: var(--font-family-base); }
@@ -42,38 +51,30 @@
 .c-needle {
   transform-origin: 100px 100px;
   transform-box: view-box;
-  transition: transform 0.7s cubic-bezier(0.34, 1.45, 0.64, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .c-needle {
-    transition: none;
-  }
+  transition: transform var(--motion-slow) var(--motion-easing);
 }
 
 .compass__point {
-  position: absolute;
-  transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 6.5rem;
+  width: min(100%, 10rem);
   min-height: 2.75rem;
   padding: var(--space-xs) var(--space-md);
-  border: 2px solid transparent;
+  justify-content: center;
+  border: var(--border-width) solid var(--color-control);
   border-radius: var(--radius-pill);
   background-color: var(--color-paper);
-  box-shadow: var(--shadow-card);
   color: var(--color-ink);
   font-family: var(--font-family-base);
   line-height: 1.2;
   cursor: pointer;
   transition:
-    background-color var(--motion-fast) var(--motion-easing),
-    box-shadow var(--motion-fast) var(--motion-easing);
+    transform var(--motion-fast) var(--motion-easing),
+    background-color var(--motion-fast) var(--motion-easing);
 
   &:hover {
-    box-shadow: var(--shadow-lift);
+    background-color: var(--color-sky);
   }
 }
 
@@ -83,12 +84,14 @@
 }
 
 .compass__point-name {
-  font-size: 0.75rem;
+  font-size: var(--font-size-body-sm);
   color: var(--color-signal);
   font-weight: var(--font-weight-semibold);
 }
 
-.compass__point--on {
+.compass__point--on,
+.compass__point--on:hover {
+  border-color: var(--color-signal);
   background-color: var(--color-signal);
   color: var(--color-paper);
 
@@ -106,7 +109,6 @@
   padding: var(--space-lg);
   border-radius: var(--radius-md);
   background-color: var(--color-paper);
-  box-shadow: var(--shadow-card);
 
   p {
     margin: 0;
@@ -146,18 +148,12 @@
 }
 
 .fade-in {
-  animation: fade 0.35s ease both;
+  animation: fade var(--motion-fade) var(--motion-easing) both;
 }
 
 @keyframes fade {
   from {
     opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fade-in {
-    animation: none;
+    transform: translateY(var(--motion-shift));
   }
 }

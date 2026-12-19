@@ -15,7 +15,7 @@
   background-color: rgba(2, 32, 67, 0.4);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--motion-default) var(--motion-easing);
+  transition: opacity var(--motion-fade) var(--motion-easing);
 }
 
 .mobile-menu__backdrop--open {
@@ -31,21 +31,63 @@
   z-index: 61;
   width: min(20rem, 85vw);
   overflow-y: auto;
-  padding: var(--space-xl) var(--space-lg);
+  // El botón de cerrar cae donde estaba el de abrir.
+  padding: 0.875rem var(--space-lg) calc(var(--space-xl) + env(safe-area-inset-bottom, 0px));
   background-color: var(--color-paper);
-  border-left: var(--border-width) solid var(--color-border);
   transform: translateX(100%);
   transition: transform var(--motion-default) var(--motion-easing);
 }
 
 .mobile-menu--open {
   transform: translateX(0);
+  box-shadow: var(--shadow-float);
+}
+
+// Con movimiento reducido el panel se funde en su sitio, sin deslizarse.
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu {
+    transform: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--motion-fade) ease,
+      visibility var(--motion-fade);
+  }
+
+  .mobile-menu--open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--motion-fade) ease;
+  }
+}
+
+.mobile-menu__top {
+  display: flex;
+  justify-content: flex-end;
+  margin-right: calc(-1 * var(--space-sm));
+  margin-bottom: var(--space-sm);
+}
+
+.mobile-menu__close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-paper-alt);
+  color: var(--color-ink);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-sky);
+  }
 }
 
 .mobile-menu__list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: var(--space-sm);
 }
 
 .mobile-menu__group-label {
@@ -64,13 +106,13 @@
 
 .mobile-menu__link,
 .mobile-menu__sublist a {
-  display: block;
   font-size: var(--font-size-body);
   color: var(--color-ink);
   text-decoration: none;
   min-height: 2.75rem;
   display: flex;
   align-items: center;
+  line-height: 1.35;
 
   &:hover {
     color: var(--color-signal);
@@ -94,7 +136,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-  margin-top: var(--space-xl);
-  padding-top: var(--space-xl);
+  margin-top: var(--space-md);
+  padding-top: var(--space-lg);
   border-top: var(--border-width) solid var(--color-border);
 }
