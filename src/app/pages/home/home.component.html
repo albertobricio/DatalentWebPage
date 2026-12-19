@@ -74,6 +74,13 @@
           </li>
         }
       </ul>
+      <a class="guides-band" [routerLink]="guides.path">
+        <span>
+          <span class="guides-band__label">{{ guides.eyebrow }}</span>
+          <span class="guides-band__title">{{ guides.title }}</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
     </div>
   </app-section>
 

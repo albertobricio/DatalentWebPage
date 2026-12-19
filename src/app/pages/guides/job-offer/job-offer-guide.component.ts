@@ -17,6 +17,7 @@ import {
 import { PAY_GUIDE } from '../../../shared/content/pay-transparency-guide';
 import { servicePath } from '../../../shared/content/services';
 import { GUIDES_CRUMB } from '../../../shared/content/guides';
+import { SAVED_OFFER_CHECK, readSaved, writeSaved } from '../../../shared/saved-state';
 import { SeoService } from '../../../shared/seo.service';
 
 const ORIGIN = 'https://datalentsolutions.com';
@@ -69,8 +70,15 @@ export class JobOfferGuideComponent {
 
   private readonly allPoints: readonly OfferPoint[] = [...OFFER_MUST_INCLUDE, ...OFFER_MUST_AVOID];
   /** Puntos que la persona ha marcado como cumplidos en su oferta. */
-  protected readonly checked = signal<ReadonlySet<string>>(new Set());
-  protected readonly touched = signal(false);
+  protected readonly checked = signal<ReadonlySet<string>>(
+    new Set(
+      readSaved(
+        SAVED_OFFER_CHECK,
+        this.allPoints.map((point) => point.id),
+      ),
+    ),
+  );
+  protected readonly touched = signal(this.checked().size > 0);
   protected readonly missing = computed(() =>
     this.allPoints.filter((point) => !this.checked().has(point.id)),
   );
@@ -123,6 +131,7 @@ export class JobOfferGuideComponent {
     if (on) next.add(id);
     else next.delete(id);
     this.checked.set(next);
+    writeSaved(SAVED_OFFER_CHECK, [...next]);
     this.touched.set(true);
   }
 }

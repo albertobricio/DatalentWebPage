@@ -211,17 +211,17 @@ export const COOKIE_POLICY: LegalPage = {
   path: '/cookies',
   eyebrow: 'Legal',
   title: 'Política de cookies',
-  intro: 'Esta web no usa cookies. Solo guarda un dato técnico en tu navegador si nos envías el formulario.',
+  intro: 'Esta web no usa cookies. Solo guarda datos técnicos en tu navegador cuando usas el formulario, la lista de la guía de ofertas o la brújula de Inicio.',
   seoTitle: 'Política de cookies | Datalent Solutions',
   seoDescription:
-    'Esta web no usa cookies de análisis ni de publicidad ni contenido de terceros. Solo guarda un dato técnico al enviar el formulario. Aquí tienes el detalle.',
-  updated: UPDATED,
+    'Esta web no usa cookies de análisis ni de publicidad ni contenido de terceros. Solo guarda datos técnicos si usas algunas funciones. Aquí tienes el detalle.',
+  updated: '19 de diciembre de 2026',
   sections: [
     {
       heading: 'Qué guarda esta web en tu navegador',
       paragraphs: [
         'Ninguna cookie. Tampoco hay herramientas de análisis, publicidad, botones de redes sociales ni vídeos o tipografías de otras webs: todo se sirve desde datalentsolutions.com.',
-        'Solo hay un dato técnico, y solo si envías el formulario de contacto:',
+        'Solo hay tres datos técnicos. Cada uno se guarda cuando usas la función a la que sirve, y ninguno sale de tu navegador:',
       ],
       table: {
         caption: 'Almacenamiento que usa esta web',
@@ -233,10 +233,22 @@ export const COOKIE_POLICY: LegalPage = {
             'Evitar que el mismo mensaje se envíe dos veces seguidas',
             'Se borra al cerrar la pestaña',
           ],
+          [
+            'datalentRevisionOferta (almacenamiento local)',
+            'Esta web',
+            'Recordar las casillas que marcas en la guía de ofertas de empleo',
+            'Hasta que desmarques todas las casillas o borres los datos del navegador',
+          ],
+          [
+            'datalentBrujula (almacenamiento local)',
+            'Esta web',
+            'Recordar la opción que eliges en la brújula de Inicio',
+            'Hasta que borres los datos del navegador',
+          ],
         ],
       },
       after: [
-        'Este dato es necesario para el servicio que tú pides, enviar tu mensaje, así que no requiere tu consentimiento (art. 22.2 de la LSSI). Por eso esta web no muestra un aviso de cookies.',
+        'Estos datos son necesarios para lo que tú pides (enviar tu mensaje y conservar lo que has marcado), así que no requieren tu consentimiento (art. 22.2 de la LSSI). Por eso esta web no muestra un aviso de cookies.',
         'Hasta el 15 de diciembre de 2026 la web guardaba también tu respuesta al antiguo aviso de cookies. Ese dato se borra solo la próxima vez que entres.',
       ],
     },

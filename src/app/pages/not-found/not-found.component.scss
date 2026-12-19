@@ -47,8 +47,8 @@
   display: block;
   height: 100%;
   padding: var(--space-md) var(--space-lg);
-  background-color: var(--color-paper-alt);
-  border: var(--border-width) solid var(--color-border);
+  background-color: var(--card-bg);
+  border: var(--border-width) solid var(--card-border);
   border-radius: var(--radius-md);
   color: var(--color-ink);
   text-decoration: none;

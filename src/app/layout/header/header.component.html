@@ -67,14 +67,15 @@
     </div>
 
     <button
+      #trigger
       type="button"
       class="header__mobile-trigger"
       [attr.aria-expanded]="mobileMenuOpen()"
       aria-controls="mobile-menu"
-      [attr.aria-label]="mobileMenuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+      aria-label="Abrir menú"
       (click)="toggleMobileMenu()"
     >
-      <span class="header__mobile-icon" [class.header__mobile-icon--open]="mobileMenuOpen()" aria-hidden="true">
+      <span class="header__mobile-icon" aria-hidden="true">
         <span></span>
         <span></span>
         <span></span>
@@ -86,6 +87,6 @@
     id="mobile-menu"
     [open]="mobileMenuOpen()"
     [items]="navItems"
-    (closed)="closeMobileMenu()"
+    (closed)="onMenuClosed()"
   />
 </header>

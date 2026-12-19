@@ -30,7 +30,8 @@
   --color-sky: #ebf3fa; // círculos de iconos y fondos suaves de tarjeta
   --color-border: #d5dee8; // 1.36:1. Hairline decorativo, no identifica ningún control
   --color-mist: #c9d6e6; // 11.04:1 sobre ink. Texto atenuado en oscuro
-  --color-slate: #4a5b70; // 6.95:1 sobre paper, 6.46:1 sobre paper-alt
+  --color-slate: #394a5f; // 9.07:1 sobre paper, 8.43:1 sobre paper-alt. Texto pequeño y de apoyo
+  --color-control: #6b7d92; // borde de campos y casillas: 4.19:1 sobre paper (WCAG 1.4.11)
   --color-border-dark: #1b3a5f; // 1.41:1 sobre ink
   --color-ink: #022043; // azul marino. 16.28:1 sobre paper
 
@@ -72,4 +73,13 @@
   --link-color-hover: var(--color-signal-dark);
 
   --focus-ring-color: var(--color-signal);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-slate: #022043;
+    --color-control: #022043;
+    --color-border: #4a5b70;
+    --color-mist: #ffffff;
+  }
 }

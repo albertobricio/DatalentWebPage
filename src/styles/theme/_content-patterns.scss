@@ -196,7 +196,7 @@
     font-size: var(--font-size-body);
     color: var(--color-ink);
     background-color: var(--color-paper);
-    border: var(--border-width) solid var(--color-border);
+    border: var(--border-width) solid var(--color-control);
     border-radius: var(--radius-sm);
     min-height: 2.75rem;
     // Un control nunca es más ancho que su campo: sin esto un <select> toma
@@ -320,7 +320,7 @@
 .pending-block {
   padding: var(--space-lg);
   border: 2px dashed #8a6d00;
-  border-radius: var(--radius-md, 8px);
+  border-radius: var(--radius-md);
   background-color: #fffbea;
 }
 
@@ -359,7 +359,7 @@
 .founder__photo {
   width: 160px;
   height: 160px;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   object-fit: cover;
 }
 

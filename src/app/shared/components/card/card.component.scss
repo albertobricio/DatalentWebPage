@@ -9,11 +9,10 @@
   flex-direction: column;
   height: 100%;
   padding: var(--space-lg);
-  background-color: var(--color-paper);
-  // Rediseño del 18 dic. 2026: tarjeta blanca elevada, sin borde visible.
-  border: var(--border-width) solid transparent;
+  background-color: var(--card-bg, var(--color-paper-alt));
+  // En reposo se separa por su fondo; la sombra es solo para el ratón.
+  border: var(--border-width) solid var(--card-border);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
 }
 
 // Subtle lift only — no glow, no scale-transform. A deliberate correction of
@@ -25,7 +24,6 @@
     transform var(--motion-fast) var(--motion-easing);
 
   &:hover {
-    box-shadow: var(--shadow-lift);
-    transform: translateY(-4px);
+    box-shadow: var(--shadow-raised);
   }
 }

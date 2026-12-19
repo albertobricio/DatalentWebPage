@@ -24,15 +24,16 @@
   gap: var(--space-xs);
   height: 100%;
   padding: var(--space-lg);
-  border: var(--border-width) solid var(--color-border);
+  border: var(--border-width) solid var(--card-border);
   border-radius: var(--radius-md);
-  background-color: var(--color-paper);
+  background-color: var(--card-bg);
   color: var(--color-ink);
   text-decoration: none;
-  transition: border-color var(--motion-fast) var(--motion-easing);
+  transition: box-shadow var(--motion-fast) var(--motion-easing);
 
   &:hover {
-    border-color: var(--color-signal);
+    box-shadow: var(--shadow-raised);
+    text-decoration: none;
   }
 }
 

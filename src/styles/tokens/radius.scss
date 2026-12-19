@@ -1,14 +1,14 @@
-// Design tokens — radius and border
-// See projects/datalent-v2/design-tokens.md ("Radius, Border, Elevation").
-// Restrained values, deliberately not the fully-rounded "pill" style
-// associated with the consumer-SaaS register design-system.md rules out.
+// Design tokens — radios y borde (19 dic. 2026, skill apple-design §12 y §16).
+//
+// Tres valores para toda la web. No se usa ningún otro:
+//   --radius-sm    6px    casillas, campos de formulario, avisos
+//   --radius-md    16px   tarjetas, paneles, menús y bandas
+//   --radius-pill  999px  botones, etiquetas, pestañas y círculos
 
 :root {
-  --radius-sm: 0.25rem; // 4px — inputs, small badges
-  --radius-md: 1rem; // 16px — cards
-  --radius-lg: 1rem; // 16px — large panels, hero containers
-  --radius-xl: 1.5rem; // 24px — bandas destacadas (cierre, paneles)
-  --radius-pill: 999px; // botones y etiquetas
+  --radius-sm: 0.375rem;
+  --radius-md: 1rem;
+  --radius-pill: 999px;
 
-  --border-width: 1px; // hairline only; hierarchy comes from spacing and type
+  --border-width: 1px;
 }

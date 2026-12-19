@@ -93,9 +93,9 @@ h2 {
 .detail__col .detail__guide {
   margin-top: var(--space-xl);
   padding: var(--space-md) var(--space-lg);
-  border: var(--border-width) solid var(--color-border);
+  border: var(--border-width) solid var(--card-border);
   border-radius: var(--radius-md);
-  background-color: var(--color-paper);
+  background-color: var(--card-bg);
 
   a {
     font-weight: var(--font-weight-semibold);
@@ -136,15 +136,16 @@ h2 {
   gap: var(--space-sm);
   height: 100%;
   padding: var(--space-lg);
-  border: var(--border-width) solid var(--color-border);
+  border: var(--border-width) solid var(--card-border);
   border-radius: var(--radius-md);
-  background-color: var(--color-paper);
+  background-color: var(--card-bg);
   color: var(--color-ink);
   text-decoration: none;
-  transition: border-color var(--motion-fast) var(--motion-easing);
+  transition: box-shadow var(--motion-fast) var(--motion-easing);
 
   &:hover {
-    border-color: var(--color-signal);
+    box-shadow: var(--shadow-raised);
+    text-decoration: none;
   }
 }
 

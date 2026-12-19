@@ -29,7 +29,8 @@ export interface NavItem {
 
 // Rediseño del 18 dic. 2026: barra limpia con Servicios, Nuestro enfoque y
 // Preguntas frecuentes, más el botón «Cuéntanos tu caso». Inicio va en el
-// logo; Ofertas, Guías y Contacto siguen en el pie.
+// logo. Guías y Contacto entran en el menú el 19 dic. 2026; Ofertas sigue en
+// el pie.
 export const NAV_ITEMS: readonly NavItem[] = [
   {
     // Sin `path` en el padre: la cabecera mira `children` antes que `path` y
@@ -48,5 +49,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     ],
   },
   { label: 'Nuestro enfoque', path: '/por-que-datalent' },
+  { label: 'Guías', path: '/guias' },
   { label: 'Preguntas frecuentes', path: '/faq' },
+  { label: 'Contacto', path: '/contacto' },
 ];

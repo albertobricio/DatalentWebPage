@@ -17,6 +17,12 @@ import {
   AuraStep,
 } from './aura-flow';
 
+/**
+ * Fuera del componente para que, al cambiar de página, siga oculto. No se
+ * guarda en el navegador: al recargar vuelve a salir.
+ */
+const ocultaEnEstaVisita = signal(false);
+
 interface Turno {
   readonly quien: 'aura' | 'tu';
   readonly lineas: readonly string[];
@@ -59,6 +65,7 @@ export class AuraComponent {
   private readonly hilo = viewChild<ElementRef<HTMLElement>>('hilo');
 
   protected readonly abierto = signal(false);
+  protected readonly oculta = ocultaEnEstaVisita.asReadonly();
   protected readonly paso = signal<AuraStep>(this.buscar(AURA_INICIO));
   protected readonly turnos = signal<readonly Turno[]>([]);
   /** Solo tiene sentido volver a empezar cuando ya se ha elegido algo. */
@@ -78,6 +85,12 @@ export class AuraComponent {
   protected cerrar(): void {
     this.abierto.set(false);
     setTimeout(() => this.lanzador()?.nativeElement.focus(), 0);
+  }
+
+  /** Quita el botón. El foco pasa al contenido para no perderse. */
+  protected ocultar(): void {
+    ocultaEnEstaVisita.set(true);
+    document.getElementById('main-content')?.focus({ preventScroll: true });
   }
 
   /** Escape cierra el panel, como cualquier diálogo. */
