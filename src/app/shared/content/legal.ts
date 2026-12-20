@@ -47,19 +47,39 @@ export interface LegalPage {
 
 const UPDATED = '15 de diciembre de 2026';
 
-/** Los datos del titular, iguales en las tres páginas. */
+/**
+ * Los datos del titular, iguales en las tres páginas. Gema trabaja por cuenta
+ * propia (dato suyo, 19 dic. 2026): el titular es la persona, Datalent
+ * Solutions es el nombre comercial y no hay inscripción en el Registro
+ * Mercantil que indicar. El NIF de los PDF antiguos (A04624452) empieza por A,
+ * propia de una sociedad anónima, así que no se usa.
+ */
 export const OWNER = {
-  name: `Datalent Solutions ${PENDING}: denominación social completa y forma jurídica`,
-  taxId: `A04624452 ${PENDING}: confirmar. Es el que figuraba en los PDF anteriores y su letra A corresponde a una sociedad anónima`,
-  address: `Calle Romero, ${PENDING}: número, 16400 Tarancón (Cuenca), España`,
+  name: 'Gema Morales Martínez',
+  tradeName: 'Datalent Solutions (actividad profesional por cuenta propia)',
+  taxId: `${PENDING}: NIF de la persona titular`,
+  address: `${PENDING}: dirección completa. El art. 10.1.a de la LSSI pide residencia o domicilio`,
+  town: 'Tarancón (Cuenca), España',
   email: 'privacidad@datalentsolutions.com',
-  registry: `${PENDING}: datos de inscripción en el Registro Mercantil (registro, tomo, folio y hoja) o «no inscrita» si no procede`,
 } as const;
 
-const OWNER_LIST: readonly string[] = [
+/** Aviso legal: lo que pide el art. 10.1 de la LSSI, con NIF y domicilio. */
+const NOTICE_OWNER: readonly string[] = [
   `Titular: ${OWNER.name}`,
+  `Nombre comercial: ${OWNER.tradeName}`,
   `NIF: ${OWNER.taxId}`,
   `Domicilio: ${OWNER.address}`,
+  `Correo electrónico: ${OWNER.email}`,
+];
+
+/**
+ * Privacidad: el art. 13.1.a del RGPD pide la identidad y los datos de
+ * contacto del responsable. No pide NIF ni calle, así que no se publican.
+ */
+const PRIVACY_OWNER: readonly string[] = [
+  `Responsable: ${OWNER.name}`,
+  `Nombre comercial: ${OWNER.tradeName}`,
+  `Localidad: ${OWNER.town}`,
   `Correo electrónico: ${OWNER.email}`,
 ];
 
@@ -78,11 +98,7 @@ export const LEGAL_NOTICE: LegalPage = {
       paragraphs: [
         'En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI), estos son los datos del titular de datalentsolutions.com:',
       ],
-      list: [
-        ...OWNER_LIST,
-        `Datos registrales: ${OWNER.registry}`,
-        `Profesión regulada: ${PENDING}: si ejerces como psicóloga colegiada, colegio profesional, número de colegiada y título; si no, quitar esta línea`,
-      ],
+      list: NOTICE_OWNER,
     },
     {
       heading: 'Para qué sirve esta web',
@@ -124,14 +140,11 @@ export const PRIVACY_POLICY: LegalPage = {
   seoTitle: 'Política de privacidad | Datalent Solutions',
   seoDescription:
     'Qué datos personales trata Datalent Solutions a través de su web, para qué, con qué base legal, durante cuánto tiempo y cómo ejercer tus derechos del RGPD.',
-  updated: UPDATED,
+  updated: '20 de diciembre de 2026',
   sections: [
     {
       heading: 'Quién trata tus datos',
-      list: [
-        ...OWNER_LIST,
-        `Delegado de protección de datos: ${PENDING}: indicar si hay uno designado y su correo; si no lo hay, quitar esta línea`,
-      ],
+      list: PRIVACY_OWNER,
     },
     {
       heading: 'Qué datos tratamos',
@@ -155,7 +168,7 @@ export const PRIVACY_POLICY: LegalPage = {
           [
             'Responder a tu consulta y preparar la videollamada inicial',
             'Aplicar medidas precontractuales a petición tuya, art. 6.1.b',
-            `Mientras dure la conversación y, si no llegamos a trabajar juntos, ${PENDING}: plazo máximo de conservación`,
+            'Mientras dure la conversación y, si no llegamos a trabajar juntos, un año desde el último mensaje',
           ],
           [
             'Prestar el servicio si lo contratas',
@@ -196,9 +209,18 @@ export const PRIVACY_POLICY: LegalPage = {
     },
     {
       heading: 'Procesos de selección',
+      // Textos de la oferta y del primer mensaje: docs/textos-candidaturas.md.
       paragraphs: [
-        `Las candidaturas a las ofertas de Nexum llegan por LinkedIn o InfoJobs, no por esta web. ${PENDING}: cómo y cuándo se informa a cada candidatura del tratamiento de sus datos`,
+        'Las candidaturas a las ofertas de Nexum llegan por LinkedIn o InfoJobs, no por esta web. Cada oferta enlaza a esta página, y en el primer mensaje te recordamos quién trata tus datos y para qué.',
       ],
+      list: [
+        'Qué datos: los de tu perfil y tu currículum, y lo que nos cuentes en las entrevistas. Si escribimos a alguien que no se ha apuntado, partimos de su perfil en esas webs.',
+        'Para qué: valorar tu candidatura para el puesto y proponerte, si encajas, a la empresa que contrata. La base legal es aplicar medidas precontractuales a petición tuya (art. 6.1.b del RGPD). Si te escribimos nosotros primero, es nuestro interés legítimo en encontrar a la persona adecuada (art. 6.1.f), y puedes decirnos que no en cualquier momento.',
+        'Quién los recibe: la empresa que contrata, si llegas a ser finalista.',
+        'Cuánto tiempo: un mes desde que se cierra el proceso. Después borramos tus datos.',
+        'Quién decide: una persona lee cada candidatura. No se descarta a nadie solo con un programa.',
+      ],
+      after: [`Puedes retirar tu candidatura o pedir que borremos tus datos en ${OWNER.email}.`],
     },
     {
       heading: 'Cambios en esta política',
@@ -288,9 +310,6 @@ export function isLegalPageReady(page: LegalPage): boolean {
 
 export const READY_LEGAL_PAGES: readonly LegalPage[] = LEGAL_PAGES.filter(isLegalPageReady);
 
-/** PDF de octubre de 2025, solo mientras la política nueva no esté completa. */
-const OLD_PRIVACY_PDF = 'assets/data-privacy.pdf';
-
 export interface LegalLink {
   readonly label: string;
   /** Página de la web. */
@@ -299,10 +318,7 @@ export interface LegalLink {
   readonly href?: string;
 }
 
-/** Enlace a la política de privacidad: la página nueva si está lista. */
-export const PRIVACY_LINK: LegalLink = isLegalPageReady(PRIVACY_POLICY)
-  ? { label: 'Política de privacidad', path: PRIVACY_POLICY.path }
-  : { label: 'Política de privacidad', href: OLD_PRIVACY_PDF };
+export const PRIVACY_LINK: LegalLink = { label: 'Política de privacidad', path: PRIVACY_POLICY.path };
 
 /** Enlaces de la columna «Legal» del pie, en este orden. */
 export const FOOTER_LEGAL_LINKS: readonly LegalLink[] = [
