@@ -5,6 +5,17 @@
  * Los puntos del resumen salen de los archivos de cada guía, con su mismo
  * texto y su mismo artículo, para que no se separen. Si cambias una guía,
  * esta página cambia sola.
+ *
+ * FECHA DE REVISIÓN (`reviewed` en cada guía)
+ *   1. Es el día en que alguien leyó en el BOE todos los artículos que cita la
+ *      guía. No es la fecha de publicación de la norma, que va en `lawLabel`.
+ *   2. Para cambiarla: abrir cada fuente en el texto consolidado del BOE,
+ *      comprobar artículo por artículo, corregir lo que haya cambiado en la
+ *      guía y en su lista en PDF (`npm run lista`), y poner la fecha de ese día.
+ *   3. Si no se ha leído el BOE, la fecha no se toca.
+ *   Comprobado el 21 dic. 2026 con la API del BOE: los artículos citados del
+ *   Estatuto, el RD 902/2020, la Ley 3/2023 y la LISOS no han cambiado desde
+ *   el 18 nov. 2026.
  */
 import { GUIDE_ALL_COMPANIES, PAY_GUIDE } from './pay-transparency-guide';
 import { OFFER_AI, OFFER_GUIDE, OFFER_MUST_AVOID, OFFER_MUST_INCLUDE } from './job-offer-guide';
@@ -23,7 +34,21 @@ export interface DownloadableGuide {
   readonly pdf: string;
   readonly pdfName: string;
   readonly reviewedLabel: string;
+  readonly topic: string;
+  /** Minutos de lectura: palabras de la página publicada entre 200. */
+  readonly minutes: number;
+  /** Norma principal y su fecha de publicación en el BOE. */
+  readonly lawLabel: string;
 }
+
+/** Quien firma las guías (Gema, 21 dic. 2026). */
+export const GUIDES_AUTHOR = {
+  name: 'Gema Morales',
+  path: '/sobre-gema',
+  jsonLd: { '@type': 'Person', '@id': 'https://datalentsolutions.com/sobre-gema/#gema-morales', name: 'Gema Morales' },
+} as const;
+
+const PAY_LAW = 'Real Decreto-ley 39/2026, publicado en el BOE el 18 de noviembre de 2026';
 
 export const GUIDES_PAGE = {
   path: '/guias',
@@ -69,6 +94,9 @@ export const DOWNLOADABLE_GUIDES: readonly DownloadableGuide[] = [
     pdf: '/assets/guias/lista-oferta-de-empleo.pdf',
     pdfName: 'Lista para revisar una oferta de empleo',
     reviewedLabel: OFFER_GUIDE.reviewedLabel,
+    topic: 'Selección',
+    minutes: 6,
+    lawLabel: PAY_LAW,
   },
   {
     id: 'transparencia-retributiva',
@@ -85,6 +113,9 @@ export const DOWNLOADABLE_GUIDES: readonly DownloadableGuide[] = [
     pdf: '/assets/guias/lista-transparencia-retributiva.pdf',
     pdfName: 'Lista de transparencia retributiva',
     reviewedLabel: PAY_GUIDE.reviewedLabel,
+    topic: 'Sueldos',
+    minutes: 9,
+    lawLabel: PAY_LAW,
   },
 ];
 

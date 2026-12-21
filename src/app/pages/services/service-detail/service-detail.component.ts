@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HeroComponent } from '../../../shared/components/hero/hero.component';
-import { CtaComponent } from '../../../shared/components/cta/cta.component';
+import { CTA_CONVERSATION, CtaComponent } from '../../../shared/components/cta/cta.component';
 import { SectionComponent } from '../../../shared/components/section/section.component';
 import { ServiceSymbolComponent } from '../../../shared/components/service-symbol/service-symbol.component';
 import { FaqAccordionComponent, FaqItem } from '../../../shared/components/faq-accordion/faq-accordion.component';
@@ -16,8 +16,7 @@ import { environment } from '../../../../environments/environment';
 const ORIGIN = 'https://datalentsolutions.com';
 
 /**
- * Página de un servicio: /servicios/nexum, /servicios/praxis y
- * /servicios/norma (dic. 2026). Antes cada servicio era una ficha con ancla
+ * Página de un servicio: /nexum, /praxis y /norma (dic. 2026). Antes cada servicio era una ficha con ancla
  * dentro de /servicios; con una página propia tiene su título, su
  * descripción y sus preguntas frecuentes, y el buscador puede mostrar cada
  * uno por separado.
@@ -46,6 +45,7 @@ export class ServiceDetailComponent {
   protected readonly together = SERVICES_TOGETHER;
   protected readonly closing = CONTACT_CLOSING;
   protected readonly servicePath = servicePath;
+  protected readonly ctaText = CTA_CONVERSATION;
   protected readonly showPending = environment.showPending;
   protected readonly servicePrice: PendingPrice;
 

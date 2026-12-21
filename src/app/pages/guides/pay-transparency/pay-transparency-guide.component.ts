@@ -18,7 +18,7 @@ import {
   sizeLabel,
 } from '../../../shared/content/pay-transparency-guide';
 import { servicePath } from '../../../shared/content/services';
-import { GUIDES_CRUMB } from '../../../shared/content/guides';
+import { GUIDES_AUTHOR, GUIDES_CRUMB } from '../../../shared/content/guides';
 import { SeoService } from '../../../shared/seo.service';
 
 const ORIGIN = 'https://datalentsolutions.com';
@@ -96,7 +96,7 @@ export class PayTransparencyGuideComponent {
         datePublished: PAY_GUIDE.published,
         dateModified: PAY_GUIDE.reviewed,
         inLanguage: 'es-ES',
-        author: { '@id': `${ORIGIN}/#organization` },
+        author: GUIDES_AUTHOR.jsonLd,
         publisher: { '@id': `${ORIGIN}/#organization` },
         about: {
           '@type': 'Legislation',

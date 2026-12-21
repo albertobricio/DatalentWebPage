@@ -1,5 +1,5 @@
 /**
- * «Nuestro enfoque»: el bloque que comparten la portada y /por-que-datalent.
+ * «Nuestro enfoque»: el bloque que comparten la portada y /sobre-gema.
  *
  * La formación de la fundadora es la que ha declarado Gema (1 de diciembre de
  * 2026). De DAMA se declara formación en fundamentos: no hay certificación
@@ -9,7 +9,7 @@ export const APPROACH = {
   title: 'El mismo criterio para elegir, formar y ordenar',
   founder:
     'Detrás de Datalent Solutions está su fundadora, con formación en Psicología y Recursos Humanos, especializada en People Analytics y Gestión del Talento Digital, y con fundamentos en gobierno y gestión de datos (enfoque DAMA).',
-  /** Entradilla de Nuestro enfoque. La formación ya está en el bloque de la
+  /** Entradilla de Sobre Gema. La formación ya está en el bloque de la
    * fundadora, justo debajo: aquí no se repite (Gema, 15 dic. 2026). */
   pageIntro:
     'Cada proyecto lo lleva su fundadora de principio a fin. Aquí tienes quién es y en qué se apoya para trabajar.',

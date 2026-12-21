@@ -79,7 +79,7 @@ export const SITE_FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: '¿Cuánto cuesta?',
     answer:
-      '<p>Cada proyecto tiene un precio y un plazo cerrados, que conoces antes de empezar. Nunca cobramos por horas. La videollamada inicial de 30 minutos es gratuita y no te compromete a nada.</p>',
+      '<p>Cada proyecto tiene un precio y un plazo cerrados, que conoces antes de empezar. Nunca cobramos por horas. La videollamada inicial de 30 minutos no tiene coste ni te compromete a nada.</p>',
   },
   // 11
   {

@@ -52,9 +52,9 @@
   // El símbolo y el texto forman una unidad: alineados por su eje óptico y
   // sin que el hueco entre ambos pueda partirse al reducir el ancho.
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: var(--space-sm);
-  white-space: nowrap;
   font-size: var(--font-size-h3);
   font-weight: var(--font-weight-bold);
   color: var(--color-ink);
@@ -69,12 +69,6 @@
 
 // Desktop nav and CTAs are hidden below the wide breakpoint; the mobile
 // menu panel carries the same content at that size.
-//
-// Medido: logo (178) + menú (573) + dos botones (458) + huecos y márgenes
-// ocupan ~1320px. Con el corte en 'desktop' (960px) la cabecera desbordaba y
-// daba scroll horizontal en cualquier portátil de 1280px. Ahora el menú
-// completo entra en 'wide' con un botón (~1095px) y el segundo aparece en
-// 'xwide'.
 .header__nav,
 .header__ctas {
   display: none;
@@ -97,23 +91,25 @@
 .header__nav-list {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
 }
 
 .header__nav-item {
   position: relative;
 }
 
-.header__nav-link,
-.header__nav-trigger {
+.header__nav-link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
   min-height: 2.75rem;
-  background: none;
-  border: none;
   border-radius: var(--radius-pill);
-  padding: var(--space-sm) 0.875rem;
+  // Ocho enlaces, logo y botón caben justos en 1280 px; desde 1440 hay aire.
+  padding: var(--space-sm);
+
+  @include respond-to('xwide') {
+    padding-inline: 0.875rem;
+  }
+
   font-family: var(--font-family-base);
   font-size: var(--font-size-body);
   font-weight: var(--font-weight-semibold);
@@ -123,8 +119,7 @@
   transition: background-color var(--motion-fast) var(--motion-easing);
 }
 
-.header__nav-link:hover,
-.header__nav-trigger:hover {
+.header__nav-link:hover {
   background-color: var(--color-sky);
   color: var(--color-ink);
   text-decoration: none;
@@ -135,112 +130,9 @@
   background-color: var(--color-sky);
 }
 
-.header__nav-inactive {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  color: var(--color-mist);
-  font-size: var(--font-size-body);
-  cursor: default;
-}
-
-.header__soon {
-  font-size: var(--font-size-body-sm);
-  color: var(--color-slate);
-}
-
-.header__nav-caret {
-  transition: transform var(--motion-fast) var(--motion-easing);
-}
-
-.header__nav-trigger[aria-expanded='true'] .header__nav-caret {
-  transform: rotate(180deg);
-}
-
-.header__dropdown {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 23rem;
-  margin-top: var(--space-sm);
-  padding: var(--space-sm);
-  background-color: var(--color-paper);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-float);
-
-  a {
-    color: var(--color-ink);
-    text-decoration: none;
-    border-radius: var(--radius-sm);
-
-    &:hover {
-      background-color: var(--color-paper-alt);
-      text-decoration: none;
-    }
-  }
-}
-
-.header__service {
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-  padding: var(--space-sm);
-}
-
-.header__service-icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-sky);
-
-  app-service-symbol {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-}
-
-.header__service-name {
-  display: block;
-  font-weight: var(--font-weight-bold);
-}
-
-.header__service-desc {
-  display: block;
-  font-size: var(--font-size-body-sm);
-  color: var(--text-muted-on-light);
-  white-space: normal;
-}
-
-.header__dropdown a.header__dropdown-all {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  min-height: 2.75rem;
-  margin-top: var(--space-xs);
-  padding: var(--space-sm);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-signal);
-}
-
-.header__dropdown--open {
-  display: block;
-}
-
 .header__ctas {
   align-items: center;
   gap: var(--space-sm);
-}
-
-.header__cta--extra {
-  display: none;
-
-  @include respond-to('xwide') {
-    display: revert;
-  }
 }
 
 .header__mobile-trigger {

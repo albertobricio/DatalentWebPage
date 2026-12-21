@@ -8,18 +8,13 @@ h2 {
   display: flex;
   align-items: center;
   gap: var(--space-lg);
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-md);
 }
 
 .detail__symbol {
   flex-shrink: 0;
-  width: 4.5rem;
-  height: 4.5rem;
-
-  @include respond-to('desktop') {
-    width: 6rem;
-    height: 6rem;
-  }
+  width: 3.5rem;
+  height: 3.5rem;
 }
 
 .detail__situation {
@@ -35,7 +30,7 @@ h2 {
   gap: var(--space-xl);
 
   @include respond-to('desktop') {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2xl);
   }
 }
@@ -67,11 +62,6 @@ h2 {
   }
 }
 
-.detail__gain {
-  padding-left: var(--space-md);
-  border-left: 3px solid var(--color-signal);
-}
-
 .detail__list {
   display: grid;
   gap: var(--space-sm);
@@ -89,9 +79,84 @@ h2 {
   list-style: circle;
 }
 
-// Más específico que `.detail__col p`, que anula el margen de los párrafos.
-.detail__col .detail__guide {
+// Lo que se entrega, en tarjetas: tantas columnas como quepan.
+.detail__delivers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    max-width: 36rem;
+    padding: var(--space-lg);
+    border: var(--border-width) solid var(--card-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-paper-alt);
+    line-height: var(--line-height-body);
+  }
+}
+
+.detail__steps {
+  display: grid;
+  gap: var(--space-lg);
+  max-width: 52rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+
+  h3 {
+    margin: 0 0 var(--space-xs);
+    line-height: 2.5rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-slate);
+    line-height: var(--line-height-body);
+  }
+}
+
+.detail__step-num {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font-weight: var(--font-weight-bold);
+}
+
+.detail__note {
+  max-width: 52rem;
   margin-top: var(--space-xl);
+  padding-left: var(--space-md);
+  border-left: 3px solid var(--color-signal);
+
+  h3 {
+    margin: 0 0 var(--space-xs);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.pending-block {
+  margin-top: var(--space-xl);
+}
+
+.detail__guide {
+  max-width: 52rem;
+  margin: var(--space-xl) 0 0;
   padding: var(--space-md) var(--space-lg);
   border: var(--border-width) solid var(--card-border);
   border-radius: var(--radius-md);

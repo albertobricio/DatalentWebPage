@@ -27,10 +27,6 @@ h2 {
   border: var(--border-width) solid var(--card-border);
   border-radius: var(--radius-md);
   background-color: var(--card-bg);
-
-  .text-link {
-    margin-top: auto;
-  }
 }
 
 .guide-card__title {
@@ -47,6 +43,7 @@ h2 {
   gap: var(--space-sm);
   margin: 0 0 var(--space-md);
   padding-left: var(--space-lg);
+  list-style: disc;
   line-height: var(--line-height-body);
 }
 
@@ -56,10 +53,32 @@ h2 {
   font-size: var(--font-size-label);
 }
 
-.guide-card__date {
-  margin: 0 0 var(--space-md);
-  color: var(--color-slate);
+.guide-card__meta {
+  margin: 0 0 var(--space-xs);
+  color: var(--color-signal);
   font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+}
+
+.guide-card__data {
+  margin: auto 0 var(--space-md);
+  padding-top: var(--space-md);
+  border-top: var(--border-width) solid var(--color-border);
+  font-size: var(--font-size-label);
+
+  dt {
+    color: var(--color-slate);
+  }
+
+  dd {
+    margin: 0 0 var(--space-sm);
+  }
+}
+
+.guide-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-lg);
 }
 
 .downloads {

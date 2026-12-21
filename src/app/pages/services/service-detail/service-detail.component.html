@@ -1,83 +1,119 @@
 <article>
   <app-hero
     [eyebrow]="service.name"
-    [title]="service.subtitle"
+    [title]="service.h1"
     [description]="service.summary"
-    ctaVariant="diagnostico"
+    [ctaText]="ctaText"
+    [ctaMotivo]="service.id"
     [breadcrumbItems]="breadcrumbItems"
   />
 
   <app-section background="secondary">
     <div class="container">
-      <div class="detail__intro symbol-trigger">
-        <app-service-symbol class="detail__symbol" [service]="service.id" />
-        <p class="detail__situation">«{{ service.situation }}»</p>
-      </div>
-
       <div class="detail__grid">
         <div class="detail__col">
           <h2>Para quién es</h2>
           <p>{{ service.audience }}</p>
-
-          <h2>Qué ganas</h2>
-          <p class="detail__gain">{{ service.gain }}</p>
-
-          @if (service.note; as note) {
-            <h2>{{ note.title }}</h2>
-            <p>{{ note.text }}</p>
-          }
         </div>
-
         <div class="detail__col">
-          <h2>Qué incluye</h2>
-          <ul class="detail__list">
-            @for (include of service.includes; track include.text) {
-              <li>
-                {{ include.text }}
-                @if (include.items; as items) {
-                  <ul class="detail__sublist">
-                    @for (item of items; track item) {
-                      <li>{{ item }}</li>
-                    }
-                  </ul>
-                }
-              </li>
-            }
-          </ul>
-
-          <a class="text-link" routerLink="/contacto" [queryParams]="{ motivo: service.id }">
-            Consultar sobre {{ service.name }} <span aria-hidden="true">→</span>
-          </a>
-
-          @if (service.guide; as guide) {
-            <p class="detail__guide">
-              <span class="detail__guide-label">Guía práctica</span>
-              <a [routerLink]="guide.path">{{ guide.label }}</a>
-            </p>
-          }
+          <h2>Qué problema resuelve</h2>
+          <div class="detail__intro symbol-trigger">
+            <app-service-symbol class="detail__symbol" [service]="service.id" />
+            <p class="detail__situation">«{{ service.situation }}»</p>
+          </div>
+          <p>{{ service.gain }}</p>
         </div>
       </div>
     </div>
   </app-section>
 
-  @if (showPending) {
-    <!-- Solo en la vista previa local hasta que Gema dé los datos (content/pending.ts). -->
-    <app-section>
-      <div class="container pending-block">
-        <p class="pending-block__flag">Pendiente de datos: no se publica</p>
-        <h2>Cuánto cuesta</h2>
-        <p>Cada proyecto se presupuesta cerrado, antes de empezar. Como referencia:</p>
-        <dl class="term-list">
-          <dt>Proyecto típico</dt>
-          <dd class="pending-block__missing">{{ servicePrice.typical }}</dd>
-          <dt>Qué incluye</dt>
-          <dd class="pending-block__missing">{{ servicePrice.includes }}</dd>
-          <dt>Precio orientativo</dt>
-          <dd class="pending-block__missing">{{ servicePrice.price }}</dd>
-        </dl>
+  <app-section>
+    <div class="container">
+      <h2>Qué recibes por escrito</h2>
+      <ul class="detail__delivers" role="list">
+        @for (item of service.delivers; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+  </app-section>
+
+  <app-section background="secondary">
+    <div class="container">
+      <h2>Cómo trabajamos, paso a paso</h2>
+      <ol class="detail__steps" role="list">
+        @for (step of service.steps; track step.title; let i = $index) {
+          <li>
+            <span class="detail__step-num" aria-hidden="true">{{ i + 1 }}</span>
+            <div>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.text }}</p>
+              @if (step.items; as items) {
+                <ul class="detail__sublist">
+                  @for (item of items; track item) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+              }
+            </div>
+          </li>
+        }
+      </ol>
+
+      @if (service.note; as note) {
+        <div class="detail__note">
+          <h3>{{ note.title }}</h3>
+          <p>{{ note.text }}</p>
+        </div>
+      }
+      @if (service.guide; as guide) {
+        <p class="detail__guide">
+          <span class="detail__guide-label">Guía práctica</span>
+          <a [routerLink]="guide.path">{{ guide.label }}</a>
+        </p>
+      }
+    </div>
+  </app-section>
+
+  <app-section>
+    <div class="container">
+      <div class="detail__grid">
+        <div class="detail__col">
+          <h2>Qué no incluye</h2>
+          <ul class="detail__list">
+            @for (item of service.excludes; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+        <div class="detail__col">
+          <h2>Precio cerrado</h2>
+          <p>
+            Cada proyecto tiene un precio y un plazo cerrados, que conoces antes de empezar. Nunca
+            cobramos por horas.
+          </p>
+        </div>
       </div>
-    </app-section>
-  }
+
+      @if (showPending) {
+        <!-- Solo en la vista previa local hasta que Gema dé los datos (content/pending.ts). -->
+        <div class="pending-block">
+          <p class="pending-block__flag">Pendiente de datos: no se publica</p>
+          <h3>Plazo y precio orientativos</h3>
+          <dl class="term-list">
+            <dt>Plazo orientativo</dt>
+            <dd class="pending-block__missing">{{ servicePrice.time }}</dd>
+            <dt>Proyecto típico</dt>
+            <dd class="pending-block__missing">{{ servicePrice.typical }}</dd>
+            <dt>Qué incluye</dt>
+            <dd class="pending-block__missing">{{ servicePrice.includes }}</dd>
+            <dt>Precio orientativo</dt>
+            <dd class="pending-block__missing">{{ servicePrice.price }}</dd>
+          </dl>
+        </div>
+      }
+    </div>
+  </app-section>
 
   <app-section>
     <div class="container container--prose">
@@ -115,7 +151,7 @@
       <h2>{{ closing.title }}</h2>
       <p>{{ closing.text }}</p>
       <div class="cta-banner__actions">
-        <app-cta variant="diagnostico" />
+        <app-cta variant="diagnostico" [text]="ctaText" [motivo]="service.id" />
       </div>
     </div>
   </app-section>

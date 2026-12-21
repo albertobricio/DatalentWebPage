@@ -133,14 +133,14 @@ export const LEGAL_NOTICE: LegalPage = {
 };
 
 export const PRIVACY_POLICY: LegalPage = {
-  path: '/privacidad',
+  path: '/politica-de-privacidad',
   eyebrow: 'Legal',
   title: 'Política de privacidad',
   intro: 'Qué datos tratamos cuando usas esta web, para qué, durante cuánto tiempo y cómo ejercer tus derechos.',
   seoTitle: 'Política de privacidad | Datalent Solutions',
   seoDescription:
     'Qué datos personales trata Datalent Solutions a través de su web, para qué, con qué base legal, durante cuánto tiempo y cómo ejercer tus derechos del RGPD.',
-  updated: '20 de diciembre de 2026',
+  updated: '21 de diciembre de 2026',
   sections: [
     {
       heading: 'Quién trata tus datos',
@@ -151,8 +151,8 @@ export const PRIVACY_POLICY: LegalPage = {
       paragraphs: ['Solo los que nos das en el formulario de contacto:'],
       list: [
         'Nombre y correo electrónico.',
-        'Teléfono, empresa y tamaño de la empresa, si decides darlos.',
-        'El motivo de tu consulta y el mensaje que escribas.',
+        'El nombre de tu empresa, si decides darlo.',
+        'El mensaje que escribas y el servicio por el que preguntas, si llegas desde su página.',
       ],
       after: [
         'Te pedimos que no incluyas datos de otras personas, como candidaturas o trabajadores de tu empresa.',

@@ -1,9 +1,8 @@
 <article>
   <app-hero
-    eyebrow="Nuestro enfoque"
-    [title]="approach.title"
+    eyebrow="Sobre Gema"
+    title="Quién hace el trabajo en Datalent"
     [description]="approach.pageIntro"
-    ctaVariant="diagnostico"
     [breadcrumbItems]="breadcrumbItems"
   />
 
@@ -37,12 +36,12 @@
 
   <app-section background="secondary">
     <div class="container">
-      <h2>Para qué sirve cada base</h2>
+      <h2>{{ approach.title }}</h2>
       <app-approach-block />
     </div>
   </app-section>
 
-  <app-section background="secondary">
+  <app-section>
     <div class="container">
       <h2>Lo que no hacemos</h2>
       <p class="section-intro">Para que lo sepas antes de escribirnos.</p>

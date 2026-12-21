@@ -338,7 +338,7 @@
   background-color: #fff3c4;
 }
 
-// En Nuestro enfoque la ficha continúa la cabecera (Gema, 15 dic. 2026): sin
+// En Sobre Gema la ficha continúa la cabecera (Gema, 15 dic. 2026): sin
 // el espacio de arriba de una sección nueva, se leen como un solo bloque.
 // .section doble para ganar a los estilos encapsulados de app-section.
 .why__founder .section.section {
@@ -389,4 +389,24 @@
 .founder__role {
   margin: 0 0 var(--space-md);
   color: var(--color-slate);
+}
+
+// Entrada suave de cada bloque al desplazarse (21 dic. 2026). Solo CSS: sin
+// soporte o con movimiento reducido, el contenido está a la vista desde el
+// principio.
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    app-section .section > .container {
+      animation: section-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 9rem;
+    }
+  }
+}
+
+@keyframes section-in {
+  from {
+    opacity: 0.3;
+    transform: translateY(1.25rem);
+  }
 }

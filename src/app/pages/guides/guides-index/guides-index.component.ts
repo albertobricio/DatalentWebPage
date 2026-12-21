@@ -4,7 +4,7 @@ import { HeroComponent } from '../../../shared/components/hero/hero.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { SectionComponent } from '../../../shared/components/section/section.component';
 import { BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb.component';
-import { DOWNLOADABLE_GUIDES, GUIDES_PAGE } from '../../../shared/content/guides';
+import { DOWNLOADABLE_GUIDES, GUIDES_AUTHOR, GUIDES_PAGE } from '../../../shared/content/guides';
 import { SeoService } from '../../../shared/seo.service';
 
 const ORIGIN = 'https://datalentsolutions.com';
@@ -24,6 +24,7 @@ const ORIGIN = 'https://datalentsolutions.com';
 export class GuidesIndexComponent {
   protected readonly page = GUIDES_PAGE;
   protected readonly guides = DOWNLOADABLE_GUIDES;
+  protected readonly author = GUIDES_AUTHOR;
 
   protected readonly breadcrumbItems: BreadcrumbItem[] = [
     { label: 'Inicio', url: '/' },
@@ -45,7 +46,7 @@ export class GuidesIndexComponent {
         inLanguage: 'es-ES',
         publisher: { '@id': `${ORIGIN}/#organization` },
         hasPart: DOWNLOADABLE_GUIDES.flatMap((guide) => [
-          { '@type': 'Article', name: guide.title, url: `${ORIGIN}${guide.path}/` },
+          { '@type': 'Article', name: guide.title, url: `${ORIGIN}${guide.path}/`, author: GUIDES_AUTHOR.jsonLd },
           {
             '@type': 'MediaObject',
             name: `${guide.pdfName} (PDF, una página)`,
