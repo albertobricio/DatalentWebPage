@@ -78,15 +78,10 @@
   }
 }
 
-// Panel de puntos. En móvil se oculta: ocuparía una pantalla entera antes del
-// contenido, y sin cursor pierde la mitad de su gracia.
+// Dibujo lateral. En móvil se oculta: ocuparía una pantalla entera antes del
+// contenido.
 .hero__visual {
   display: none;
-
-  // Sobre papel el gris claro de la rampa desaparece; los puntos usan el
-  // gris de texto atenuado y el acento de marca.
-  --dots-base: var(--color-slate);
-  --dots-accent: var(--color-signal);
 
   @include respond-to('desktop') {
     display: block;
@@ -102,13 +97,6 @@
     max-width: 30rem;
     height: auto;
     aspect-ratio: 6 / 5;
-  }
-}
-
-.hero__visual--field {
-  @include respond-to('desktop') {
-    max-width: none;
-    height: 24rem;
   }
 }
 

@@ -14,13 +14,6 @@ export interface ContactPayload {
   readonly service_interest: string;
   readonly message: string;
   readonly to_email: string;
-  /**
-   * Cualificación opcional. Viajan también dentro de `message`, porque la
-   * plantilla de EmailJS solo muestra las variables que tenga definidas y
-   * estas dos son nuevas: así llegan aunque nadie toque la plantilla.
-   */
-  readonly company_size: string;
-  readonly phone: string;
 }
 
 /** Límites por campo. Los mismos que los `maxlength` del formulario. */
@@ -28,16 +21,8 @@ export const CONTACT_LIMITS = {
   nombre: 120,
   email: 254,
   empresa: 160,
-  telefono: 30,
   mensaje: 2000,
 } as const;
-
-/**
- * Tope del texto que llega en `message`. Es mayor que el del campo porque el
- * formulario antepone al mensaje los datos de cualificación (tamaño de
- * empresa, teléfono).
- */
-const MAX_MESSAGE_LENGTH = CONTACT_LIMITS.mensaje + 400;
 
 /** Segundos que deben pasar entre dos envíos desde el mismo navegador. */
 const COOLDOWN_SECONDS = 60;
@@ -79,8 +64,6 @@ export class EmailService {
       service_interest: limpiar(payload.service_interest),
       message: limpiar(payload.message, true),
       to_email: limpiar(payload.to_email),
-      company_size: limpiar(payload.company_size),
-      phone: limpiar(payload.phone),
     };
 
     if (
@@ -89,10 +72,8 @@ export class EmailService {
       limpio.from_email.length > CONTACT_LIMITS.email ||
       !EMAIL_PATTERN.test(limpio.from_email) ||
       limpio.company.length > CONTACT_LIMITS.empresa ||
-      limpio.phone.length > CONTACT_LIMITS.telefono ||
-      limpio.company_size.length > 60 ||
       !limpio.message ||
-      limpio.message.length > MAX_MESSAGE_LENGTH
+      limpio.message.length > CONTACT_LIMITS.mensaje
     ) {
       return 'invalid';
     }

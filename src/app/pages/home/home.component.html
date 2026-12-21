@@ -132,6 +132,35 @@
     </div>
   </app-section>
 
+  @if (showPending) {
+    <!-- Casos y testimonios: solo en la vista previa hasta tener material real. -->
+    <app-section>
+      <div class="container pending-block">
+        <p class="pending-block__flag">Pendiente de datos: no se publica</p>
+        <h2>Trabajo hecho</h2>
+        <div class="card-grid--2">
+          @for (item of proof.cases; track item.title) {
+            <div>
+              <h3>{{ item.title }}</h3>
+              <dl class="term-list">
+                @for (row of item.rows; track row.label) {
+                  <dt>{{ row.label }}</dt>
+                  <dd class="pending-block__missing">{{ row.value }}</dd>
+                }
+              </dl>
+            </div>
+          }
+          @for (item of proof.testimonials; track item.quote) {
+            <blockquote>
+              <p class="pending-block__missing">{{ item.quote }}</p>
+              <footer class="pending-block__missing">{{ item.author }}</footer>
+            </blockquote>
+          }
+        </div>
+      </div>
+    </app-section>
+  }
+
   <!-- Cierre -->
   <section class="closing-wrap" aria-labelledby="cierre-titulo">
     <div class="container">
@@ -140,7 +169,7 @@
           <h2 id="cierre-titulo">¿Hablamos de tu equipo?</h2>
           <p class="closing__text">
             Te atiendo personalmente desde Tarancón (Cuenca) a pymes de toda España. La primera
-            conversación es gratuita y dura 30 minutos.
+            conversación dura 30 minutos.
           </p>
           <p class="closing__mail">Correo: gmorales&#64;datalentsolutions.com</p>
         </div>

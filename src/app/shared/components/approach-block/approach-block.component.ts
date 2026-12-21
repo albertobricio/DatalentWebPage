@@ -3,7 +3,7 @@ import { APPROACH } from '../../content/approach';
 
 /**
  * Las cuatro bases del enfoque, con su uso concreto. Sin inputs a propósito:
- * la portada y /por-que-datalent tienen que decir lo mismo.
+ * la portada y /sobre-gema tienen que decir lo mismo.
  */
 @Component({
   selector: 'app-approach-block',

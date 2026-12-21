@@ -4,7 +4,7 @@ import { HomeComponent } from './pages/home/home.component';
 import { SERVICES, servicePath } from './shared/content/services';
 import { PAY_GUIDE } from './shared/content/pay-transparency-guide';
 import { OFFER_GUIDE } from './shared/content/job-offer-guide';
-import { LEGAL_PAGES, isLegalPageReady } from './shared/content/legal';
+import { LEGAL_PAGES, PRIVACY_POLICY, isLegalPageReady } from './shared/content/legal';
 import { environment } from '../environments/environment';
 
 const routes: Routes = [
@@ -31,8 +31,8 @@ const routes: Routes = [
         (m) => m.ServicesHubComponent,
       ),
   },
-  // Una página por servicio: /servicios/nexum, /servicios/praxis y
-  // /servicios/norma. prerender.mjs las saca de la misma lista.
+  // Una página por servicio: /nexum, /praxis y /norma (21 dic. 2026).
+  // prerender.mjs las saca de la misma lista.
   ...SERVICES.map((service) => ({
     path: servicePath(service.id).slice(1),
     loadComponent: () =>
@@ -41,13 +41,21 @@ const routes: Routes = [
       ),
     data: { service: service.id },
   })),
+  // Direcciones anteriores al 21 dic. 2026. Siguen funcionando.
+  ...SERVICES.map((service) => ({
+    path: `servicios/${service.id}`,
+    pathMatch: 'full' as const,
+    redirectTo: servicePath(service.id),
+  })),
+  { path: 'por-que-datalent', pathMatch: 'full', redirectTo: '/sobre-gema' },
+  { path: 'privacidad', pathMatch: 'full', redirectTo: PRIVACY_POLICY.path },
   // Las cinco páginas de práctica se retiraron en dic. 2026 con el cambio a
   // Nexum, Praxis y Norma. Sus direcciones llevan al servicio más cercano para
   // no romper los enlaces que ya circulan ni los resultados del buscador.
   // prerender.mjs genera un HTML para cada una, con canónico a su destino.
-  { path: 'servicios/gobernanza-ia', pathMatch: 'full', redirectTo: '/servicios/norma' },
-  { path: 'servicios/compensacion-total-rewards', pathMatch: 'full', redirectTo: '/servicios/norma' },
-  { path: 'servicios/people-analytics', pathMatch: 'full', redirectTo: '/servicios/praxis' },
+  { path: 'servicios/gobernanza-ia', pathMatch: 'full', redirectTo: '/norma' },
+  { path: 'servicios/compensacion-total-rewards', pathMatch: 'full', redirectTo: '/norma' },
+  { path: 'servicios/people-analytics', pathMatch: 'full', redirectTo: '/praxis' },
   { path: 'servicios/agentic-ai-rrhh', pathMatch: 'full', redirectTo: '/servicios' },
   { path: 'servicios/workforce-intelligence', pathMatch: 'full', redirectTo: '/servicios' },
   // Guías descargables: resumen de cada guía y sus listas en PDF (dic. 2026).
@@ -86,9 +94,9 @@ const routes: Routes = [
       import('./pages/offers/offer-detail/offer-detail.component').then((m) => m.OfferDetailComponent),
   },
   {
-    path: 'por-que-datalent',
+    path: 'sobre-gema',
     loadComponent: () =>
-      import('./pages/why-datalent/why-datalent.component').then((m) => m.WhyDatalentComponent),
+      import('./pages/about-gema/about-gema.component').then((m) => m.AboutGemaComponent),
   },
   {
     path: 'confianza',

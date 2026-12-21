@@ -14,66 +14,31 @@ import { environment } from '../../../environments/environment';
 import { CONTACT_LIMITS, EmailService } from '../../providers/email.service';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 import { BadgeComponent } from '../../shared/components/badge/badge.component';
+import { CALENDAR_LINK } from '../../shared/content/pending';
 import { SERVICES } from '../../shared/content/services';
 import { SeoService } from '../../shared/seo.service';
-
-interface ServiceOption {
-  readonly value: string;
-  /** Lo que ve el visitante y lo que llega en el email: el problema y el servicio. */
-  readonly label: string;
-}
-
-/**
- * Los tres servicios, contados como los cuenta quien escribe, más «todavía no
- * lo sé». El value coincide con el id del servicio, así que
- * /contacto?motivo=norma llega con Norma ya elegido (ver applyMotivo).
- */
-const SERVICE_OPTIONS: readonly ServiceOption[] = [
-  ...SERVICES.map((service) => ({
-    value: service.id,
-    label: `${service.need} (${service.name})`,
-  })),
-  { value: 'general', label: 'Todavía no lo sé' },
-];
 
 /** Soluciones retiradas en dic. 2026: los enlaces antiguos siguen llegando bien. */
 const MOTIVO_ANTIGUO: Readonly<Record<string, string>> = {
   match: 'nexum',
-  flow: 'general',
   radar: 'norma',
   shield: 'norma',
-  otro: 'general',
 };
 
 /**
- * Tamaño de empresa, opcional. Los tramos son los de la definición europea de
- * pyme (Recomendación 2003/361/CE: micro, pequeña, mediana y grande por
- * número de personas), que es como se segmenta este mercado. Sirve para
- * preparar el diagnóstico antes de la llamada en lugar de preguntarlo en ella.
+ * Desde dónde llega cada visita (?motivo=). Se ve como etiqueta sobre el
+ * formulario y viaja en el correo. El 21 dic. 2026 el formulario se quedó en
+ * nombre, correo, empresa y mensaje.
  */
-const COMPANY_SIZES: readonly { readonly value: string; readonly label: string }[] = [
-  { value: '', label: 'Prefiero no indicarlo' },
-  { value: 'micro', label: 'Menos de 10 personas' },
-  { value: 'pequena', label: 'De 10 a 49 personas' },
-  { value: 'mediana', label: 'De 50 a 249 personas' },
-  { value: 'grande', label: '250 personas o más' },
-];
-
-// 'briefing' ya no lo genera ningún botón; se mantiene para que los enlaces
-// antiguos con ?motivo=briefing sigan llegando al formulario.
 const MOTIVO_LABELS: Readonly<Record<string, string>> = {
-  diagnostico: 'Videollamada inicial de 30 minutos',
-  briefing: 'Videollamada inicial de 30 minutos',
-};
-
-const MOTIVO_DEFAULT_SERVICE: Readonly<Record<string, string>> = {
-  diagnostico: 'general',
-  briefing: 'general',
+  ...Object.fromEntries(SERVICES.map((service) => [service.id, `${service.need} (${service.name})`])),
+  diagnostico: 'Primera conversación de 30 minutos',
+  briefing: 'Primera conversación de 30 minutos',
 };
 
 /**
  * Menos de esto entre abrir la página y enviar no lo hace una persona: hay
- * cuatro campos obligatorios y una casilla. Los bots que rellenan formularios
+ * tres campos obligatorios y una casilla. Los bots que rellenan formularios
  * envían en milisegundos.
  */
 const MIN_FILL_MS = 3000;
@@ -96,8 +61,8 @@ export class ContactComponent {
   private readonly confirmation = viewChild<ElementRef<HTMLElement>>('confirmation');
   private readonly openedAt = Date.now();
 
-  protected readonly serviceOptions = SERVICE_OPTIONS;
-  protected readonly companySizes = COMPANY_SIZES;
+  protected readonly showPending = environment.showPending;
+  protected readonly calendarLink = CALENDAR_LINK;
   protected readonly limits = CONTACT_LIMITS;
   /**
    * Destinatario del formulario (EmailJS) y correo visible junto a él. Gema
@@ -123,13 +88,7 @@ export class ContactComponent {
   protected readonly form = this.fb.nonNullable.group({
     nombre: ['', [Validators.required, Validators.maxLength(CONTACT_LIMITS.nombre)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(CONTACT_LIMITS.email)]],
-    telefono: [
-      '',
-      [Validators.pattern(/^[0-9+() .-]{6,}$/), Validators.maxLength(CONTACT_LIMITS.telefono)],
-    ],
     empresa: ['', [Validators.maxLength(CONTACT_LIMITS.empresa)]],
-    tamano: [''],
-    servicio: ['general', [Validators.required]],
     mensaje: ['', [Validators.required, Validators.maxLength(CONTACT_LIMITS.mensaje)]],
     privacidad: [false, [Validators.requiredTrue]],
     // Campo trampa: invisible para una persona, irresistible para un bot que
@@ -194,27 +153,13 @@ export class ContactComponent {
     this.submitting.set(true);
     this.errorMessage.set(null);
 
-    const option = this.serviceOptions.find((item) => item.value === value.servicio);
-    const serviceLabel = option ? option.label : value.servicio;
-    const sizeLabel = this.companySizes.find((item) => item.value === value.tamano && item.value)?.label ?? '';
-
-    // Los dos datos de cualificación van también al principio del mensaje:
-    // la plantilla de EmailJS no los conoce todavía como variables propias.
-    const extras = [
-      sizeLabel ? `Tamaño de la empresa: ${sizeLabel}` : '',
-      value.telefono ? `Teléfono: ${value.telefono}` : '',
-    ].filter(Boolean);
-    const message = extras.length ? `${extras.join('\n')}\n\n${value.mensaje}` : value.mensaje;
-
     const result = await this.emailService.sendMail({
       from_name: value.nombre,
       from_email: value.email,
       company: value.empresa,
-      service_interest: serviceLabel,
-      message,
+      service_interest: this.contextLabel() ?? 'Sin indicar',
+      message: value.mensaje,
       to_email: this.contactEmail,
-      company_size: sizeLabel,
-      phone: value.telefono,
     });
     this.submitting.set(false);
 
@@ -244,24 +189,11 @@ export class ContactComponent {
   /** Lleva el foco al primer campo con error, en el orden del formulario. */
   private focusFirstInvalid(): void {
     this.host.nativeElement
-      .querySelector<HTMLElement>('input.ng-invalid, select.ng-invalid, textarea.ng-invalid')
+      .querySelector<HTMLElement>('input.ng-invalid, textarea.ng-invalid')
       ?.focus();
   }
 
   private applyMotivo(motivo: string): void {
-    const id = MOTIVO_ANTIGUO[motivo] ?? motivo;
-    const matchedService = this.serviceOptions.find((option) => option.value === id);
-    if (matchedService) {
-      this.form.controls.servicio.setValue(matchedService.value);
-      this.contextLabel.set(matchedService.label);
-      return;
-    }
-
-    const label = MOTIVO_LABELS[motivo];
-    const defaultService = MOTIVO_DEFAULT_SERVICE[motivo];
-    if (label && defaultService) {
-      this.form.controls.servicio.setValue(defaultService);
-      this.contextLabel.set(label);
-    }
+    this.contextLabel.set(MOTIVO_LABELS[MOTIVO_ANTIGUO[motivo] ?? motivo] ?? null);
   }
 }

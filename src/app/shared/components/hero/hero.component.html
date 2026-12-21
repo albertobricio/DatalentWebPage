@@ -9,10 +9,8 @@
 <div class="container">
   <div
     class="hero"
-    [class.hero--with-visual]="dotsVariant() || visual()"
+    [class.hero--with-visual]="visual()"
     [class.hero--wide-visual]="visual() === 'compass'"
-    (pointermove)="dots()?.setPointer($event.clientX, $event.clientY)"
-    (pointerleave)="dots()?.clearPointer()"
   >
     <div class="hero__content">
       @if (breadcrumbItems(); as items) {
@@ -23,7 +21,7 @@
       <p class="hero__description">{{ description() }}</p>
       <div class="hero__actions">
         @if (withCta()) {
-          <app-cta [variant]="ctaVariant()" />
+          <app-cta [variant]="ctaVariant()" [text]="ctaText()" [motivo]="ctaMotivo()" />
         }
         @if (secondaryCtaVariant(); as variant) {
           <app-button variant="ghost" routerLink="/contacto" [queryParams]="secondaryCtaQueryParams()">
@@ -41,13 +39,7 @@
       }
     </div>
 
-    @if (dotsVariant(); as variant) {
-      <app-dots-canvas
-        class="hero__visual"
-        [class.hero__visual--field]="variant === 'field'"
-        [variant]="variant"
-      />
-    } @else if (visual() === 'compass') {
+    @if (visual() === 'compass') {
       <app-hero-compass class="hero__deliverables" />
     } @else if (visual() === 'team') {
       <app-team-illustration class="hero__visual hero__visual--team" />

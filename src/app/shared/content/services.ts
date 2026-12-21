@@ -2,7 +2,7 @@
  * Los tres servicios de Datalent, en un único sitio (dic. 2026).
  *
  * De aquí salen la portada, /servicios, la página de cada servicio
- * (/servicios/<id>, desde dic. 2026), el menú, el pie, el desplegable de
+ * (/<id>, desde el 21 dic. 2026), el menú, el pie, el desplegable de
  * /contacto y Aura. Un servicio descrito en dos archivos acaba diciendo dos
  * cosas distintas, y estos textos afirman obligaciones legales.
  *
@@ -20,7 +20,9 @@
  */
 export type ServiceId = 'nexum' | 'praxis' | 'norma';
 
-export interface ServiceInclude {
+/** Un paso de «Cómo trabajamos». */
+export interface ServiceStep {
+  readonly title: string;
   readonly text: string;
   /** Subpuntos, solo cuando el punto es una lista a elegir. */
   readonly items?: readonly string[];
@@ -36,7 +38,12 @@ export interface Service {
   readonly need: string;
   readonly summary: string;
   readonly audience: string;
-  readonly includes: readonly ServiceInclude[];
+  /** H1 de su página: lo que busca una pyme, en sus palabras. */
+  readonly h1: string;
+  readonly steps: readonly ServiceStep[];
+  /** Lo que se entrega por escrito. Solo lo que ya promete el resto de la web. */
+  readonly delivers: readonly string[];
+  readonly excludes: readonly string[];
   readonly gain: string;
   readonly note?: { readonly title: string; readonly text: string };
   /** Título, descripción y palabras clave de su página. */
@@ -44,7 +51,7 @@ export interface Service {
   /**
    * Preguntas de SITE_FAQ_ITEMS que se muestran en su página, por su
    * posición, igual que hace Aura: al reordenar faq-items.ts hay que
-   * revisarlas aquí.
+   * revisarlas aquí. Tres por servicio (21 dic. 2026).
    */
   readonly faq: readonly number[];
   /** Guía práctica relacionada, si la hay. */
@@ -53,7 +60,7 @@ export interface Service {
 
 /** Dirección de la página de un servicio. */
 export function servicePath(id: ServiceId): string {
-  return `/servicios/${id}`;
+  return `/${id}`;
 }
 
 export const SERVICES: readonly Service[] = [
@@ -63,27 +70,46 @@ export const SERVICES: readonly Service[] = [
     subtitle: 'Selección de personal con criterio',
     situation: 'Tengo que contratar y no quiero equivocarme.',
     need: 'Tengo que contratar',
+    h1: 'Selección de personal para pymes, con criterio',
     summary:
       'Definimos el puesto contigo, evaluamos a las personas candidatas con método y te explicamos por qué te proponemos a cada una.',
     audience:
       'Para pymes que van a cubrir un puesto y no tienen quien lleve la selección, para equipos de RR. HH. que quieren un método de selección estructurado y documentado, o para quien ya contrató a alguien que no encajó y quiere entender por qué.',
-    includes: [
+    steps: [
       {
-        text: 'Definición del puesto contigo: qué hará la persona, qué necesita saber y en qué equipo entra.',
+        title: 'Definimos el puesto',
+        text: 'Contigo: qué hará la persona, qué necesita saber y en qué equipo entra.',
       },
       {
+        title: 'Redactamos la oferta',
         text: 'Una oferta clara, con la retribución inicial y el convenio aplicable. Son obligatorios desde el 19 de noviembre de 2026 (art. 5.g de la Ley 3/2023, añadido por el Real Decreto-ley 39/2026).',
       },
       {
-        text: 'Lectura de cada candidatura por una persona, con criterios fijados antes de empezar.',
+        title: 'Leemos cada candidatura',
+        text: 'Lo hace una persona, con criterios fijados antes de empezar.',
       },
       {
+        title: 'Entrevistamos con método',
         text: 'Entrevistas estructuradas con base en psicología: las mismas preguntas y la misma forma de valorar para todos. No preguntamos por el historial salarial, porque la ley no lo permite.',
       },
       {
+        title: 'Valoramos el encaje',
         text: 'Valoración del encaje con el puesto, el equipo y la forma de trabajar de tu empresa.',
       },
-      { text: 'Un informe breve por finalista: a favor, dudas y motivos.' },
+      {
+        title: 'Te entregamos el informe',
+        text: 'Uno breve por finalista: a favor, dudas y motivos.',
+      },
+    ],
+    delivers: [
+      'La oferta de empleo, con la retribución inicial y el convenio aplicable.',
+      'Un informe breve por finalista: a favor, dudas y motivos.',
+      'El acuerdo sobre los datos de las candidaturas: para qué se usan, quién los ve y cuánto tiempo se guardan.',
+    ],
+    excludes: [
+      'Selección por volumen. Nexum está pensado para puestos en los que importa acertar con la persona.',
+      'La decisión de contratar, que siempre es tuya.',
+      'Una garantía de selección sin sesgos: nadie puede darla.',
     ],
     gain: 'Decides entre pocas candidaturas bien valoradas y sabes por qué te proponemos cada una.',
     note: {
@@ -97,8 +123,8 @@ export const SERVICES: readonly Service[] = [
       keywords:
         'selección de personal para pymes, entrevista estructurada, oferta de empleo con salario y convenio, contratar en una pyme',
     },
-    // IA en la selección, sesgos, datos de las candidaturas y precio.
-    faq: [3, 5, 4, 10],
+    // IA en la selección, sesgos y precio.
+    faq: [3, 5, 10],
     guide: {
       label: 'Qué debe llevar una oferta de empleo desde noviembre de 2026',
       path: '/guias/oferta-de-empleo',
@@ -110,14 +136,15 @@ export const SERVICES: readonly Service[] = [
     subtitle: 'Formación aplicada en personas, datos e IA',
     situation: 'Mi equipo necesita manejarse mejor con personas, datos o IA.',
     need: 'Quiero formar a mi equipo',
+    h1: 'Formación en RR. HH. para pymes: personas, datos e IA',
     summary:
       'Formación práctica para quienes gestionan personas: entrevistar con método, leer los datos de la plantilla y usar IA con criterio.',
     audience:
       'Para responsables de administración y mandos que gestionan personas sin tener perfil técnico, y para equipos de RR. HH. que empiezan a trabajar con datos e IA y quieren hacerlo con criterio.',
-    includes: [
-      { text: 'Sesiones prácticas con situaciones de tu empresa y datos ficticios o anonimizados.' },
+    steps: [
       {
-        text: 'Contenidos a elegir:',
+        title: 'Elegimos los contenidos contigo',
+        text: 'Según lo que necesite tu equipo:',
         items: [
           'Entrevistar y evaluar con método.',
           'Leer los datos de tu plantilla: rotación, absentismo, estructura.',
@@ -125,7 +152,22 @@ export const SERVICES: readonly Service[] = [
           'Fundamentos de calidad y gestión de los datos de personas (enfoque DAMA).',
         ],
       },
-      { text: 'Material para el trabajo diario: guiones, plantillas y listas de comprobación.' },
+      {
+        title: 'Practicamos con casos de tu empresa',
+        text: 'Sesiones prácticas con situaciones de tu empresa y datos ficticios o anonimizados.',
+      },
+      {
+        title: 'Os quedáis con el material',
+        text: 'Guiones, plantillas y listas de comprobación para el trabajo diario.',
+      },
+    ],
+    delivers: [
+      'Guiones, plantillas y listas de comprobación para el trabajo diario.',
+    ],
+    excludes: [
+      'Un certificado oficial o una garantía de cumplimiento legal.',
+      'Trabajo con datos reales de personas durante las sesiones.',
+      'Venta de programas o licencias.',
     ],
     gain: 'Cada asistente sale con algo que puede usar esa misma semana, y la empresa deja de depender de la única persona que «sabe de Excel».',
     seo: {
@@ -135,8 +177,8 @@ export const SERVICES: readonly Service[] = [
       keywords:
         'formación en RR. HH. para pymes, formación en IA para RR. HH., alfabetización en IA, formación para mandos',
     },
-    // Datos ficticios o anonimizados, quién forma, precio y permanencia.
-    faq: [4, 2, 10, 11],
+    // Datos ficticios o anonimizados, quién forma y precio.
+    faq: [4, 2, 10],
   },
   {
     id: 'norma',
@@ -144,24 +186,43 @@ export const SERVICES: readonly Service[] = [
     subtitle: 'Orden de datos, IA y cumplimiento en RR. HH.',
     situation: 'Tengo los datos de personal repartidos y no sé qué me exige la ley.',
     need: 'Necesito ordenar datos y cumplimiento',
+    h1: 'Transparencia retributiva, datos e IA en RR. HH. para pymes',
     summary:
       'Ponemos en orden los datos de tu plantilla, aclaramos qué te obliga en sueldos, privacidad e IA y te decimos por dónde empezar.',
     audience:
       'Para pymes con los datos de personal repartidos entre hojas de cálculo, correos y programas que no coinciden, para departamentos de RR. HH. que están digitalizando su gestión y quieren hacerlo con los datos en orden, y para quien tiene dudas sobre qué le obliga en sueldos, privacidad e IA.',
-    includes: [
+    steps: [
       {
-        text: 'Revisión inicial: qué datos de personas tienes, dónde están, quién accede y de cuáles no te puedes fiar.',
+        title: 'Revisamos lo que tienes',
+        text: 'Qué datos de personas tienes, dónde están, quién accede y de cuáles no te puedes fiar.',
       },
       {
-        text: 'Reglas sencillas: qué significa cada dato, quién responde de él, quién lo ve y cuánto se conserva, de acuerdo con el RGPD.',
+        title: 'Ponemos reglas sencillas',
+        text: 'Qué significa cada dato, quién responde de él, quién lo ve y cuánto se conserva, de acuerdo con el RGPD.',
       },
       {
-        text: 'Transparencia retributiva: registro retributivo, obligatorio para cualquier empresa sea cual sea su tamaño (art. 28.2 del Estatuto de los Trabajadores y art. 5.1 del RD 902/2020), criterios salariales por escrito y un procedimiento para responder en plazo a quien pregunte por su retribución.',
+        title: 'Ordenamos la transparencia retributiva',
+        text: 'Registro retributivo, obligatorio para cualquier empresa sea cual sea su tamaño (art. 28.2 del Estatuto de los Trabajadores y art. 5.1 del RD 902/2020), criterios salariales por escrito y un procedimiento para responder en plazo a quien pregunte por su retribución.',
       },
       {
-        text: 'IA en RR. HH.: lista de las herramientas que usáis, nivel de riesgo de cada una según el Reglamento europeo de IA y una pauta de uso que indica qué revisa una persona y en qué momento. Las obligaciones de las de alto riesgo del anexo III, entre ellas las de empleo, se aplican desde el 2 de diciembre de 2027.',
+        title: 'Revisamos la IA que usáis',
+        text: 'Lista de las herramientas que usáis, nivel de riesgo de cada una según el Reglamento europeo de IA y una pauta de uso que indica qué revisa una persona y en qué momento. Las obligaciones de las de alto riesgo del anexo III, entre ellas las de empleo, se aplican desde el 2 de diciembre de 2027.',
       },
-      { text: 'Un plan corto con lo que falta, por orden de urgencia.' },
+      {
+        title: 'Te entregamos el plan',
+        text: 'Uno corto, con lo que falta por orden de urgencia.',
+      },
+    ],
+    delivers: [
+      'Las reglas de cada dato: qué significa, quién responde de él, quién lo ve y cuánto se conserva.',
+      'Los criterios salariales y el procedimiento para responder a quien pregunte por su retribución.',
+      'La lista de herramientas de IA que usáis, con su nivel de riesgo y la pauta de uso.',
+      'Un plan corto con lo que falta, por orden de urgencia.',
+    ],
+    excludes: [
+      'Asesoramiento jurídico o laboral. La interpretación legal es de tu asesoría y, si lo tienes, de tu delegado de protección de datos.',
+      'La auditoría retributiva.',
+      'Venta o implantación de programas.',
     ],
     gain: 'Sabes qué tienes, qué te obliga y por dónde empezar. Cuando alguien pregunte, la respuesta está localizada.',
     note: {
@@ -169,14 +230,14 @@ export const SERVICES: readonly Service[] = [
       text: 'Norma no sustituye a tu asesoría laboral ni a tu delegado de protección de datos. Les entrega la información ordenada.',
     },
     seo: {
-      title: 'Norma: datos, IA y cumplimiento en RR. HH. | Datalent',
+      title: 'Norma: transparencia retributiva y datos | Datalent',
       description:
         'Datos de personal en orden, transparencia retributiva y pautas de uso de IA en RR. HH. para pymes. Sabrás qué te obliga y por dónde empezar. Cuéntanos tu caso.',
       keywords:
         'registro retributivo pymes, transparencia retributiva, protección de datos de la plantilla, Reglamento de IA en RR. HH.',
     },
-    // Transparencia retributiva, límites de Norma, programas y precio.
-    faq: [6, 7, 8, 10, 13],
+    // Transparencia retributiva, límites de Norma y precio.
+    faq: [6, 7, 10],
     guide: {
       label: 'Transparencia retributiva: qué te exige la ley si tienes una pyme',
       path: '/guias/transparencia-retributiva',

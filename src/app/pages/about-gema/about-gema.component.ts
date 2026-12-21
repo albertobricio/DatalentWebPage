@@ -11,12 +11,11 @@ import { FOUNDER_PROFILE } from '../../shared/content/pending';
 const ORIGIN = 'https://datalentsolutions.com';
 
 /**
- * «Nuestro enfoque». Conserva la dirección /por-que-datalent para no romper
- * los enlaces que ya circulan. Los cuatro pilares y «Lo que no somos» de la
- * versión anterior describían otra oferta (agentes de IA, cuatro soluciones).
+ * Sobre Gema (/sobre-gema, 21 dic. 2026). Antes era «Nuestro enfoque», en
+ * /sobre-gema, que sigue llevando aquí.
  */
 @Component({
-  selector: 'app-why-datalent',
+  selector: 'app-about-gema',
   standalone: true,
   imports: [
     HeroComponent,
@@ -24,11 +23,11 @@ const ORIGIN = 'https://datalentsolutions.com';
     CardComponent,
     SectionComponent,
   ],
-  templateUrl: './why-datalent.component.html',
-  styleUrl: './why-datalent.component.scss',
+  templateUrl: './about-gema.component.html',
+  styleUrl: './about-gema.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WhyDatalentComponent {
+export class AboutGemaComponent {
   protected readonly approach = APPROACH;
   protected readonly founder = FOUNDER_PROFILE;
 
@@ -53,27 +52,27 @@ export class WhyDatalentComponent {
 
   protected readonly breadcrumbItems: BreadcrumbItem[] = [
     { label: 'Inicio', url: '/' },
-    { label: 'Nuestro enfoque' },
+    { label: 'Sobre Gema' },
   ];
 
   constructor() {
     inject(SeoService).set({
-      title: 'Nuestro enfoque: psicología, RR. HH., IA y datos | Datalent',
+      title: 'Gema Morales, especialista en personas y datos | Datalent',
       description:
-        'Quién está detrás de Datalent: Gema Morales, con formación en Psicología y RR. HH., People Analytics y fundamentos de datos (DAMA). Conoce cómo trabaja.',
-      keywords: 'consultoría RRHH pymes, selección con criterio psicológico, people analytics pymes',
-      path: '/por-que-datalent',
+        'Gema Morales es la fundadora de Datalent: grado en Psicología y másteres en Gestión de RR. HH. y People Analytics. Conoce cómo trabaja con pymes.',
+      keywords: 'Gema Morales, consultoría RRHH pymes, people analytics pymes, selección con criterio psicológico',
+      path: '/sobre-gema',
       breadcrumbs: this.breadcrumbItems,
       // La fundadora marcada como persona, para que buscadores y asistentes de
       // IA sepan quién firma el trabajo. Solo datos ya visibles en la página.
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'AboutPage',
-        url: `${ORIGIN}/por-que-datalent/`,
+        url: `${ORIGIN}/sobre-gema/`,
         about: { '@id': `${ORIGIN}/#organization` },
         mainEntity: {
           '@type': 'Person',
-          '@id': `${ORIGIN}/por-que-datalent/#gema-morales`,
+          '@id': `${ORIGIN}/sobre-gema/#gema-morales`,
           name: FOUNDER_PROFILE.name,
           jobTitle: 'Fundadora',
           worksFor: { '@id': `${ORIGIN}/#organization` },
@@ -84,7 +83,6 @@ export class WhyDatalentComponent {
             'Recursos Humanos',
             'Selección de personal',
             'People Analytics',
-            'Gestión del Talento Digital',
             'Gobierno y gestión de datos',
           ],
           sameAs: [FOUNDER_PROFILE.linkedin],

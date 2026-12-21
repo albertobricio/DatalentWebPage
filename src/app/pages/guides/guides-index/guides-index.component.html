@@ -14,6 +14,7 @@
       <div class="guides">
         @for (guide of guides; track guide.id) {
           <section class="guide-card" [attr.aria-labelledby]="'guia-' + guide.id">
+            <p class="guide-card__meta">{{ guide.topic }} · {{ guide.minutes }} min de lectura</p>
             <h3 class="guide-card__title" [id]="'guia-' + guide.id">{{ guide.title }}</h3>
             <p class="guide-card__summary">{{ guide.summary }}</p>
             <ul class="guide-card__list">
@@ -24,10 +25,20 @@
                 </li>
               }
             </ul>
-            <p class="guide-card__date">Revisada en el BOE el {{ guide.reviewedLabel }}.</p>
-            <a class="text-link" [routerLink]="guide.path">
-              Leer la guía completa <span aria-hidden="true">→</span>
-            </a>
+            <dl class="guide-card__data">
+              <dt>Autora</dt>
+              <dd><a [routerLink]="author.path">{{ author.name }}</a></dd>
+              <dt>Norma</dt>
+              <dd>{{ guide.lawLabel }}</dd>
+              <dt>Texto comprobado en el BOE</dt>
+              <dd>{{ guide.reviewedLabel }}</dd>
+            </dl>
+            <div class="guide-card__links">
+              <a class="text-link" [routerLink]="guide.path">
+                Leer la guía completa <span aria-hidden="true">→</span>
+              </a>
+              <a class="text-link" [href]="guide.pdf">Descargar la lista en PDF</a>
+            </div>
           </section>
         }
       </div>
@@ -56,12 +67,12 @@
     <div class="container cta-banner">
       <h2>¿Quieres saber qué le falta a tu empresa?</h2>
       <p>
-        En una videollamada gratuita de 30 minutos repasamos contigo lo que piden estas guías y te
+        En una videollamada de 30 minutos repasamos contigo lo que piden estas guías y te
         decimos por dónde empezar.
       </p>
       <div class="cta-banner__actions">
         <app-button variant="primary" routerLink="/contacto" [queryParams]="{ motivo: 'diagnostico' }">
-          Pedir la revisión gratuita
+          Pedir una revisión
         </app-button>
       </div>
     </div>

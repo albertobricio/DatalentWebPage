@@ -23,30 +23,7 @@
     <ul class="mobile-menu__list">
       @for (item of items(); track item.label) {
         <li>
-          @if (item.children) {
-            <p class="mobile-menu__group-label">{{ item.label }}</p>
-            <ul class="mobile-menu__sublist">
-              @for (child of item.children; track child.label) {
-                <li>
-                  @if (child.path) {
-                    <a [routerLink]="child.path" (click)="onLinkClick()">{{ child.label }}</a>
-                  } @else {
-                    <span class="mobile-menu__inactive">
-                      {{ child.label }}
-                      <span class="mobile-menu__soon">Próximamente</span>
-                    </span>
-                  }
-                </li>
-              }
-            </ul>
-          } @else if (item.path) {
-            <a class="mobile-menu__link" [routerLink]="item.path" (click)="onLinkClick()">{{ item.label }}</a>
-          } @else {
-            <span class="mobile-menu__inactive">
-              {{ item.label }}
-              <span class="mobile-menu__soon">Próximamente</span>
-            </span>
-          }
+          <a class="mobile-menu__link" [routerLink]="item.path" routerLinkActive="mobile-menu__link--active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: item.path === '/' }" (click)="onLinkClick()">{{ item.label }}</a>
         </li>
       }
     </ul>

@@ -16,7 +16,7 @@ import {
 } from '../../../shared/content/job-offer-guide';
 import { PAY_GUIDE } from '../../../shared/content/pay-transparency-guide';
 import { servicePath } from '../../../shared/content/services';
-import { GUIDES_CRUMB } from '../../../shared/content/guides';
+import { GUIDES_AUTHOR, GUIDES_CRUMB } from '../../../shared/content/guides';
 import { SAVED_OFFER_CHECK, readSaved, writeSaved } from '../../../shared/saved-state';
 import { SeoService } from '../../../shared/seo.service';
 
@@ -106,7 +106,7 @@ export class JobOfferGuideComponent {
         datePublished: OFFER_GUIDE.published,
         dateModified: OFFER_GUIDE.reviewed,
         inLanguage: 'es-ES',
-        author: { '@id': `${ORIGIN}/#organization` },
+        author: GUIDES_AUTHOR.jsonLd,
         publisher: { '@id': `${ORIGIN}/#organization` },
         about: {
           '@type': 'Legislation',

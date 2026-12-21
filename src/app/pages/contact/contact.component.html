@@ -81,91 +81,39 @@
             }
           </div>
 
-          <div class="contact-form__row">
-            <div class="form-field">
-              <label for="email">
-                Email
-                <span class="visually-hidden">(obligatorio)</span>
-              </label>
-              <input
-                id="email"
-                type="email"
-                formControlName="email"
-                required
-                autocomplete="email"
-                [attr.maxlength]="limits.email"
-                [attr.aria-invalid]="form.controls.email.invalid && form.controls.email.touched"
-                [attr.aria-describedby]="
-                  form.controls.email.invalid && form.controls.email.touched ? 'email-error' : null
-                "
-              />
-              @if (form.controls.email.invalid && form.controls.email.touched) {
-                <p id="email-error" class="form-field__error">Indica un email válido.</p>
-              }
-            </div>
-
-            <div class="form-field">
-              <label for="telefono">
-                Teléfono&nbsp;<span class="form-field__optional">(opcional)</span>
-              </label>
-              <input
-                id="telefono"
-                type="tel"
-                formControlName="telefono"
-                autocomplete="tel"
-                inputmode="tel"
-                [attr.maxlength]="limits.telefono"
-                [attr.aria-invalid]="form.controls.telefono.invalid && form.controls.telefono.touched"
-                [attr.aria-describedby]="
-                  form.controls.telefono.invalid && form.controls.telefono.touched
-                    ? 'telefono-error'
-                    : null
-                "
-              />
-              @if (form.controls.telefono.invalid && form.controls.telefono.touched) {
-                <p id="telefono-error" class="form-field__error">
-                  Revisa el teléfono: solo números, espacios y el prefijo.
-                </p>
-              }
-            </div>
-          </div>
-
-          <div class="contact-form__row">
-            <div class="form-field">
-              <label for="empresa">
-                Empresa&nbsp;<span class="form-field__optional">(opcional)</span>
-              </label>
-              <input
-                id="empresa"
-                type="text"
-                formControlName="empresa"
-                autocomplete="organization"
-                [attr.maxlength]="limits.empresa"
-              />
-            </div>
-
-            <div class="form-field">
-              <label for="tamano">
-                Tamaño de la empresa&nbsp;<span class="form-field__optional">(opcional)</span>
-              </label>
-              <select id="tamano" formControlName="tamano">
-                @for (size of companySizes; track size.value) {
-                  <option [value]="size.value">{{ size.label }}</option>
-                }
-              </select>
-            </div>
+          <div class="form-field">
+            <label for="email">
+              Email
+              <span class="visually-hidden">(obligatorio)</span>
+            </label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              required
+              autocomplete="email"
+              [attr.maxlength]="limits.email"
+              [attr.aria-invalid]="form.controls.email.invalid && form.controls.email.touched"
+              [attr.aria-describedby]="
+                form.controls.email.invalid && form.controls.email.touched ? 'email-error' : null
+              "
+            />
+            @if (form.controls.email.invalid && form.controls.email.touched) {
+              <p id="email-error" class="form-field__error">Indica un email válido.</p>
+            }
           </div>
 
           <div class="form-field">
-            <label for="servicio">
-              ¿Sobre qué quieres hablar?
-              <span class="visually-hidden">(obligatorio)</span>
+            <label for="empresa">
+              Empresa&nbsp;<span class="form-field__optional">(opcional)</span>
             </label>
-            <select id="servicio" formControlName="servicio" required>
-              @for (option of serviceOptions; track option.value) {
-                <option [value]="option.value">{{ option.label }}</option>
-              }
-            </select>
+            <input
+              id="empresa"
+              type="text"
+              formControlName="empresa"
+              autocomplete="organization"
+              [attr.maxlength]="limits.empresa"
+            />
           </div>
 
           <div class="form-field">
@@ -278,6 +226,12 @@
           Segunda vía, a petición de Gema (15 dic. 2026): el formulario sigue
           siendo la principal. Es el mismo buzón al que llega el formulario.
         -->
+        @if (showPending) {
+          <div class="pending-block">
+            <p class="pending-block__flag">Pendiente de datos: no se publica</p>
+            <p class="pending-block__missing">{{ calendarLink }}</p>
+          </div>
+        }
         <p class="contact__email">
           ¿Prefieres el correo? Escríbenos a
           <a [href]="'mailto:' + publicEmail">{{ publicEmail }}</a>.

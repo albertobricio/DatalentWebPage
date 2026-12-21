@@ -7,6 +7,9 @@ import { ButtonComponent } from '../button/button.component';
 // /contacto sigue aceptando ?motivo=briefing para no romper enlaces antiguos.
 export type CtaVariant = 'diagnostico';
 
+/** Botón de las páginas de servicio (Gema, 21 dic. 2026). */
+export const CTA_CONVERSATION = 'Reserva tu primera conversación (30 minutos)';
+
 export const CTA_LABELS: Record<CtaVariant, string> = {
   diagnostico: 'Cuéntanos tu caso',
 };
@@ -40,6 +43,10 @@ export class CtaComponent {
    */
   readonly emphasis = input<'primary' | 'secondary'>('primary');
 
-  protected readonly label = computed(() => CTA_LABELS[this.variant()]);
-  protected readonly queryParams = computed(() => ({ motivo: this.variant() }));
+  /** Texto y motivo propios, para el botón de cada servicio. */
+  readonly text = input<string | undefined>(undefined);
+  readonly motivo = input<string | undefined>(undefined);
+
+  protected readonly label = computed(() => this.text() ?? CTA_LABELS[this.variant()]);
+  protected readonly queryParams = computed(() => ({ motivo: this.motivo() ?? this.variant() }));
 }

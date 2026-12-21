@@ -8,7 +8,7 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NavItem } from '../nav-items';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 
@@ -20,7 +20,7 @@ import { CtaComponent } from '../../shared/components/cta/cta.component';
 @Component({
   selector: 'app-mobile-menu',
   standalone: true,
-  imports: [RouterLink, CtaComponent],
+  imports: [RouterLink, RouterLinkActive, CtaComponent],
   templateUrl: './mobile-menu.component.html',
   styleUrl: './mobile-menu.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

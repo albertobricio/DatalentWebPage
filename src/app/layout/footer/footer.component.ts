@@ -24,10 +24,10 @@ const PRACTICES: readonly FooterLink[] = [
 ];
 
 const COMPANY_LINKS: readonly FooterLink[] = [
-  { label: 'Ofertas de empleo', path: '/ofertas' },
-  { label: 'Nuestro enfoque', path: '/por-que-datalent' },
+  { label: 'Sobre Gema', path: '/sobre-gema' },
+  { label: 'Guías', path: '/guias' },
   { label: 'Preguntas frecuentes', path: '/faq' },
-  { label: 'Guías descargables', path: '/guias' },
+  { label: 'Ofertas de empleo', path: '/ofertas' },
   { label: 'Contacto', path: '/contacto' },
 ];
 

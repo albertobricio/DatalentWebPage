@@ -52,13 +52,13 @@ const ROUTES = [
   '/home',
   '/faq',
   '/servicios',
-  // Una página por servicio (/servicios/nexum, /servicios/praxis, /servicios/norma).
+  // Una página por servicio (/nexum, /praxis, /norma).
   ...SERVICES.map((service) => servicePath(service.id)),
   // Guías prácticas y su página de descargas.
   '/guias',
   PAY_GUIDE.path,
   OFFER_GUIDE.path,
-  '/por-que-datalent',
+  '/sobre-gema',
   '/confianza',
   '/contacto',
   '/ofertas',
@@ -73,17 +73,24 @@ const ROUTES = [
   '/servicios/compensacion-total-rewards',
   '/servicios/workforce-intelligence',
   '/servicios/people-analytics',
+  // Direcciones anteriores al 21 dic. 2026.
+  ...SERVICES.map((service) => `/servicios/${service.id}`),
+  '/por-que-datalent',
+  '/privacidad',
 ];
 
 // Rutas que el router redirige: sirven el HTML de otra página, con su
 // canónico, y por eso no van en el sitemap.
 const REDIRIGIDAS = new Map([
   ['/home', '/'],
-  ['/servicios/gobernanza-ia', '/servicios/norma'],
+  ['/servicios/gobernanza-ia', '/norma'],
   ['/servicios/agentic-ai-rrhh', '/servicios'],
-  ['/servicios/compensacion-total-rewards', '/servicios/norma'],
+  ['/servicios/compensacion-total-rewards', '/norma'],
   ['/servicios/workforce-intelligence', '/servicios'],
-  ['/servicios/people-analytics', '/servicios/praxis'],
+  ['/servicios/people-analytics', '/praxis'],
+  ...SERVICES.map((service) => [`/servicios/${service.id}`, servicePath(service.id)]),
+  ['/por-que-datalent', '/sobre-gema'],
+  ['/privacidad', '/politica-de-privacidad'],
 ]);
 
 // Página de error. Se renderiza pidiendo una ruta que no existe, para que el

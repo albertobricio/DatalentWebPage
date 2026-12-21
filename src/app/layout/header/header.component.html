@@ -9,54 +9,9 @@
       <ul class="header__nav-list">
         @for (item of navItems; track item.label) {
           <li class="header__nav-item">
-            @if (item.children) {
-              <button
-                type="button"
-                class="header__nav-trigger"
-                [class.header__nav-link--active]="inServices()"
-                [attr.aria-expanded]="openDropdown() === item.label"
-                [attr.aria-controls]="item.label + '-menu'"
-                (click)="toggleDropdown(item.label)"
-              >
-                {{ item.label }}
-                <svg class="header__nav-caret" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-              <ul
-                [id]="item.label + '-menu'"
-                class="header__dropdown"
-                [class.header__dropdown--open]="openDropdown() === item.label"
-              >
-                @for (child of item.children; track child.label) {
-                  <li>
-                    @if (child.path && child.service) {
-                      <a class="header__service" [routerLink]="child.path" (click)="closeDropdowns()">
-                        <span class="header__service-icon"><app-service-symbol [service]="child.service" /></span>
-                        <span>
-                          <span class="header__service-name">{{ child.name }}</span>
-                          <span class="header__service-desc">{{ child.description }}</span>
-                        </span>
-                      </a>
-                    } @else if (child.path) {
-                      <a class="header__dropdown-all" [routerLink]="child.path" (click)="closeDropdowns()">{{ child.label }} <span aria-hidden="true">→</span></a>
-                    } @else {
-                      <span class="header__nav-inactive">
-                        {{ child.label }}
-                        <span class="header__soon">Próximamente</span>
-                      </span>
-                    }
-                  </li>
-                }
-              </ul>
-            } @else if (item.path) {
-              <a class="header__nav-link" [routerLink]="item.path" routerLinkActive="header__nav-link--active" [routerLinkActiveOptions]="{ exact: item.path === '/' }">
-                {{ item.label }}
-              </a>
-            } @else {
-              <span class="header__nav-inactive">
-                {{ item.label }}
-                <span class="header__soon">Próximamente</span>
-              </span>
-            }
+            <a class="header__nav-link" [routerLink]="item.path" routerLinkActive="header__nav-link--active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: item.path === '/' }">
+              {{ item.label }}
+            </a>
           </li>
         }
       </ul>

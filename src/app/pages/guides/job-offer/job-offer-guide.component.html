@@ -3,7 +3,7 @@
     [eyebrow]="guide.eyebrow"
     [title]="guide.title"
     [description]="guide.intro"
-    [note]="'Revisada en el BOE el ' + guide.reviewedLabel + '.'"
+    [note]="'Por Gema Morales. Texto comprobado en el BOE el ' + guide.reviewedLabel + '.'"
     [withCta]="false"
     [breadcrumbItems]="breadcrumbItems"
   />
@@ -81,7 +81,7 @@
           @if (touched()) {
             <p class="checker__cta">
               ¿Quieres que la revisemos contigo?
-              <a routerLink="/contacto" [queryParams]="{ motivo: 'nexum' }">Pide la revisión gratuita</a>
+              <a routerLink="/contacto" [queryParams]="{ motivo: 'nexum' }">Pide una revisión</a>
             </p>
           }
         </div>
@@ -222,12 +222,12 @@
     <div class="container cta-banner">
       <h2>¿Vas a publicar una oferta?</h2>
       <p>
-        En una videollamada gratuita de 30 minutos repasamos tu oferta contigo y te decimos qué le
+        En una videollamada de 30 minutos repasamos tu oferta contigo y te decimos qué le
         falta antes de publicarla.
       </p>
       <div class="cta-banner__actions">
         <app-button variant="primary" routerLink="/contacto" [queryParams]="{ motivo: 'nexum' }">
-          Pedir la revisión gratuita
+          Pedir una revisión
         </app-button>
         <app-button variant="secondary" [href]="checklistPdf">
           Descargar la lista (PDF)
