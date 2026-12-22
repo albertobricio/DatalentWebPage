@@ -1,0 +1,56 @@
+<dialog #dialog class="cookies" aria-labelledby="cookies-titulo" (cancel)="onCancel($event)">
+  @if (view() === 'aviso') {
+    <h2 id="cookies-titulo" class="cookies__title" tabindex="-1">Cookies y datos en esta web</h2>
+    <p>
+      Hoy esta web no usa cookies. Solo guarda en tu navegador datos técnicos, como las casillas que
+      marcas en una guía, y ninguno sale de él.
+    </p>
+    <p>
+      Puedes dejar elegido si aceptarías cookies opcionales, para recordar preferencias o analizar el
+      uso, por si algún día las añadimos.
+    </p>
+    <div class="cookies__actions">
+      <button type="button" class="cookies__btn cookies__btn--primary" (click)="acceptAll()">Aceptar todas</button>
+      <button type="button" class="cookies__btn" (click)="rejectAll()">Rechazar las opcionales</button>
+      <button type="button" class="cookies__link" (click)="showCentre()">Gestionar preferencias</button>
+    </div>
+  } @else {
+    <div class="cookies__head">
+      <h2 id="cookies-titulo" class="cookies__title" tabindex="-1">Centro de preferencias de privacidad</h2>
+      <button type="button" class="cookies__close" aria-label="Cerrar el centro de preferencias" (click)="closeCentre()">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <ul class="cookies__list">
+      <li class="cookies__item">
+        <div>
+          <h3 class="cookies__name">Estrictamente necesarias</h3>
+          <p>Datos técnicos para que funcione lo que usas, como el formulario. No son cookies.</p>
+        </div>
+        <span class="cookies__always">Siempre activas</span>
+      </li>
+      @for (category of categories; track category.id) {
+        <li class="cookies__item">
+          <div>
+            <h3 class="cookies__name" [id]="'cookies-' + category.id">{{ category.label }}</h3>
+            <p [id]="'cookies-texto-' + category.id">{{ category.text }} <strong>Actualmente no se usan.</strong></p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            class="cookies__switch"
+            [attr.aria-checked]="chosen().includes(category.id)"
+            [attr.aria-labelledby]="'cookies-' + category.id"
+            [attr.aria-describedby]="'cookies-texto-' + category.id"
+            (click)="toggle(category.id)"
+          ></button>
+        </li>
+      }
+    </ul>
+    <p><a routerLink="/cookies" (click)="readPolicy()">Leer la política de cookies</a></p>
+    <div class="cookies__actions">
+      <button type="button" class="cookies__btn cookies__btn--primary" (click)="saveChoice()">Guardar preferencias</button>
+      <button type="button" class="cookies__btn" (click)="rejectAll()">Rechazar todas</button>
+    </div>
+  }
+</dialog>

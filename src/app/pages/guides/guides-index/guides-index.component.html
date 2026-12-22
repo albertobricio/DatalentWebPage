@@ -7,6 +7,25 @@
     [breadcrumbItems]="breadcrumbItems"
   />
 
+  <!-- Cada guía a dos columnas: dibujo a la izquierda y texto a la derecha. -->
+  <app-section background="secondary">
+    <div class="container featured">
+      @for (guide of guides; track guide.id) {
+        <a class="content-card featured__card" [routerLink]="guide.path">
+          <span class="content-card__frame featured__frame">
+            <img class="content-card__image" [src]="guide.image" alt="" width="800" height="450" />
+          </span>
+          <span class="content-card__body featured__body">
+            <span class="kicker">Guía · {{ guide.topic }} · {{ guide.minutes }} min</span>
+            <span class="content-card__title">{{ guide.title }}&nbsp;<span class="content-card__arrow" aria-hidden="true">›</span></span>
+            <span class="content-card__date">Texto comprobado en el BOE el {{ guide.reviewedLabel }}</span>
+            <span class="content-card__summary">{{ guide.summary }}</span>
+          </span>
+        </a>
+      }
+    </div>
+  </app-section>
+
   <app-section background="secondary">
     <div class="container">
       <p class="guides__limits">{{ page.limits }}</p>

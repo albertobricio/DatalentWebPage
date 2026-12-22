@@ -10,7 +10,6 @@
   <div
     class="hero"
     [class.hero--with-visual]="visual()"
-    [class.hero--wide-visual]="visual() === 'compass'"
   >
     <div class="hero__content">
       @if (breadcrumbItems(); as items) {
@@ -29,7 +28,7 @@
           </app-button>
         }
         @if (secondaryLink(); as link) {
-          <a class="hero__link" [class.hero__link--pill]="visual() === 'compass'" [routerLink]="link.path">
+          <a class="hero__link" [routerLink]="link.path">
             {{ link.label }} <span aria-hidden="true">→</span>
           </a>
         }
@@ -39,9 +38,7 @@
       }
     </div>
 
-    @if (visual() === 'compass') {
-      <app-hero-compass class="hero__deliverables" />
-    } @else if (visual() === 'team') {
+    @if (visual() === 'team') {
       <app-team-illustration class="hero__visual hero__visual--team" />
     }
   </div>

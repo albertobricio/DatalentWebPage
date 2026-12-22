@@ -2,17 +2,13 @@
 
 :host {
   display: contents;
-
-  @include respond-to('wide') {
-    display: none;
-  }
 }
 
 .mobile-menu__backdrop {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background-color: rgba(2, 32, 67, 0.4);
+  background-color: rgba(5, 28, 44, 0.55);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--motion-fade) var(--motion-easing);
@@ -26,15 +22,15 @@
 .mobile-menu {
   position: fixed;
   top: 0;
-  right: 0;
+  left: 0;
   bottom: 0;
   z-index: 61;
-  width: min(20rem, 85vw);
+  width: min(22rem, 88vw);
   overflow-y: auto;
   // El botón de cerrar cae donde estaba el de abrir.
   padding: 0.875rem var(--space-lg) calc(var(--space-xl) + env(safe-area-inset-bottom, 0px));
   background-color: var(--color-paper);
-  transform: translateX(100%);
+  transform: translateX(-100%);
   transition: transform var(--motion-default) var(--motion-easing);
 }
 
@@ -63,8 +59,8 @@
 
 .mobile-menu__top {
   display: flex;
-  justify-content: flex-end;
-  margin-right: calc(-1 * var(--space-sm));
+  justify-content: flex-start;
+  margin-left: calc(-1 * var(--space-sm));
   margin-bottom: var(--space-sm);
 }
 
@@ -84,10 +80,21 @@
   }
 }
 
+.mobile-menu__heading {
+  margin: var(--space-md) 0 0;
+  padding-top: var(--space-md);
+  border-top: var(--border-width) solid var(--color-border);
+  font-size: var(--font-size-h3);
+}
+
 .mobile-menu__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
+  padding-left: var(--space-md);
+}
+
+.mobile-menu__last {
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: var(--border-width) solid var(--color-border);
 }
 
 .mobile-menu__link {
@@ -109,11 +116,7 @@
   font-weight: var(--font-weight-semibold);
 }
 
-.mobile-menu__ctas {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  margin-top: var(--space-md);
-  padding-top: var(--space-lg);
-  border-top: var(--border-width) solid var(--color-border);
+.mobile-menu__link--review {
+  color: var(--color-signal);
+  font-weight: var(--font-weight-semibold);
 }

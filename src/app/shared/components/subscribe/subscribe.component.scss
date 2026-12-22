@@ -1,0 +1,79 @@
+@use 'tokens' as *;
+
+:host {
+  display: block;
+  max-width: 34rem;
+}
+
+.subscribe__label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-semibold);
+}
+
+.subscribe__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.subscribe__input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: 3rem;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width) solid var(--color-control);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+}
+
+.subscribe__btn {
+  min-height: 3rem;
+  padding: 0 var(--space-xl);
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--btn-primary-bg, var(--color-signal));
+  color: var(--btn-primary-color, var(--color-paper));
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--btn-primary-bg-hover, var(--color-signal-dark));
+  }
+}
+
+// Campo trampa para bots: fuera de la vista y del tabulador.
+.subscribe__trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.subscribe__error {
+  margin: var(--space-xs) 0 0;
+  color: var(--subscribe-error, var(--color-error));
+  font-size: var(--font-size-body-sm);
+}
+
+.subscribe__note {
+  margin: var(--space-xs) 0 0;
+  color: var(--subscribe-muted, var(--color-slate));
+  font-size: var(--font-size-body-sm);
+
+  a {
+    color: var(--subscribe-link, var(--color-signal));
+  }
+}
+
+.subscribe__done {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}

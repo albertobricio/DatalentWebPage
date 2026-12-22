@@ -410,3 +410,96 @@
     transform: translateY(1.25rem);
   }
 }
+
+// Tarjeta de contenido (22 dic. 2026): dibujo arriba, tipo en mayúsculas,
+// titular con flecha, fecha en cursiva y resumen. Se usa en Inicio y Guías.
+.kicker {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-slate);
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.content-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-ink);
+    text-decoration: none;
+
+    .content-card__title {
+      color: var(--color-signal);
+    }
+
+    .content-card__arrow {
+      transform: translateX(var(--motion-shift));
+    }
+
+    .content-card__image {
+      transform: scale(1.03);
+    }
+  }
+}
+
+.content-card__frame {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-sky);
+}
+
+.content-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--motion-slow) var(--motion-easing);
+}
+
+.content-card__body {
+  display: block;
+  padding: var(--space-lg);
+}
+
+.content-card__body .kicker {
+  display: block;
+}
+
+.content-card__title {
+  display: block;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-card);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-h2);
+  line-height: 1.18;
+  transition: color var(--motion-fast) var(--motion-easing);
+}
+
+.content-card__arrow {
+  display: inline-block;
+  color: var(--color-signal);
+  transition: transform var(--motion-fast) var(--motion-easing);
+}
+
+.content-card__date {
+  display: block;
+  margin-top: var(--space-md);
+  color: var(--color-slate);
+  font-size: var(--font-size-body-sm);
+  font-style: italic;
+}
+
+.content-card__summary {
+  display: block;
+  margin-top: var(--space-sm);
+  color: var(--color-slate);
+}

@@ -140,7 +140,7 @@ export const PRIVACY_POLICY: LegalPage = {
   seoTitle: 'Política de privacidad | Datalent Solutions',
   seoDescription:
     'Qué datos personales trata Datalent Solutions a través de su web, para qué, con qué base legal, durante cuánto tiempo y cómo ejercer tus derechos del RGPD.',
-  updated: '21 de diciembre de 2026',
+  updated: '22 de diciembre de 2026',
   sections: [
     {
       heading: 'Quién trata tus datos',
@@ -148,11 +148,12 @@ export const PRIVACY_POLICY: LegalPage = {
     },
     {
       heading: 'Qué datos tratamos',
-      paragraphs: ['Solo los que nos das en el formulario de contacto:'],
+      paragraphs: ['Solo los que nos das en el formulario de contacto o al apuntarte a las guías:'],
       list: [
         'Nombre y correo electrónico.',
         'El nombre de tu empresa, si decides darlo.',
         'El mensaje que escribas y el servicio por el que preguntas, si llegas desde su página.',
+        'Solo tu correo electrónico, si te apuntas para recibir las guías.',
       ],
       after: [
         'Te pedimos que no incluyas datos de otras personas, como candidaturas o trabajadores de tu empresa.',
@@ -171,6 +172,11 @@ export const PRIVACY_POLICY: LegalPage = {
             'Mientras dure la conversación y, si no llegamos a trabajar juntos, un año desde el último mensaje',
           ],
           [
+            'Avisarte por correo de guías nuevas, si te apuntas',
+            'Tu consentimiento, art. 6.1.a, y art. 21 de la LSSI',
+            'Hasta que te des de baja',
+          ],
+          [
             'Prestar el servicio si lo contratas',
             'Ejecución del contrato, art. 6.1.b',
             'Mientras dure el servicio y, después, durante los plazos que fijen las leyes fiscales y mercantiles',
@@ -182,7 +188,7 @@ export const PRIVACY_POLICY: LegalPage = {
           ],
         ],
       },
-      after: ['No enviamos comunicaciones comerciales ni tomamos decisiones automatizadas sobre ti con estos datos.'],
+      after: ['Solo te escribimos sobre guías nuevas si te has apuntado, y puedes darte de baja cuando quieras respondiendo a cualquiera de esos correos. No tomamos decisiones automatizadas sobre ti con tus datos.'],
     },
     {
       heading: 'Quién más los recibe',
@@ -193,7 +199,7 @@ export const PRIVACY_POLICY: LegalPage = {
       // policies.google.com/privacy/frameworks; GitHub en su General Privacy
       // Statement (27 abr. 2026). Gema confirma que estos son sus proveedores.
       list: [
-        'EmailJS Pte. Ltd., que envía por correo el formulario cuando pulsas «Enviar y hablar». Sus servidores están en Estados Unidos y la transferencia se ampara en las cláusulas contractuales tipo de la Comisión Europea.',
+        'EmailJS Pte. Ltd., que envía por correo el formulario cuando pulsas «Enviar y hablar», y tu correo cuando te apuntas a las guías. Sus servidores están en Estados Unidos y la transferencia se ampara en las cláusulas contractuales tipo de la Comisión Europea.',
         'Google, que presta el servicio de correo electrónico de Datalent Solutions (Google Workspace). Google LLC está adherida al Marco de Privacidad de Datos UE-EE. UU. y Google usa además las cláusulas contractuales tipo de la Comisión Europea.',
         'GitHub, Inc. (Estados Unidos), que aloja la web y registra las direcciones IP de las visitas. GitHub está adherida al Marco de Privacidad de Datos UE-EE. UU. y usa además las cláusulas contractuales tipo de la Comisión Europea.',
         'Las administraciones públicas y juzgados, solo cuando una ley nos obligue.',
@@ -233,22 +239,28 @@ export const COOKIE_POLICY: LegalPage = {
   path: '/cookies',
   eyebrow: 'Legal',
   title: 'Política de cookies',
-  intro: 'Esta web no usa cookies. Solo guarda datos técnicos en tu navegador cuando usas el formulario, la lista de la guía de ofertas o la brújula de Inicio.',
+  intro: 'Esta web no usa cookies. Solo guarda en tu navegador datos técnicos, como tu respuesta a la ventana de cookies o las casillas que marcas en una guía.',
   seoTitle: 'Política de cookies | Datalent Solutions',
   seoDescription:
     'Esta web no usa cookies de análisis ni de publicidad ni contenido de terceros. Solo guarda datos técnicos si usas algunas funciones. Aquí tienes el detalle.',
-  updated: '19 de diciembre de 2026',
+  updated: '22 de diciembre de 2026',
   sections: [
     {
       heading: 'Qué guarda esta web en tu navegador',
       paragraphs: [
         'Ninguna cookie. Tampoco hay herramientas de análisis, publicidad, botones de redes sociales ni vídeos o tipografías de otras webs: todo se sirve desde datalentsolutions.com.',
-        'Solo hay tres datos técnicos. Cada uno se guarda cuando usas la función a la que sirve, y ninguno sale de tu navegador:',
+        'Solo hay cuatro datos técnicos. Cada uno se guarda cuando usas la función a la que sirve, y ninguno sale de tu navegador:',
       ],
       table: {
         caption: 'Almacenamiento que usa esta web',
         head: ['Nombre', 'Quién lo pone', 'Para qué', 'Cuánto dura'],
         rows: [
+          [
+            'datalentPreferenciasCookies (almacenamiento de sesión)',
+            'Esta web',
+            'Recordar lo que eliges en la ventana de cookies, para no volver a preguntarte',
+            'Se borra al cerrar la pestaña',
+          ],
           [
             'datalentLastContactAt (almacenamiento de sesión)',
             'Esta web',
@@ -270,14 +282,15 @@ export const COOKIE_POLICY: LegalPage = {
         ],
       },
       after: [
-        'Estos datos son necesarios para lo que tú pides (enviar tu mensaje y conservar lo que has marcado), así que no requieren tu consentimiento (art. 22.2 de la LSSI). Por eso esta web no muestra un aviso de cookies.',
+        'Estos datos son necesarios para lo que tú pides (enviar tu mensaje y conservar lo que has marcado o elegido), así que no requieren tu consentimiento (art. 22.2 de la LSSI).',
+        'La ventana de cookies te deja elegir si aceptarías cookies opcionales. Hoy no hay ninguna, así que tu respuesta no cambia nada de lo que hace la web. Puedes cambiarla en «Preferencias de cookies», al pie de cada página.',
         'Hasta el 15 de diciembre de 2026 la web guardaba también tu respuesta al antiguo aviso de cookies. Ese dato se borra solo la próxima vez que entres.',
       ],
     },
     {
       heading: 'Servicios de otras empresas',
       paragraphs: [
-        'Al pulsar «Enviar y hablar», tu navegador manda el mensaje a EmailJS para que nos llegue por correo. EmailJS no guarda nada en tu navegador. Más detalle en la política de privacidad.',
+        'Al pulsar «Enviar y hablar» o apuntarte a las guías, tu navegador manda el mensaje a EmailJS para que nos llegue por correo. EmailJS no guarda nada en tu navegador. Más detalle en la política de privacidad.',
         'Los enlaces a LinkedIn, InfoJobs y el BOE te llevan a esas webs, que tienen sus propias políticas de cookies.',
       ],
     },
@@ -296,7 +309,45 @@ export const COOKIE_POLICY: LegalPage = {
   ],
 };
 
-export const LEGAL_PAGES: readonly LegalPage[] = [LEGAL_NOTICE, PRIVACY_POLICY, COOKIE_POLICY];
+/**
+ * Declaración de accesibilidad (22 dic. 2026). Cuenta lo comprobado y lo que
+ * no: no afirma conformidad, porque nadie ha hecho una auditoría externa.
+ */
+export const ACCESSIBILITY: LegalPage = {
+  path: '/accesibilidad',
+  eyebrow: 'Legal',
+  title: 'Accesibilidad',
+  intro: 'Qué hacemos para que cualquier persona pueda usar esta web, qué falta por comprobar y cómo avisarnos de un problema.',
+  seoTitle: 'Accesibilidad de la web | Datalent Solutions',
+  seoDescription:
+    'Qué medidas de accesibilidad tiene la web de Datalent Solutions, qué falta por comprobar y cómo avisarnos si algo no te deja usarla con normalidad.',
+  updated: '22 de diciembre de 2026',
+  sections: [
+    {
+      heading: 'Qué tenemos en cuenta',
+      paragraphs: ['Al diseñar la web usamos como referencia las pautas WCAG 2.2, nivel AA:'],
+      list: [
+        'Se puede recorrer con el teclado, con el foco siempre a la vista y un enlace para saltar al contenido.',
+        'El texto tiene contraste suficiente con su fondo y respeta el tamaño de letra que elijas.',
+        'Los botones, los campos y los menús llevan un nombre que los lectores de pantalla pueden leer.',
+        'Si pides menos movimiento en tu dispositivo, la web quita las animaciones.',
+      ],
+    },
+    {
+      heading: 'Qué falta por comprobar',
+      list: [
+        'La web no ha pasado una auditoría externa de accesibilidad, así que no declaramos que cumpla las pautas por completo.',
+        'No hemos comprobado las listas en PDF con un lector de pantalla. Su contenido está también en la página de cada guía.',
+      ],
+    },
+    {
+      heading: 'Si algo no te funciona',
+      paragraphs: [`Escríbenos a ${OWNER.email} y cuéntanos en qué página y qué ha pasado. Te enviaremos la información de otra forma.`],
+    },
+  ],
+};
+
+export const LEGAL_PAGES: readonly LegalPage[] = [LEGAL_NOTICE, PRIVACY_POLICY, COOKIE_POLICY, ACCESSIBILITY];
 
 /**
  * Una página legal se publica solo cuando no le falta ningún dato. Hasta
@@ -325,5 +376,5 @@ export const FOOTER_LEGAL_LINKS: readonly LegalLink[] = [
   ...(isLegalPageReady(LEGAL_NOTICE) ? [{ label: 'Aviso legal', path: LEGAL_NOTICE.path }] : []),
   PRIVACY_LINK,
   ...(isLegalPageReady(COOKIE_POLICY) ? [{ label: 'Política de cookies', path: COOKIE_POLICY.path }] : []),
-  { label: 'Cómo tratamos los datos', path: '/confianza' },
+  { label: 'Accesibilidad', path: ACCESSIBILITY.path },
 ];

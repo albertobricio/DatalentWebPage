@@ -159,9 +159,14 @@ const server = await serve();
 const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] });
 let failures = 0;
 
-for (const route of [...ROUTES, NOT_FOUND.route]) {
+// Cuatro páginas a la vez: cada una espera 2,5 s y en fila tardaba más de un minuto.
+const queue = [...ROUTES, NOT_FOUND.route];
+async function renderNext() {
+  const route = queue.shift();
+  if (route === undefined) return;
   const page = await browser.newPage();
   try {
+    await page.evaluateOnNewDocument(() => sessionStorage.setItem('datalentPreferenciasCookies', 'ninguna'));
     await page.goto(`http://localhost:${PORT}${route}`, {
       waitUntil: 'networkidle0',
       timeout: 30000,
@@ -181,24 +186,10 @@ for (const route of [...ROUTES, NOT_FOUND.route]) {
     // and a couple of seconds per route is free in a build step.
     await new Promise((r) => setTimeout(r, 2500));
 
-    // El aviso de cookies no se guarda en el HTML estático. El prerender
-    // corre sin ninguna decisión almacenada, así que Angular lo pinta, y antes
-    // quedaba horneado en las 12 páginas: quien ya había aceptado o rechazado
-    // lo veía aparecer en cada carga y desaparecer un segundo después, cuando
-    // Angular arrancaba y leía su decisión. Ahora el HTML sale sin aviso y
-    // Angular lo añade solo a quien aún no ha decidido. Se limpia también la
-    // variable de altura que AppComponent deja en <html>.
-    await page.evaluate(async () => {
-      document.querySelector('.cookie-banner')?.remove();
-      // Dos fotogramas: el ResizeObserver de AppComponent se dispara en el
-      // siguiente al quitar el elemento, y hay que limpiar después de él.
-      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-      const root = document.documentElement;
-      root.style.removeProperty('--cookie-banner-height');
-      if (!root.getAttribute('style')) root.removeAttribute('style');
-    });
-    if (/class="cookie-banner"|--cookie-banner-height/.test(await page.content())) {
-      throw new Error('el aviso de cookies se ha colado en el HTML estático');
+    // La ventana de cookies no puede quedar en el HTML estático: la vería
+    // parpadear quien ya ha elegido. Por eso se guarda antes una respuesta.
+    if (await page.$('dialog[open]')) {
+      throw new Error('la ventana de cookies se ha colado en el HTML estático');
     }
 
     const html = await page.content();
@@ -246,7 +237,10 @@ for (const route of [...ROUTES, NOT_FOUND.route]) {
   } finally {
     await page.close();
   }
+  await renderNext();
 }
+
+await Promise.all(Array.from({ length: 4 }, renderNext));
 
 await browser.close();
 server.close();

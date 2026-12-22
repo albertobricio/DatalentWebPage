@@ -1,0 +1,38 @@
+@if (state() === 'ok') {
+  <p class="subscribe__done" role="status">Apuntado. Te escribiremos cuando publiquemos una guía nueva.</p>
+} @else {
+  <form class="subscribe" novalidate (submit)="submit($event, address, trap)">
+    <label class="subscribe__label" [for]="'suscripcion-' + place()">Tu correo electrónico</label>
+    <div class="subscribe__row">
+      <input
+        #address
+        type="email"
+        class="subscribe__input"
+        [id]="'suscripcion-' + place()"
+        autocomplete="email"
+        required
+        [attr.maxlength]="maxLength"
+        [attr.aria-invalid]="state() === 'invalid'"
+        [attr.aria-describedby]="'suscripcion-aviso-' + place() + ' suscripcion-nota-' + place()"
+      />
+      <button type="submit" class="subscribe__btn" [disabled]="state() === 'sending'">
+        {{ state() === 'sending' ? 'Enviando…' : 'Continuar' }}
+      </button>
+    </div>
+    <div class="subscribe__trap" aria-hidden="true">
+      <label [for]="'suscripcion-ref-' + place()">No rellenes este campo</label>
+      <input #trap [id]="'suscripcion-ref-' + place()" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <p class="subscribe__error" [id]="'suscripcion-aviso-' + place()" role="alert">
+      @switch (state()) {
+        @case ('invalid') { Escribe un correo válido, por ejemplo nombre&#64;empresa.es. }
+        @case ('cooldown') { Acabas de enviarnos un mensaje. Prueba de nuevo en un minuto. }
+        @case ('error') { No hemos podido apuntarte. Vuelve a intentarlo en unos minutos. }
+      }
+    </p>
+    <p class="subscribe__note" [id]="'suscripcion-nota-' + place()">
+      Al continuar aceptas que usemos tu correo para avisarte de guías nuevas. Puedes darte de baja
+      cuando quieras. <a [routerLink]="privacy.path">Política de privacidad</a>
+    </p>
+  </form>
+}

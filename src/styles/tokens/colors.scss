@@ -20,35 +20,29 @@
 // anotados en cada token.
 
 :root {
-  // Rediseño del 18 dic. 2026 (propuesta de Inicio aprobada por Gema):
-  // fondo blanco, bandas en azul hielo, azul intenso como acento y azul
-  // marino profundo para el texto. Los nombres de los tokens se mantienen
-  // para no tocar cada componente; cambian los valores.
-  // Contrastes medidos el 18 dic. 2026; van anotados en cada token.
+  // 22 dic. 2026 (encargo de Gema): marino, blanco y negro con un solo acento
+  // azul. Fondo de página blanco; el marino queda para la cabecera de Inicio,
+  // los cierres y el pie. El logotipo conserva sus propios colores.
+  // Contrastes medidos el 22 dic. 2026.
   --color-paper: #ffffff;
-  --color-paper-alt: #f4f7fa; // azul hielo. Separa bandas sin bordes
-  --color-sky: #ebf3fa; // círculos de iconos y fondos suaves de tarjeta
-  --color-border: #d5dee8; // 1.36:1. Hairline decorativo, no identifica ningún control
-  --color-mist: #c9d6e6; // 11.04:1 sobre ink. Texto atenuado en oscuro
-  --color-slate: #394a5f; // 9.07:1 sobre paper, 8.43:1 sobre paper-alt. Texto pequeño y de apoyo
-  --color-control: #6b7d92; // borde de campos y casillas: 4.19:1 sobre paper (WCAG 1.4.11)
-  --color-border-dark: #1b3a5f; // 1.41:1 sobre ink
-  --color-ink: #022043; // azul marino. 16.28:1 sobre paper
+  --color-paper-alt: #f4f7fa; // tarjetas y campos sobre blanco
+  --color-sky: #ebf0ff; // fondo suave del acento
+  --color-border: #d3dae0; // filete decorativo, no identifica ningún control
+  --color-mist: #c4ced8; // 10.89:1 sobre ink. Texto atenuado en oscuro
+  --color-slate: #42525e; // 8.08:1 sobre paper. Texto pequeño y de apoyo
+  --color-control: #667885; // borde de campos y casillas
+  --color-border-dark: #1d3a4e;
+  --color-ink: #051c2c; // marino. 17.37:1 con blanco
 
-  // Acento: azul intenso.
-  --color-signal: #0057ae; // 7.06:1 sobre paper, 6.57:1 sobre paper-alt
-  --color-signal-dark: #00468c; // 9.31:1. Hover
-  // Sobre ink: enlaces, focos y detalles en secciones oscuras.
-  --color-signal-on-dark: #8cc0f5; // 8.51:1 sobre ink
-  --color-signal-on-dark-hover: #c4defa; // 11.76:1 sobre ink
+  // Acento: azul eléctrico.
+  --color-signal: #2251ff; // 5.69:1 sobre paper, 5.29:1 sobre paper-alt
+  --color-signal-dark: #1a3fd0; // 7.88:1. Hover
+  // Sobre ink el azul base se queda en 3.05:1, así que ahí se usa este tono.
+  --color-signal-on-dark: #9db5ff; // 8.67:1 sobre ink
+  --color-signal-on-dark-hover: #c9d1ff; // 11.62:1 sobre ink
 
-  // Borde de un CONTROL sobre fondo oscuro: 4.35:1 sobre ink (WCAG 1.4.11).
-  --color-control-border-dark: #6f86a3;
-
-  // Toque cálido, solo para etiquetas pequeñas de acento.
-  --color-amber: #f38b00; // punto decorativo, nunca texto
-  --color-amber-ink: #8a4500; // 6.53:1 sobre amber-bg
-  --color-amber-bg: #fff3e0;
+  // Borde de un CONTROL sobre fondo oscuro: 4.57:1 sobre ink (WCAG 1.4.11).
+  --color-control-border-dark: #6f8696;
 
   // Semánticos de estado.
   --color-success: #1e7a4c; // 5.33:1 sobre paper
@@ -58,7 +52,7 @@
   // Alias semánticos — los componentes consumen estos, nunca la paleta base,
   // para que una futura revisión solo toque este archivo.
   --surface-primary: var(--color-paper);
-  --surface-secondary: var(--color-paper-alt);
+  --surface-secondary: var(--color-paper);
   --surface-inverse: var(--color-ink);
 
   --text-primary: var(--color-ink);
@@ -77,8 +71,8 @@
 
 @media (prefers-contrast: more) {
   :root {
-    --color-slate: #022043;
-    --color-control: #022043;
+    --color-slate: #051c2c;
+    --color-control: #051c2c;
     --color-border: #4a5b70;
     --color-mist: #ffffff;
   }

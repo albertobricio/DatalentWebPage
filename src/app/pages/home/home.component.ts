@@ -1,43 +1,46 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { HeroComponent } from '../../shared/components/hero/hero.component';
+import { REVIEW_LABEL } from '../../layout/nav-items';
+import { ButtonComponent } from '../../shared/components/button/button.component';
+import { HeroCompassComponent } from '../../shared/components/hero-compass/hero-compass.component';
 import { SectionComponent } from '../../shared/components/section/section.component';
-import {
-  AUDIENCES,
-  SERVICES,
-  SERVICES_TOGETHER,
-  ServiceId,
-  servicePath,
-} from '../../shared/content/services';
-import { GUIDES_PAGE } from '../../shared/content/guides';
-import { PROOF } from '../../shared/content/pending';
+import { ServiceSymbolComponent } from '../../shared/components/service-symbol/service-symbol.component';
+import { SubscribeComponent } from '../../shared/components/subscribe/subscribe.component';
+import { DOWNLOADABLE_GUIDES } from '../../shared/content/guides';
+import { HOME_TILES } from '../../shared/content/home';
+import { FOUNDER_PROFILE, PROOF } from '../../shared/content/pending';
+import { SERVICES, ServiceId, servicePath } from '../../shared/content/services';
 import { SeoService } from '../../shared/seo.service';
 import { environment } from '../../../environments/environment';
 
 /**
- * Portada. Rediseño aprobado por Gema el 18 dic. 2026 (prototipo en
- * docs/prototipos/inicio): cabecera con dos entregables de ejemplo, selector
- * por perfil, tres tarjetas de servicio, recorrido de tres pasos y un
- * cierre en azul marino. Sin Aura. La presentación de la fundadora se quitó
- * a petición de Gema (18 dic. 2026): está en Sobre Gema.
- *
- * Los textos salen de shared/content: no se escriben aquí, salvo las
- * etiquetas de área de las tarjetas.
+ * Portada (encargo de Gema del 22 dic. 2026): cabecera marino con la frase de
+ * la fundadora y un mosaico, suscripción, los tres servicios con la brújula,
+ * guías y la fundadora. Sin Aura. El selector «con o sin departamento» y el
+ * recorrido en tres pasos están en /servicios.
  */
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, HeroComponent, SectionComponent],
+  imports: [
+    RouterLink,
+    ButtonComponent,
+    HeroCompassComponent,
+    SectionComponent,
+    ServiceSymbolComponent,
+    SubscribeComponent,
+  ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
+  protected readonly tiles = HOME_TILES;
   protected readonly services = SERVICES;
   protected readonly servicePath = servicePath;
-  protected readonly audiences = AUDIENCES;
-  protected readonly guides = GUIDES_PAGE;
-  protected readonly together = SERVICES_TOGETHER;
+  protected readonly guides = DOWNLOADABLE_GUIDES;
+  protected readonly founder = FOUNDER_PROFILE;
+  protected readonly reviewLabel = REVIEW_LABEL;
   protected readonly proof = PROOF;
   protected readonly showPending = environment.showPending;
 
@@ -46,27 +49,6 @@ export class HomeComponent {
     praxis: 'Formación',
     norma: 'Datos y ley',
   };
-  protected readonly serviceName: Record<string, string> = Object.fromEntries(
-    SERVICES.map((s) => [s.id, s.name]),
-  );
-
-  protected readonly audience = signal(0);
-  protected readonly step = signal(0);
-
-  protected selectAudience(index: number, focus = false): void {
-    this.audience.set(index);
-    if (focus) {
-      document.getElementById(`perfil-tab-${index}`)?.focus();
-    }
-  }
-
-  protected onTabKey(event: KeyboardEvent): void {
-    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-    event.preventDefault();
-    const n = this.audiences.items.length;
-    const next = (this.audience() + (event.key === 'ArrowRight' ? 1 : n - 1)) % n;
-    this.selectAudience(next, true);
-  }
 
   constructor() {
     // Debe coincidir con el <title> y la descripción estáticos de src/index.html.
