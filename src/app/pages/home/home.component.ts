@@ -5,7 +5,6 @@ import { ButtonComponent } from '../../shared/components/button/button.component
 import { HeroCompassComponent } from '../../shared/components/hero-compass/hero-compass.component';
 import { SectionComponent } from '../../shared/components/section/section.component';
 import { ServiceSymbolComponent } from '../../shared/components/service-symbol/service-symbol.component';
-import { SubscribeComponent } from '../../shared/components/subscribe/subscribe.component';
 import { DOWNLOADABLE_GUIDES } from '../../shared/content/guides';
 import { HOME_TILES } from '../../shared/content/home';
 import { FOUNDER_PROFILE, PROOF } from '../../shared/content/pending';
@@ -14,9 +13,9 @@ import { SeoService } from '../../shared/seo.service';
 import { environment } from '../../../environments/environment';
 
 /**
- * Portada (encargo de Gema del 22 dic. 2026): cabecera marino con la frase de
- * la fundadora y un mosaico, suscripción, los tres servicios con la brújula,
- * guías y la fundadora. Sin Aura. El selector «con o sin departamento» y el
+ * Portada (encargo de Gema del 22 dic. 2026): cabecera marino con lo que
+ * hace Datalent y un mosaico, los tres servicios con la brújula, guías y la
+ * fundadora con su frase. La suscripción está solo en el pie. Sin Aura. El selector «con o sin departamento» y el
  * recorrido en tres pasos están en /servicios.
  */
 @Component({
@@ -28,7 +27,6 @@ import { environment } from '../../../environments/environment';
     HeroCompassComponent,
     SectionComponent,
     ServiceSymbolComponent,
-    SubscribeComponent,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',

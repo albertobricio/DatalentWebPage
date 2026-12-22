@@ -107,18 +107,7 @@ h2 {
   }
 }
 
-.join {
-  display: grid;
-  gap: var(--space-lg);
-
-  @include respond-to('desktop') {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: var(--space-2xl);
-  }
-}
-
-.join__text {
+.lede {
   margin: 0;
   color: var(--color-slate);
   font-size: var(--font-size-body-lg);
@@ -200,6 +189,14 @@ h2 {
   aspect-ratio: 1;
   border-radius: var(--radius-md);
   object-fit: cover;
+}
+
+.person__quote {
+  max-width: 28ch;
+  margin: 0 0 var(--space-md);
+  font-size: var(--font-size-h3-desktop);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.35;
 }
 
 .person__actions {

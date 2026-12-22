@@ -21,7 +21,7 @@ const EMAIL = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SubscribeComponent {
-  /** Distingue los id: en Inicio hay uno en la página y otro en el pie. */
+  /** Distingue los id si alguna página lleva otro además del pie. */
   readonly place = input.required<'inicio' | 'pie'>();
 
   private readonly email = inject(EmailService);
