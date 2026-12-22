@@ -1,7 +1,8 @@
 @use 'tokens' as *;
 
 .footer {
-  padding-block: var(--space-2xl);
+  // Abajo, el hueco de la barra del móvil (mobile-bar.component).
+  padding-block: var(--space-xl) calc(5rem + env(safe-area-inset-bottom, 0px));
   background-color: var(--color-ink);
   color: var(--text-inverse);
   // See .section--inverse: the navy accent is unusable as a focus ring on ink.
@@ -10,18 +11,25 @@
   --subscribe-link: var(--color-signal-on-dark);
   --subscribe-error: #ffb4ab; // 9.9:1 sobre ink
 
+  @include respond-to('tablet') {
+    padding-block: var(--space-2xl);
+  }
+
   @include respond-to('desktop') {
     padding-block: var(--space-3xl);
   }
 }
 
 .footer__grid {
-  // Dos columnas desde el móvil, con la presentación ocupando la fila entera.
-  // En una sola columna el pie medía 1,35 pantallas en un móvil de 375px
-  // (auditoría de uso del 15 dic. 2026).
+  // En el móvil los grupos van plegados: con todos los enlaces a la vista el
+  // pie medía una pantalla y media en cada página (22 dic. 2026).
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-xl) var(--space-lg);
+  grid-template-columns: minmax(0, 1fr);
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl) var(--space-lg);
+  }
 
   .footer__about {
     grid-column: 1 / -1;
@@ -70,7 +78,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  padding-block: var(--space-xs);
+  min-height: 2.75rem;
   color: var(--text-inverse);
   font-size: var(--font-size-body-sm);
   text-decoration: underline;
@@ -120,8 +128,11 @@
 }
 
 .footer__subscribe {
-  margin-top: var(--space-2xl);
+  margin-top: var(--space-xl);
 
+  @include respond-to('tablet') {
+    margin-top: var(--space-2xl);
+  }
 }
 
 .footer__subscribe-title {
@@ -135,8 +146,12 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-sm) var(--space-xl);
-  margin-top: var(--space-2xl);
+  margin-top: var(--space-xl);
   padding-top: var(--space-lg);
+
+  @include respond-to('tablet') {
+    margin-top: var(--space-2xl);
+  }
   border-top: var(--border-width) solid var(--color-border-dark);
   color: var(--text-muted-on-dark);
   font-size: var(--font-size-body-sm);
@@ -173,4 +188,78 @@
 // Variante clara: el extremo azul marino del degradado baja de 2:1 sobre ink.
 .footer__logo-mark {
   height: 1.5rem;
+}
+
+.footer__toggle {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .footer__about {
+    margin-bottom: var(--space-md);
+  }
+
+  .footer__column {
+    border-top: var(--border-width) solid var(--color-border-dark);
+  }
+
+  .footer__heading {
+    margin: 0;
+  }
+
+  .footer__heading-text,
+  .footer__heading--contact {
+    display: none;
+  }
+
+  .footer__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--text-inverse);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-semibold);
+    text-align: left;
+    cursor: pointer;
+
+    svg {
+      transition: transform var(--motion-fast) var(--motion-easing);
+    }
+
+    &[aria-expanded='true'] svg {
+      transform: rotate(180deg);
+    }
+  }
+
+  .footer__list {
+    gap: 0;
+
+    a {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-size: var(--font-size-body);
+    }
+  }
+
+  .footer__list--group {
+    display: none;
+    padding: 0 0 var(--space-sm) var(--space-md);
+  }
+
+  .footer__list--open {
+    display: flex;
+  }
+
+  .footer__legal a,
+  .footer__legal button {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
 }

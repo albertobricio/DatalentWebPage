@@ -6,7 +6,6 @@
 
 details {
   border-bottom: var(--border-width) solid var(--color-border);
-  padding: var(--space-md) 0;
   transition: background-color var(--motion-default) var(--motion-easing);
 }
 
@@ -19,7 +18,7 @@ details[open] {
   background-color: var(--color-paper-alt);
   border-left: 3px solid var(--color-signal);
   border-radius: var(--radius-sm);
-  padding: var(--space-lg) var(--space-md);
+  padding: var(--space-sm) var(--space-md) var(--space-lg);
 }
 
 summary {
@@ -30,7 +29,8 @@ summary {
   font-size: var(--font-size-body-lg);
   color: var(--color-ink);
   position: relative;
-  padding-right: var(--space-xl);
+  // El relleno va aquí y no en <details>: así toda la franja se puede pulsar.
+  padding: var(--space-md) var(--space-xl) var(--space-md) 0;
   transition: color var(--motion-fast) var(--motion-easing);
 
   &:hover {
@@ -50,6 +50,7 @@ summary::-webkit-details-marker {
 summary::after {
   content: '+';
   position: absolute;
+  top: var(--space-md);
   right: 0;
   font-size: var(--font-size-h3);
   color: var(--color-signal);

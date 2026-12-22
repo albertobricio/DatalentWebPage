@@ -6,10 +6,14 @@ h2 {
 
 // Cabecera marino.
 .lead {
-  padding-block: var(--space-2xl);
+  padding-block: var(--space-xl);
   background-color: var(--color-ink);
   color: var(--color-paper);
   --focus-ring-color: var(--color-signal-on-dark);
+
+  @include respond-to('tablet') {
+    padding-block: var(--space-2xl);
+  }
 
   @include respond-to('desktop') {
     padding-block: var(--space-3xl) var(--space-2xl);
@@ -39,13 +43,19 @@ h2 {
 .lead__down {
   display: grid;
   place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  margin-block: var(--space-xl);
+  width: 3rem;
+  height: 3rem;
+  margin-block: var(--space-lg);
   border: 2px solid var(--color-paper);
   border-radius: var(--radius-pill);
   color: var(--color-paper);
   transition: background-color var(--motion-fast) var(--motion-easing);
+
+  @include respond-to('tablet') {
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-block: var(--space-xl);
+  }
 
   svg {
     transform: rotate(90deg);
@@ -111,6 +121,37 @@ h2 {
     .content-card__body {
       flex: 1 1 50%;
       aspect-ratio: auto;
+    }
+  }
+}
+
+// En el móvil, todas menos la primera van en fila: dibujo pequeño y texto.
+// Con el dibujo grande, las seis tarjetas de Inicio pasaban de dos pantallas.
+@media (max-width: 599px) {
+  .bento__item:not(:first-child) .content-card,
+  .guides-grid__card {
+    flex-direction: row;
+
+    .content-card__frame {
+      flex: 0 0 6.5rem;
+      align-self: flex-start;
+      aspect-ratio: 4 / 3;
+      margin: var(--space-md) 0 var(--space-md) var(--space-md);
+      border-radius: var(--radius-sm);
+    }
+
+    .content-card__body {
+      flex: 1;
+      min-width: 0;
+      padding: var(--space-md);
+    }
+
+    .content-card__title {
+      font-size: 1.1875rem;
+    }
+
+    .content-card__date {
+      margin-top: var(--space-sm);
     }
   }
 }

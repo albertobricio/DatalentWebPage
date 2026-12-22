@@ -28,7 +28,11 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-xs);
-  min-height: 4.5rem;
+  min-height: 3.75rem;
+
+  @include respond-to('tablet') {
+    min-height: 4.5rem;
+  }
 }
 
 .header__start,
@@ -72,7 +76,8 @@
   flex-shrink: 0;
   align-items: center;
   gap: var(--space-sm);
-  font-size: 0.9375rem; // cabe junto a tres botones a 360 px
+  min-height: 2.75rem;
+  font-size: 1.0625rem;
   font-weight: var(--font-weight-bold);
   color: var(--color-ink);
   text-decoration: none;
@@ -98,7 +103,7 @@
 }
 
 .header__aura {
-  display: inline-flex;
+  display: none;
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
@@ -120,19 +125,12 @@
   }
 
   @include respond-to('tablet') {
+    display: inline-flex;
     padding-inline: var(--space-md);
   }
 
   @include respond-to('wide') {
     display: none;
-  }
-}
-
-.header__aura-label {
-  display: none;
-
-  @include respond-to('tablet') {
-    display: inline;
   }
 }
 

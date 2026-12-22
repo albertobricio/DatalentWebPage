@@ -147,7 +147,7 @@
 }
 
 .compass__answer {
-  min-height: 6rem;
+  min-height: 5rem;
   margin-top: var(--space-lg);
 }
 
@@ -205,4 +205,30 @@
 
 .finder__text .kicker {
   display: block;
+}
+
+// En el móvil el símbolo va junto al nombre y el resumen usa todo el ancho.
+@media (max-width: 599px) {
+  .finder__card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 var(--space-md);
+  }
+
+  .finder__text {
+    display: contents;
+  }
+
+  .finder__symbol {
+    grid-row: span 2;
+  }
+
+  .finder__text .kicker {
+    align-self: end;
+    margin-bottom: 0;
+  }
+
+  .finder__text .content-card__summary {
+    grid-column: 1 / -1;
+  }
 }

@@ -36,6 +36,10 @@
 }
 
 .subscribe__btn {
+  @media (max-width: 599px) {
+    flex: 1 1 100%;
+  }
+
   min-height: 3rem;
   padding: 0 var(--space-xl);
   border: none;
