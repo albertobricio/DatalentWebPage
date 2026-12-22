@@ -11,6 +11,7 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { AuraStateService } from '../../shared/aura/aura-state.service';
 import { LogoComponent } from '../../shared/components/logo/logo.component';
 import { SearchComponent } from '../search/search.component';
 import { CONTACT_LINK, NAV_GROUPS, REVIEW_LABEL } from '../nav-items';
@@ -33,6 +34,7 @@ export class HeaderComponent {
   protected readonly groups = NAV_GROUPS;
   protected readonly contact = CONTACT_LINK;
   protected readonly reviewLabel = REVIEW_LABEL;
+  protected readonly auraOpen = inject(AuraStateService).open;
   protected readonly mobileMenuOpen = signal(false);
   /** Id del desplegable abierto. */
   protected readonly openGroup = signal<string | null>(null);

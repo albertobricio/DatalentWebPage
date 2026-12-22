@@ -8,8 +8,7 @@ import {
 } from '@angular/core';
 import { ViewportScroller, isPlatformBrowser } from '@angular/common';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { filter, map } from 'rxjs';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { filter } from 'rxjs';
 import { HeaderComponent } from './layout/header/header.component';
 import { FooterComponent } from './layout/footer/footer.component';
 import { AuraComponent } from './shared/aura/aura.component';
@@ -25,23 +24,6 @@ import { CookieDialogComponent } from './shared/components/cookie-dialog/cookie-
 })
 export class AppComponent {
   private readonly main = viewChild<ElementRef<HTMLElement>>('main');
-  private readonly router = inject(Router);
-
-  /**
-   * Aura sale en todas las páginas menos en Contacto, que ya es el
-   * formulario, y en Inicio, que desde el rediseño del 18 dic. 2026 cierra
-   * con el contacto directo con Gema.
-   */
-  protected readonly showAura = toSignal(
-    this.router.events.pipe(
-      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
-      map((event) => {
-        const path = event.urlAfterRedirects.split(/[?#]/)[0];
-        return path !== '/' && path !== '' && !path.startsWith('/contacto');
-      }),
-    ),
-    { initialValue: true },
-  );
 
   constructor() {
     // El scroll a anclas del router (/servicios#radar) ignora scroll-margin-top

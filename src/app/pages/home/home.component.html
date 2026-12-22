@@ -2,14 +2,30 @@
   <!-- Cabecera marino: qué hace Datalent y cuatro entradas. -->
   <header class="lead">
     <div class="container">
-      <h1 class="lead__title">Selección, formación y datos de RR.&nbsp;HH. para pymes</h1>
-      <p class="lead__intro">
-        Nexum para seleccionar, Praxis para formar y Norma para ordenar los datos, la IA y el
-        cumplimiento en RR.&nbsp;HH.
-      </p>
-      <a class="lead__down" routerLink="/" fragment="empezar" aria-label="Bajar al contenido">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <div class="lead__top">
+        <div>
+          <h1 class="lead__title">Selección, formación y datos de RR.&nbsp;HH. para pymes</h1>
+          <p class="lead__intro">
+            Nexum para seleccionar, Praxis para formar y Norma para ordenar los datos, la IA y el
+            cumplimiento en RR.&nbsp;HH.
+          </p>
+          <a class="lead__down" routerLink="/" fragment="empezar" aria-label="Bajar al contenido">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <!-- La fundadora, a la vista desde el principio (Gema, 22 dic. 2026). -->
+        <section class="person" aria-labelledby="fundadora">
+          <img class="person__photo" [src]="founder.photo" [alt]="founder.photoAlt" width="480" height="480" />
+          <div>
+            <p class="kicker">La fundadora</p>
+            <h2 id="fundadora" class="person__name">{{ founder.name }}</h2>
+            <blockquote class="person__quote">«{{ founder.quote }}»</blockquote>
+            <p class="person__text">Te atiendo personalmente desde Tarancón (Cuenca) a pymes de toda España.</p>
+            <a class="text-link person__link" routerLink="/sobre-gema">Conoce a Gema <span aria-hidden="true">›</span></a>
+          </div>
+        </section>
+      </div>
 
       <h2 id="empezar" class="visually-hidden">Por dónde empezar</h2>
       <ul class="bento" role="list">
@@ -35,28 +51,8 @@
   <app-section background="secondary">
     <div class="container">
       <h2>Cómo ayudamos</h2>
-      <p class="section-intro">Tres servicios que puedes contratar por separado, con o sin departamento de RR.&nbsp;HH.</p>
-      <ul class="help" role="list">
-        @for (service of services; track service.id) {
-          <li>
-            <a class="content-card help__card symbol-trigger" [routerLink]="servicePath(service.id)">
-              <span class="content-card__body">
-                <app-service-symbol class="help__symbol" [service]="service.id" />
-                <span class="kicker">{{ areas[service.id] }}</span>
-                <span class="content-card__title">{{ service.name }}&nbsp;<span class="content-card__arrow" aria-hidden="true">›</span></span>
-                <span class="content-card__summary">{{ service.summary }}</span>
-              </span>
-            </a>
-          </li>
-        }
-      </ul>
-      <div class="help__compass">
-        <div>
-          <h3 class="help__question">¿No sabes por cuál empezar?</h3>
-          <p class="lede">Elige lo que te preocupa y la brújula te lleva al servicio que toca.</p>
-        </div>
-        <app-hero-compass />
-      </div>
+      <p class="section-intro">Tres servicios que puedes contratar por separado, con o sin departamento de RR.&nbsp;HH. Si no sabes por cuál empezar, elige lo que te preocupa.</p>
+      <app-hero-compass />
     </div>
   </app-section>
 
@@ -115,22 +111,13 @@
     </app-section>
   }
 
-  <!-- La fundadora -->
-  <app-section background="secondary">
-    <div class="container person">
-      <img class="person__photo" [src]="founder.photo" [alt]="founder.photoAlt" width="480" height="480" />
-      <div>
-        <p class="kicker">La fundadora</p>
-        <h2>{{ founder.name }}</h2>
-        <blockquote class="person__quote">«{{ founder.quote }}»</blockquote>
-        <p class="lede">
-          Te atiendo personalmente desde Tarancón (Cuenca) a pymes de toda España. La primera
-          conversación dura 30 minutos.
-        </p>
-        <div class="person__actions">
-          <app-button variant="primary" routerLink="/contacto" [queryParams]="{ motivo: 'diagnostico' }">{{ reviewLabel }}</app-button>
-          <a class="text-link person__link" routerLink="/sobre-gema">Conoce a Gema <span aria-hidden="true">›</span></a>
-        </div>
+  <!-- El mismo cierre que el resto de páginas. -->
+  <app-section background="inverse">
+    <div class="container cta-banner">
+      <h2>{{ closing.title }}</h2>
+      <p>{{ closing.text }}</p>
+      <div class="cta-banner__actions">
+        <app-button variant="primary" routerLink="/contacto" [queryParams]="{ motivo: 'diagnostico' }">{{ reviewLabel }}</app-button>
       </div>
     </div>
   </app-section>

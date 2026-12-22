@@ -50,6 +50,12 @@
 
     <div class="header__end">
       <a class="header__review" routerLink="/contacto" [queryParams]="{ motivo: 'diagnostico' }">{{ reviewLabel }}</a>
+      <!-- Aura, por debajo de 1280 px. Desde ahí flota en el margen (aura.component). -->
+      <button type="button" class="header__aura" aria-haspopup="dialog" [attr.aria-expanded]="auraOpen()" (click)="auraOpen.set(true)">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 4h16v12h-8l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2" fill="currentColor"/></svg>
+        <span class="header__aura-label">¿Te ayudo?</span>
+        <span class="visually-hidden">Abre Aura, el asistente automático de la web</span>
+      </button>
       <app-search />
     </div>
   </div>

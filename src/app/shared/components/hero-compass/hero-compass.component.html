@@ -1,46 +1,81 @@
-<div class="compass">
-  <p class="compass__question" id="brujula-pregunta">¿Qué te preocupa hoy?</p>
+<div class="finder">
+  <div class="compass">
+    <p class="compass__question" id="brujula-pregunta">¿Qué te preocupa hoy?</p>
 
-  <div class="compass__dial" role="group" aria-labelledby="brujula-pregunta">
-    <svg class="compass__svg" viewBox="14 14 172 172" aria-hidden="true" focusable="false">
-      <circle cx="100" cy="100" r="84" class="c-face" />
-      <circle cx="100" cy="100" r="76" class="c-ring" />
-      @for (t of [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]; track t) {
-        <line x1="100" y1="24" x2="100" [attr.y2]="t % 90 === 0 ? 34 : 30" class="c-tick" [attr.transform]="'rotate(' + t + ' 100 100)'" />
+    <div class="compass__options" role="group" aria-labelledby="brujula-pregunta">
+      @for (p of points; track p.id) {
+        <button
+          type="button"
+          class="compass__point compass__point--{{ p.id }}"
+          [class.compass__point--on]="selected() === p.id"
+          [attr.aria-pressed]="selected() === p.id"
+          (click)="choose(p.id)"
+        >
+          {{ p.label }}
+        </button>
       }
-      <text x="100" y="50" text-anchor="middle" class="c-north">criterio</text>
-      <g class="c-needle" [style.transform]="'rotate(' + angle() + 'deg)'">
-        <path d="M100 58 L109 100 L100 138 L91 100 Z" class="c-needle-back" />
-        <path d="M100 58 L109 100 L91 100 Z" class="c-needle-front" />
-      </g>
-      <circle cx="100" cy="100" r="6" class="c-pin" />
-    </svg>
+    </div>
 
-    @for (p of points; track p.id) {
-      <button
-        type="button"
-        class="compass__point compass__point--{{ p.id }}"
-        [class.compass__point--on]="selected() === p.id"
-        [attr.aria-pressed]="selected() === p.id"
-        (click)="choose(p.id)"
-      >
-        <span class="compass__point-label">{{ p.label }}</span>
-        <span class="compass__point-name">{{ p.name }}</span>
-      </button>
-    }
-  </div>
+    <!--
+      Tres zonas, una por servicio, con el símbolo de su tarjeta. Pulsar una
+      zona hace lo mismo que su botón, así que la esfera es solo visual para el
+      teclado y el lector de pantalla.
+    -->
+    <div class="compass__dial" aria-hidden="true">
+      <svg class="compass__svg" viewBox="0 0 200 200" focusable="false">
+        <circle cx="100" cy="100" r="98" class="c-case" />
+        @for (t of ticks; track t) {
+          <line x1="100" y1="7" x2="100" [attr.y2]="t % 30 === 0 ? 16 : 12" class="c-tick" [class.c-tick--main]="t % 30 === 0" [attr.transform]="'rotate(' + t + ' 100 100)'" />
+        }
+        @for (p of points; track p.id) {
+          <path
+            d="M100 100 L35.34 56.38 A78 78 0 0 1 164.66 56.38 Z"
+            class="c-zone c-zone--{{ p.id }}"
+            [class.c-zone--on]="selected() === p.id"
+            [attr.transform]="'rotate(' + p.angle + ' 100 100)'"
+            (click)="choose(p.id)"
+          />
+        }
+        <g class="c-needle" [style.transform]="'rotate(' + angle() + 'deg)'">
+          <path d="M100 66 L107 100 L100 126 L93 100 Z" class="c-needle-back" />
+          <path d="M100 66 L107 100 L93 100 Z" class="c-needle-front" />
+        </g>
+        <circle cx="100" cy="100" r="8" class="c-pin" />
+        <circle cx="100" cy="100" r="3" class="c-pin-dot" />
+      </svg>
+      @for (p of points; track p.id) {
+        <app-service-symbol class="compass__symbol compass__symbol--{{ p.id }}" [class.compass__symbol--on]="selected() === p.id" [service]="p.id" tone="dark" />
+      }
+    </div>
 
-  <div class="compass__answer" aria-live="polite">
-    @if (service(); as s) {
-      <div class="compass__card fade-in">
+    <div class="compass__answer" aria-live="polite">
+      @if (service(); as s) {
         <p class="compass__situation">«{{ s.situation }}»</p>
-        <p class="compass__summary">{{ s.summary }}</p>
         <a class="compass__link" [routerLink]="servicePath(s.id)">
-          Ver {{ s.name }} <span aria-hidden="true">→</span>
+          Empieza por {{ s.name }} <span aria-hidden="true">›</span>
         </a>
-      </div>
-    } @else {
-      <p class="compass__hint">Elige una opción y la brújula te dice por dónde empezar.</p>
-    }
+      } @else {
+        <p class="compass__hint">Elige una opción y la brújula señala tu servicio.</p>
+      }
+    </div>
   </div>
+
+  <ul class="finder__services" role="list">
+    @for (p of points; track p.id) {
+      <li>
+        <a
+          class="content-card finder__card symbol-trigger"
+          [class.finder__card--on]="selected() === p.id"
+          [routerLink]="servicePath(p.id)"
+        >
+          <app-service-symbol class="finder__symbol" [service]="p.id" />
+          <span class="finder__text">
+            <span class="kicker">{{ p.area }}</span>
+            <span class="content-card__title">{{ p.name }}&nbsp;<span class="content-card__arrow" aria-hidden="true">›</span></span>
+            <span class="content-card__summary">{{ p.summary }}</span>
+          </span>
+        </a>
+      </li>
+    }
+  </ul>
 </div>

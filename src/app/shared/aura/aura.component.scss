@@ -1,99 +1,43 @@
 @use 'tokens' as *;
 
-:host {
-  display: block;
-  background-color: var(--color-ink); // la franja se lee como parte del pie
-}
-
 // ---------------------------------------------------------------- lanzador
 
-// Por defecto, franja propia entre el contenido y el pie: no tapa nada.
-// Desde 100rem (1600 px) caben el botón y su equis en el margen libre a la
-// derecha del contenedor de 1200 px, y solo ahí flota.
-.aura__barra {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--space-xs);
-  max-width: var(--container-max-width);
-  margin-inline: auto;
-  padding: var(--space-md);
-
-  @include respond-to('desktop') {
-    padding-inline: var(--space-xl);
-  }
-
-  @media (min-width: 100rem) {
-    position: fixed;
-    right: var(--space-md);
-    bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
-    z-index: 40; // por debajo de la cabecera y del menú
-    flex-direction: column-reverse;
-    align-items: flex-end;
-    margin: 0;
-    padding: 0;
-  }
-}
-
-.aura__barra--oculta {
-  visibility: hidden;
-}
-
-.aura__ocultar {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: none;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-paper-alt);
-  color: var(--color-ink);
-  cursor: pointer;
-
-  &:hover {
-    background-color: var(--color-sky);
-  }
-}
-
+// Contenido de 1120 px: desde 1280 quedan 72 px libres a cada lado y el botón
+// mide 60, así que no tapa texto ni botones.
 .aura__lanzador {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  min-height: 2.75rem;
-  padding: var(--space-sm) var(--space-md);
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-label);
-  font-weight: var(--font-weight-label);
-  color: var(--text-inverse);
-  background-color: var(--color-ink);
-  border: var(--border-width) solid var(--color-control-border-dark);
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: background-color var(--motion-fast) var(--motion-easing);
+  display: none;
+
+  @include respond-to('wide') {
+    position: fixed;
+    right: 0.375rem;
+    bottom: var(--space-lg);
+    z-index: 40; // por debajo de la cabecera y del menú
+    display: grid;
+    justify-items: center;
+    gap: var(--space-xs);
+    width: 3.75rem;
+    padding: var(--space-sm) 0;
+    border: var(--border-width) solid var(--color-paper);
+    border-radius: var(--radius-md);
+    background-color: var(--color-signal);
+    color: var(--color-paper);
+    box-shadow: var(--shadow-float);
+    font-family: var(--font-family-base);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color var(--motion-fast) var(--motion-easing);
+  }
 
   &:hover {
     background-color: var(--color-signal-dark);
-    border-color: var(--color-signal-dark);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--focus-ring-color);
-    outline-offset: 2px;
-  }
-
-  @media (min-width: 100rem) {
-    box-shadow: var(--shadow-float);
   }
 }
 
-// La marca del lanzador es el círculo y el arco del signal mark, no un icono
-// de burbuja de chat: la misma gramática que el logo y el diagrama.
-.aura__lanzador-marca svg {
-  display: block;
-  width: 1.25rem;
-  height: 1.25rem;
-  fill: var(--color-signal-on-dark);
-  stroke: var(--color-signal-on-dark);
+.aura__lanzador--oculto {
+  visibility: hidden;
 }
 
 // ------------------------------------------------------------------- panel
