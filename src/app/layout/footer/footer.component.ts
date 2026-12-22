@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import { LogoComponent } from '../../shared/components/logo/logo.component';
@@ -28,8 +28,14 @@ export class FooterComponent {
   protected readonly groups = NAV_GROUPS;
   protected readonly contact = CONTACT_LINK;
   protected readonly legalLinks = LEGAL_LINKS;
+  /** Grupo desplegado en el móvil; en pantallas mayores se ven todos. */
+  protected readonly openGroup = signal<string | null>(null);
   /** El año en curso: lo pone el navegador de quien visita la web. */
   protected readonly currentYear = new Date().getFullYear();
+
+  protected toggleGroup(id: string): void {
+    this.openGroup.update((open) => (open === id ? null : id));
+  }
 
   protected openCookies(): void {
     this.cookies.openRequests.update((n) => n + 1);

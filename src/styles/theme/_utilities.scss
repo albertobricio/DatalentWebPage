@@ -61,3 +61,15 @@ body:has(.mobile-menu--open) app-aura {
 html:has(dialog[open]) {
   overflow: hidden;
 }
+
+// La barra inferior del móvil deja sitio al teclado mientras se escribe.
+body:has(input:not([type='checkbox']):focus, textarea:focus) app-mobile-bar {
+  display: none;
+}
+
+// Y lo que recibe el foco con el tabulador no queda debajo de ella.
+@media (max-width: 599px) {
+  html {
+    scroll-padding-bottom: 5rem;
+  }
+}

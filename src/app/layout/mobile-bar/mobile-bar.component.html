@@ -1,0 +1,10 @@
+<div class="mobile-bar" role="group" aria-label="Acciones rápidas">
+  @if (showReview()) {
+    <a class="mobile-bar__item mobile-bar__review" routerLink="/contacto" [queryParams]="{ motivo: 'diagnostico' }">{{ reviewLabel }}</a>
+  }
+  <button type="button" class="mobile-bar__item mobile-bar__aura" aria-haspopup="dialog" [attr.aria-expanded]="auraOpen()" (click)="auraOpen.set(true)">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 4h16v12h-8l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2" fill="currentColor"/></svg>
+    ¿Te ayudo?
+    <span class="visually-hidden">Abre Aura, el asistente automático de la web</span>
+  </button>
+</div>

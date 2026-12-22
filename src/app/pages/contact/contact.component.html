@@ -70,6 +70,8 @@
               formControlName="nombre"
               required
               autocomplete="name"
+              autocapitalize="words"
+              enterkeyhint="next"
               [attr.maxlength]="limits.nombre"
               [attr.aria-invalid]="form.controls.nombre.invalid && form.controls.nombre.touched"
               [attr.aria-describedby]="
@@ -92,6 +94,7 @@
               formControlName="email"
               required
               autocomplete="email"
+              enterkeyhint="next"
               [attr.maxlength]="limits.email"
               [attr.aria-invalid]="form.controls.email.invalid && form.controls.email.touched"
               [attr.aria-describedby]="
@@ -112,6 +115,7 @@
               type="text"
               formControlName="empresa"
               autocomplete="organization"
+              enterkeyhint="next"
               [attr.maxlength]="limits.empresa"
             />
           </div>

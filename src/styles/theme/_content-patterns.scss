@@ -101,6 +101,17 @@
   }
 }
 
+// En pantallas táctiles, cada enlace suelto ofrece 44 px al dedo.
+@media (pointer: coarse), (max-width: 599px) {
+  .text-link,
+  .cta-banner__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    min-height: 2.75rem;
+  }
+}
+
 .cta-banner__actions {
   display: flex;
   flex-wrap: wrap;

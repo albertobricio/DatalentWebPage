@@ -73,6 +73,9 @@ h2 {
 // Enlace secundario: gris como el texto de apoyo, pero subrayado para que se
 // vea que es un enlace.
 .hub__contact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--color-slate);
   font-size: var(--font-size-label);
   text-decoration: underline;

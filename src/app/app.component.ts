@@ -11,13 +11,14 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { HeaderComponent } from './layout/header/header.component';
 import { FooterComponent } from './layout/footer/footer.component';
+import { MobileBarComponent } from './layout/mobile-bar/mobile-bar.component';
 import { AuraComponent } from './shared/aura/aura.component';
 import { CookieDialogComponent } from './shared/components/cookie-dialog/cookie-dialog.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, AuraComponent, CookieDialogComponent],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, AuraComponent, MobileBarComponent, CookieDialogComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

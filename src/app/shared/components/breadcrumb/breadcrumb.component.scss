@@ -20,6 +20,13 @@
   // WCAG 2.5.8.
   display: inline-block;
   padding-block: var(--space-xs);
+
+  // 44 px al dedo sin separar la ruta del título.
+  @media (pointer: coarse), (max-width: 599px) {
+    margin-block: -0.5rem;
+    padding-block: 0.75rem;
+  }
+
   color: var(--color-slate);
   text-decoration: underline;
 

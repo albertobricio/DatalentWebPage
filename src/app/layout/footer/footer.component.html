@@ -48,8 +48,21 @@
 
       @for (group of groups; track group.id) {
         <div class="footer__column">
-          <h2 class="footer__heading">{{ group.label }}</h2>
-          <ul class="footer__list">
+          <h2 class="footer__heading">
+            <span class="footer__heading-text">{{ group.label }}</span>
+            <!-- En el móvil cada grupo se despliega. -->
+            <button
+              type="button"
+              class="footer__toggle"
+              [attr.aria-expanded]="openGroup() === group.id"
+              [attr.aria-controls]="'pie-' + group.id"
+              (click)="toggleGroup(group.id)"
+            >
+              {{ group.label }}
+              <svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </h2>
+          <ul class="footer__list footer__list--group" [id]="'pie-' + group.id" [class.footer__list--open]="openGroup() === group.id">
             @for (item of group.items; track item.path) {
               <li><a [routerLink]="item.path">{{ item.label }}</a></li>
             }
@@ -58,7 +71,7 @@
       }
 
       <div class="footer__column">
-        <h2 class="footer__heading">Contacto</h2>
+        <h2 class="footer__heading footer__heading--contact">Contacto</h2>
         <ul class="footer__list">
           <li><a [routerLink]="contact.path">Escríbenos y pide tu revisión</a></li>
         </ul>
