@@ -4,89 +4,66 @@
   display: block;
 }
 
-.compass {
-  max-width: 26rem;
-  margin-inline: auto;
-  padding: var(--space-lg);
-  border-radius: var(--radius-md);
-  background-color: var(--color-paper-alt);
-}
-
-.compass__question {
-  margin: 0 0 var(--space-sm);
-  text-align: center;
-  font-size: var(--font-size-body-lg);
-  font-weight: var(--font-weight-bold);
-}
-
-.compass__dial {
+// Un solo panel: la brújula y, al lado, los tres servicios a los que apunta.
+.finder {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-areas:
-    'nexum praxis'
-    'esfera esfera'
-    'norma norma';
-  gap: var(--space-md) var(--space-sm);
-  justify-items: center;
+  gap: var(--space-xl);
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--card-bg, var(--color-paper-alt));
+
+  @include respond-to('tablet') {
+    padding: var(--space-lg);
+  }
+
+  @include respond-to('desktop') {
+    grid-template-columns: 22rem minmax(0, 1fr);
+    gap: var(--space-2xl);
+    padding: var(--space-xl);
+  }
 }
 
-.compass__svg {
-  grid-area: esfera;
-  width: min(100%, 13rem);
-  aspect-ratio: 1;
-}
-
-.compass__point--nexum { grid-area: nexum; }
-.compass__point--praxis { grid-area: praxis; }
-.compass__point--norma { grid-area: norma; }
-
-.c-face { fill: var(--color-paper); }
-.c-ring { fill: none; stroke: var(--color-sky); stroke-width: 8; }
-.c-tick { stroke: var(--color-border); stroke-width: 2; stroke-linecap: round; }
-.c-north { fill: var(--color-signal); font-size: 10px; font-weight: 700; font-family: var(--font-family-base); }
-.c-needle-back { fill: var(--color-border); }
-.c-needle-front { fill: var(--color-signal); }
-.c-pin { fill: var(--color-ink); }
-
-.c-needle {
-  transform-origin: 100px 100px;
-  transform-box: view-box;
-  transition: transform var(--motion-slow) var(--motion-easing);
-}
-
-.compass__point {
+.compass {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: min(100%, 10rem);
+  justify-content: center;
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
+
+.compass__question {
+  font-size: var(--font-size-h3-desktop);
+  font-weight: var(--font-weight-bold);
+}
+
+.compass__options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-block: var(--space-md) var(--space-lg);
+}
+
+.compass__point {
   min-height: 2.75rem;
   padding: var(--space-xs) var(--space-md);
-  justify-content: center;
   border: var(--border-width) solid var(--color-control);
   border-radius: var(--radius-pill);
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-family-base);
-  line-height: 1.2;
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
-  transition:
-    transform var(--motion-fast) var(--motion-easing),
-    background-color var(--motion-fast) var(--motion-easing);
+  transition: background-color var(--motion-fast) var(--motion-easing);
 
   &:hover {
     background-color: var(--color-sky);
   }
-}
-
-.compass__point-label {
-  font-size: var(--font-size-body-sm);
-  font-weight: var(--font-weight-bold);
-}
-
-.compass__point-name {
-  font-size: var(--font-size-body-sm);
-  color: var(--color-signal);
-  font-weight: var(--font-weight-semibold);
 }
 
 .compass__point--on,
@@ -94,66 +71,125 @@
   border-color: var(--color-signal);
   background-color: var(--color-signal);
   color: var(--color-paper);
+}
 
-  .compass__point-name {
-    color: var(--color-sky);
+.compass__dial {
+  position: relative;
+  width: min(100%, 17rem);
+  aspect-ratio: 1;
+}
+
+.compass__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.compass__symbol {
+  position: absolute;
+  width: 2.75rem;
+  height: 2.75rem;
+  transform: translate(-50%, -50%);
+  pointer-events: none; // el clic llega a la zona que hay debajo
+}
+
+// En blanco sobre el azul de la zona elegida: el degradado no se distinguía.
+.compass__symbol--on {
+  filter: brightness(0) invert(1);
+}
+
+// Centro de cada zona, en el mismo rumbo que los ángulos del componente.
+.compass__symbol--nexum { top: 36%; left: 25.5%; }
+.compass__symbol--praxis { top: 36%; left: 74.5%; }
+.compass__symbol--norma { top: 78%; left: 50%; }
+
+.c-case { fill: var(--color-ink); }
+.c-tick { stroke: var(--color-slate); stroke-width: 1; stroke-linecap: round; }
+.c-tick--main { stroke: var(--color-mist); stroke-width: 2; }
+.c-needle-back { fill: var(--color-mist); opacity: 0.45; }
+.c-needle-front { fill: var(--color-paper); }
+.c-pin { fill: var(--color-paper); }
+.c-pin-dot { fill: var(--color-ink); }
+
+.c-zone {
+  fill: color-mix(in srgb, var(--color-paper) 9%, var(--color-ink));
+  cursor: pointer;
+  transition: fill var(--motion-default) var(--motion-easing);
+
+  &:hover {
+    fill: color-mix(in srgb, var(--color-paper) 18%, var(--color-ink));
   }
+}
+
+.c-zone--on,
+.c-zone--on:hover {
+  fill: var(--color-signal);
+}
+
+.c-needle {
+  pointer-events: none;
+  transform-origin: 100px 100px;
+  transform-box: view-box;
+  transition: transform var(--motion-slow) var(--motion-easing);
 }
 
 .compass__answer {
-  min-height: 9.5rem;
+  min-height: 6rem;
   margin-top: var(--space-lg);
 }
 
-.compass__card {
-  padding: var(--space-lg);
-  border-radius: var(--radius-md);
-  background-color: var(--color-paper);
-
-  p {
-    margin: 0;
-  }
-}
-
 .compass__situation {
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   line-height: 1.35;
-}
-
-.compass__summary {
-  margin-top: var(--space-xs) !important;
-  color: var(--text-muted-on-light);
-  font-size: var(--font-size-body-sm);
+  text-wrap: balance;
 }
 
 .compass__link {
   display: inline-flex;
   gap: var(--space-xs);
-  min-height: 2.75rem;
   align-items: center;
-  margin-top: var(--space-xs);
+  min-height: 2.75rem;
   color: var(--color-signal);
-  font-weight: var(--font-weight-bold);
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
+  font-weight: var(--font-weight-semibold);
 }
 
 .compass__hint {
-  margin: 0;
-  text-align: center;
-  color: var(--text-muted-on-light);
+  color: var(--color-slate);
 }
 
-.fade-in {
-  animation: fade var(--motion-fade) var(--motion-easing) both;
+.finder__services {
+  display: grid;
+  gap: var(--space-md);
 }
 
-@keyframes fade {
-  from {
-    opacity: 0;
-    transform: translateY(var(--motion-shift));
+.finder__card {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  transition: box-shadow var(--motion-fast) var(--motion-easing);
+
+  @include respond-to('tablet') {
+    padding: var(--space-lg);
+    gap: var(--space-lg);
   }
+}
+
+.finder__card--on {
+  box-shadow: inset 0 0 0 2px var(--color-signal);
+}
+
+.finder__symbol {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+
+  @include respond-to('tablet') {
+    width: 4rem;
+    height: 4rem;
+  }
+}
+
+.finder__text .kicker {
+  display: block;
 }

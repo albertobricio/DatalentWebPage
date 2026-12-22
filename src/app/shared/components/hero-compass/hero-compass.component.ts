@@ -1,41 +1,53 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SERVICES, ServiceId, servicePath } from '../../content/services';
+import { ServiceSymbolComponent } from '../service-symbol/service-symbol.component';
 import { SAVED_COMPASS, readSaved, writeSaved } from '../../saved-state';
 
 /**
- * Cabecera de Inicio (idea elegida por Gema el 18 dic. 2026): una brújula
- * que orienta. Arriba marca «criterio»; al elegir una preocupación, la aguja
- * gira hacia el servicio que toca y debajo aparece su frase y el enlace.
+ * «Cómo ayudamos» en Inicio: la brújula (idea elegida por Gema el 18 dic.
+ * 2026) y los tres servicios en un solo panel desde el 22 dic. 2026. Al elegir
+ * una preocupación, la aguja gira hacia la zona del servicio que toca, que se
+ * ilumina, su tarjeta se marca y debajo aparece el enlace.
  *
  * Botones de verdad (teclado y lector de pantalla). Con
- * prefers-reduced-motion la aguja cambia sin girar.
- *
- * Los botones van fuera de la esfera, así que no tapan ningún texto a ningún
- * ancho. La elección se guarda en el navegador (shared/saved-state.ts).
+ * prefers-reduced-motion la aguja cambia sin girar. La elección se guarda en
+ * el navegador (shared/saved-state.ts).
  */
 @Component({
   selector: 'app-hero-compass',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, ServiceSymbolComponent],
   templateUrl: './hero-compass.component.html',
   styleUrl: './hero-compass.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeroCompassComponent {
   /** Rumbo de cada servicio, en grados desde el norte y en sentido horario. */
-  private readonly angles: Record<ServiceId, number> = { nexum: -50, praxis: 50, norma: 180 };
+  private readonly angles: Record<ServiceId, number> = { nexum: -60, praxis: 60, norma: 180 };
   private readonly labels: Record<ServiceId, string> = {
     nexum: 'Contratar',
     praxis: 'Formar',
     norma: 'Cumplir la ley',
   };
 
+  private readonly areas: Record<ServiceId, string> = {
+    nexum: 'Selección',
+    praxis: 'Formación',
+    norma: 'Datos y ley',
+  };
+
   protected readonly points = SERVICES.map((s) => ({
     id: s.id,
     name: s.name,
+    summary: s.summary,
+    area: this.areas[s.id],
+    angle: this.angles[s.id],
     label: this.labels[s.id],
   }));
+
+  /** Marcas de la esfera, cada 10 grados. */
+  protected readonly ticks = Array.from({ length: 36 }, (_, i) => i * 10);
 
   protected readonly selected = signal<ServiceId | null>(this.restore());
   /** Giro acumulado: la aguja va siempre por el camino más corto. */

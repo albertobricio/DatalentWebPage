@@ -2,12 +2,15 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   ElementRef,
   HostListener,
+  inject,
   signal,
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AuraStateService } from './aura-state.service';
 import {
   AURA_FLOW,
   AURA_INICIO,
@@ -16,12 +19,6 @@ import {
   AuraOption,
   AuraStep,
 } from './aura-flow';
-
-/**
- * Fuera del componente para que, al cambiar de página, siga oculto. No se
- * guarda en el navegador: al recargar vuelve a salir.
- */
-const ocultaEnEstaVisita = signal(false);
 
 interface Turno {
   readonly quien: 'aura' | 'tu';
@@ -61,36 +58,30 @@ interface Turno {
 })
 export class AuraComponent {
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
-  private readonly lanzador = viewChild<ElementRef<HTMLButtonElement>>('lanzador');
   private readonly hilo = viewChild<ElementRef<HTMLElement>>('hilo');
 
-  protected readonly abierto = signal(false);
-  protected readonly oculta = ocultaEnEstaVisita.asReadonly();
+  protected readonly abierto = inject(AuraStateService).open;
   protected readonly paso = signal<AuraStep>(this.buscar(AURA_INICIO));
-  protected readonly turnos = signal<readonly Turno[]>([]);
+  protected readonly turnos = signal<readonly Turno[]>([
+    { quien: 'aura', lineas: this.buscar(AURA_INICIO).says },
+  ]);
   /** Solo tiene sentido volver a empezar cuando ya se ha elegido algo. */
   protected readonly hayConversacion = computed(() => this.turnos().length > 1);
 
-  protected abrir(): void {
-    if (this.turnos().length === 0) {
-      const inicio = this.buscar(AURA_INICIO);
-      this.paso.set(inicio);
-      this.turnos.set([{ quien: 'aura', lineas: inicio.says }]);
-    }
-    this.abierto.set(true);
-    // Disparado por un clic, así que estamos en navegador con seguridad.
-    setTimeout(() => this.panel()?.nativeElement.focus(), 0);
+  /** Botón que abrió el panel: al cerrar, el foco vuelve a él. */
+  private origen: HTMLElement | null = null;
+
+  constructor() {
+    effect(() => {
+      if (!this.abierto()) return;
+      this.origen = document.activeElement as HTMLElement | null;
+      setTimeout(() => this.panel()?.nativeElement.focus(), 0);
+    });
   }
 
   protected cerrar(): void {
     this.abierto.set(false);
-    setTimeout(() => this.lanzador()?.nativeElement.focus(), 0);
-  }
-
-  /** Quita el botón. El foco pasa al contenido para no perderse. */
-  protected ocultar(): void {
-    ocultaEnEstaVisita.set(true);
-    document.getElementById('main-content')?.focus({ preventScroll: true });
+    setTimeout(() => this.origen?.focus(), 0);
   }
 
   /** Escape cierra el panel, como cualquier diálogo. */
