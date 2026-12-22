@@ -26,7 +26,6 @@ const RAW: readonly { type: string; title: string; path: string; words: string }
   })),
   { type: 'Página', title: 'Guías descargables', path: '/guias', words: 'listas PDF buenas prácticas' },
   { type: 'Página', title: 'La fundadora', path: '/sobre-gema', words: 'Gema Morales quién psicología' },
-  { type: 'Página', title: 'Confianza', path: '/confianza', words: 'datos IA riesgo revisión humana' },
   { type: 'Página', title: 'Ofertas de empleo', path: '/ofertas', words: 'trabajo vacantes candidatura' },
   { type: 'Página', title: 'Contacto', path: '/contacto', words: 'correo email revisión llamada precio' },
   ...READY_LEGAL_PAGES.map((p) => ({ type: 'Legal', title: p.title, path: p.path, words: p.intro })),

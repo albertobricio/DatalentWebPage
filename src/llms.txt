@@ -29,7 +29,6 @@ Trabaja con empresas sin departamento de RR. HH. y con departamentos de RR. HH. 
 
 - [Sobre Gema](https://datalentsolutions.com/sobre-gema/): formación y experiencia de la fundadora, en qué se apoya y qué no hace Datalent.
 - [Ofertas de empleo](https://datalentsolutions.com/ofertas/): procesos de selección abiertos en empresas clientes, cada uno con sueldo, convenio y criterios de valoración. La inscripción se hace en el portal que indica cada oferta.
-- [Confianza y cumplimiento](https://datalentsolutions.com/confianza/): cómo se tratan los datos en cada proyecto y en la web.
 - [Preguntas frecuentes](https://datalentsolutions.com/faq/)
 - [Contacto](https://datalentsolutions.com/contacto/)
 - [Política de privacidad](https://datalentsolutions.com/politica-de-privacidad/)

@@ -59,7 +59,6 @@ const ROUTES = [
   PAY_GUIDE.path,
   OFFER_GUIDE.path,
   '/sobre-gema',
-  '/confianza',
   '/contacto',
   '/ofertas',
   // Aviso legal, privacidad y cookies: solo las que no tienen datos pendientes.
@@ -77,6 +76,8 @@ const ROUTES = [
   ...SERVICES.map((service) => `/servicios/${service.id}`),
   '/por-que-datalent',
   '/privacidad',
+  // Retirada el 22 dic. 2026.
+  '/confianza',
 ];
 
 // Rutas que el router redirige: sirven el HTML de otra página, con su
@@ -91,6 +92,7 @@ const REDIRIGIDAS = new Map([
   ...SERVICES.map((service) => [`/servicios/${service.id}`, servicePath(service.id)]),
   ['/por-que-datalent', '/sobre-gema'],
   ['/privacidad', '/politica-de-privacidad'],
+  ['/confianza', '/faq'],
 ]);
 
 // Página de error. Se renderiza pidiendo una ruta que no existe, para que el

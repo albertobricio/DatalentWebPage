@@ -41,7 +41,6 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     label: 'Nosotros',
     items: [
       { label: 'La fundadora', path: '/sobre-gema' },
-      { label: 'Confianza', path: '/confianza' },
       { label: 'Preguntas frecuentes', path: '/faq' },
       { label: 'Ofertas de empleo', path: '/ofertas' },
     ],

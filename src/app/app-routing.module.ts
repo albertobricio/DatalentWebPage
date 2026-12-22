@@ -98,11 +98,9 @@ const routes: Routes = [
     loadComponent: () =>
       import('./pages/about-gema/about-gema.component').then((m) => m.AboutGemaComponent),
   },
-  {
-    path: 'confianza',
-    loadComponent: () =>
-      import('./pages/trust/trust.component').then((m) => m.TrustComponent),
-  },
+  // Confianza se retiró el 22 dic. 2026 (decisión de Gema). Las dudas sobre
+  // datos e IA las responde la página de preguntas.
+  { path: 'confianza', pathMatch: 'full', redirectTo: '/faq' },
   // Aviso legal, privacidad y cookies (dic. 2026): una página cada uno, con
   // el texto en shared/content/legal.ts. En producción solo existen las que
   // no tienen datos pendientes; en la vista previa se ven todas.
@@ -139,7 +137,7 @@ const routes: Routes = [
     // cabecera + <main> vacío + pie (el pie subía hasta arriba), y cuando
     // llegaba el chunk de la página el pie volvía a bajar. Medido con
     // Lighthouse en móvil: CLS de 0,93 (el umbral de "bueno" es 0,1) y LCP
-    // de 5,4 s en Contacto, Confianza y las páginas de servicio, frente a
+    // de 5,4 s en Contacto y las páginas de servicio, frente a
     // CLS 0 en Home, que no carga chunk. Ahora el HTML prerenderizado sigue
     // en pantalla hasta que la página completa está lista para sustituirlo.
     RouterModule.forRoot(routes, {

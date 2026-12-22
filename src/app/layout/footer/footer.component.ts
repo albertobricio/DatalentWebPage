@@ -5,7 +5,7 @@ import { LogoComponent } from '../../shared/components/logo/logo.component';
 import { SubscribeComponent } from '../../shared/components/subscribe/subscribe.component';
 import { FOOTER_LEGAL_LINKS, LEGAL_NOTICE, LegalLink, isLegalPageReady } from '../../shared/content/legal';
 import { CookiePreferencesService } from '../../shared/cookie-preferences.service';
-import { CONTACT_LINK, NAV_GROUPS, REVIEW_LABEL } from '../nav-items';
+import { CONTACT_LINK, NAV_GROUPS } from '../nav-items';
 
 /** En la vista previa se recuerda que el aviso legal sigue sin publicar. */
 const LEGAL_LINKS: readonly LegalLink[] =
@@ -27,7 +27,6 @@ export class FooterComponent {
 
   protected readonly groups = NAV_GROUPS;
   protected readonly contact = CONTACT_LINK;
-  protected readonly reviewLabel = REVIEW_LABEL;
   protected readonly legalLinks = LEGAL_LINKS;
   /** El año en curso: lo pone el navegador de quien visita la web. */
   protected readonly currentYear = new Date().getFullYear();

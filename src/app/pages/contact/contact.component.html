@@ -117,6 +117,17 @@
           </div>
 
           <div class="form-field">
+            <label for="empleados">
+              Número de empleados&nbsp;<span class="form-field__optional">(opcional)</span>
+            </label>
+            <select id="empleados" formControlName="empleados">
+              @for (size of companySizes; track size) {
+                <option [value]="size">{{ size || 'Prefiero no indicarlo' }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-field">
             <label for="mensaje">
               ¿Qué te está costando?
               <span class="visually-hidden">(obligatorio)</span>
