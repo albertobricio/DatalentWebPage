@@ -6,6 +6,9 @@
   color: var(--text-inverse);
   // See .section--inverse: the navy accent is unusable as a focus ring on ink.
   --focus-ring-color: var(--color-signal-on-dark);
+  --subscribe-muted: var(--color-mist);
+  --subscribe-link: var(--color-signal-on-dark);
+  --subscribe-error: #ffb4ab; // 9.9:1 sobre ink
 
   @include respond-to('desktop') {
     padding-block: var(--space-3xl);
@@ -25,7 +28,7 @@
   }
 
   @include respond-to('desktop') {
-    grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
 
     .footer__about {
       grid-column: auto;
@@ -116,28 +119,55 @@
   }
 }
 
-// "Configurar cookies" es un botón (abre el aviso, no navega), pero en la
-// columna Legal tiene que leerse igual que los enlaces que lo rodean.
-.footer__inactive {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-xs);
-  font-size: var(--font-size-body-sm);
-  color: var(--text-muted-on-dark);
+.footer__subscribe {
+  margin-top: var(--space-2xl);
+
 }
 
-.footer__soon {
-  font-size: 0.75em;
-  opacity: 0.7;
+.footer__subscribe-title {
+  margin: 0 0 var(--space-md);
+  font-size: var(--font-size-h3-desktop);
 }
 
 .footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-xl);
   margin-top: var(--space-2xl);
   padding-top: var(--space-lg);
   border-top: var(--border-width) solid var(--color-border-dark);
-  font-size: var(--font-size-body-sm);
   color: var(--text-muted-on-dark);
+  font-size: var(--font-size-body-sm);
+
+  p {
+    margin: 0;
+  }
+}
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-lg);
+
+  a,
+  button {
+    display: inline-block;
+    padding: var(--space-sm) 0;
+    border: none;
+    background: none;
+    color: var(--text-inverse);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--line-height-body);
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-signal-on-dark);
+      text-decoration: underline;
+    }
+  }
 }
 
 // Variante clara: el extremo azul marino del degradado baja de 2:1 sobre ink.

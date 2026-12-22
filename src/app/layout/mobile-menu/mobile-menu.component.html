@@ -19,17 +19,21 @@
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </div>
-  <nav aria-label="Móvil">
-    <ul class="mobile-menu__list">
-      @for (item of items(); track item.label) {
-        <li>
-          <a class="mobile-menu__link" [routerLink]="item.path" routerLinkActive="mobile-menu__link--active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: item.path === '/' }" (click)="onLinkClick()">{{ item.label }}</a>
-        </li>
-      }
-    </ul>
+  <nav aria-label="Panel lateral">
+    <a class="mobile-menu__link" routerLink="/" routerLinkActive="mobile-menu__link--active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" (click)="onLinkClick()">Inicio</a>
+    @for (group of groups; track group.id) {
+      <h2 class="mobile-menu__heading" [id]="'panel-' + group.id">{{ group.label }}</h2>
+      <ul class="mobile-menu__list" [attr.aria-labelledby]="'panel-' + group.id">
+        @for (item of group.items; track item.path) {
+          <li>
+            <a class="mobile-menu__link" [routerLink]="item.path" routerLinkActive="mobile-menu__link--active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" (click)="onLinkClick()">{{ item.label }}</a>
+          </li>
+        }
+      </ul>
+    }
+    <div class="mobile-menu__last">
+      <a class="mobile-menu__link" [routerLink]="contact.path" routerLinkActive="mobile-menu__link--active" ariaCurrentWhenActive="page" (click)="onLinkClick()">{{ contact.label }}</a>
+      <a class="mobile-menu__link mobile-menu__link--review" routerLink="/contacto" [queryParams]="{ motivo: 'diagnostico' }" (click)="onLinkClick()">{{ reviewLabel }}</a>
+    </div>
   </nav>
-
-  <div class="mobile-menu__ctas">
-    <app-cta variant="diagnostico" />
-  </div>
 </div>

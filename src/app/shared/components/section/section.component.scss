@@ -20,7 +20,9 @@
 
 .section--secondary {
   background-color: var(--surface-secondary);
-  --card-bg: var(--color-paper);
+  --card-bg: var(--color-paper-alt);
+  // Todas las secciones son blancas (22 dic. 2026): las separa un filete.
+  border-top: var(--border-width) solid var(--color-border);
   color: var(--text-primary);
 }
 

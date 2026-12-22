@@ -34,6 +34,7 @@ export interface DownloadableGuide {
   readonly pdf: string;
   readonly pdfName: string;
   readonly reviewedLabel: string;
+  readonly image: string;
   readonly topic: string;
   /** Minutos de lectura: palabras de la página publicada entre 200. */
   readonly minutes: number;
@@ -94,6 +95,7 @@ export const DOWNLOADABLE_GUIDES: readonly DownloadableGuide[] = [
     pdf: '/assets/guias/lista-oferta-de-empleo.pdf',
     pdfName: 'Lista para revisar una oferta de empleo',
     reviewedLabel: OFFER_GUIDE.reviewedLabel,
+    image: '/assets/ilustraciones/oferta-de-empleo.svg',
     topic: 'Selección',
     minutes: 6,
     lawLabel: PAY_LAW,
@@ -113,6 +115,7 @@ export const DOWNLOADABLE_GUIDES: readonly DownloadableGuide[] = [
     pdf: '/assets/guias/lista-transparencia-retributiva.pdf',
     pdfName: 'Lista de transparencia retributiva',
     reviewedLabel: PAY_GUIDE.reviewedLabel,
+    image: '/assets/ilustraciones/transparencia-retributiva.svg',
     topic: 'Sueldos',
     minutes: 9,
     lawLabel: PAY_LAW,

@@ -1,51 +1,38 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { environment } from '../../../environments/environment';
 import { LogoComponent } from '../../shared/components/logo/logo.component';
-import { SERVICES, servicePath } from '../../shared/content/services';
-import { FOOTER_LEGAL_LINKS } from '../../shared/content/legal';
+import { SubscribeComponent } from '../../shared/components/subscribe/subscribe.component';
+import { FOOTER_LEGAL_LINKS, LEGAL_NOTICE, LegalLink, isLegalPageReady } from '../../shared/content/legal';
+import { CookiePreferencesService } from '../../shared/cookie-preferences.service';
+import { CONTACT_LINK, NAV_GROUPS, REVIEW_LABEL } from '../nav-items';
 
-interface FooterLink {
-  readonly label: string;
-  readonly path?: string;
-  readonly href?: string;
-}
+/** En la vista previa se recuerda que el aviso legal sigue sin publicar. */
+const LEGAL_LINKS: readonly LegalLink[] =
+  environment.showPending && !isLegalPageReady(LEGAL_NOTICE)
+    ? [{ label: 'Aviso legal [PENDIENTE]', path: LEGAL_NOTICE.path }, ...FOOTER_LEGAL_LINKS]
+    : FOOTER_LEGAL_LINKS;
 
-/**
- * Columna "Servicios": los tres, cada uno enlazado a su página
- * (mismo patrón que el menú, nav-items.ts). La forma `path?` opcional y el
- * renderizado "Próximamente" se conservan para entradas aún no construidas.
- */
-const PRACTICES: readonly FooterLink[] = [
-  { label: 'Los tres servicios', path: '/servicios' },
-  ...SERVICES.map((service) => ({
-    label: service.name,
-    path: servicePath(service.id),
-  })),
-];
-
-const COMPANY_LINKS: readonly FooterLink[] = [
-  { label: 'Sobre Gema', path: '/sobre-gema' },
-  { label: 'Guías', path: '/guias' },
-  { label: 'Preguntas frecuentes', path: '/faq' },
-  { label: 'Ofertas de empleo', path: '/ofertas' },
-  { label: 'Contacto', path: '/contacto' },
-];
-
-/** Páginas legales completas y, mientras falte, el PDF de privacidad (content/legal.ts). */
-const LEGAL_LINKS: readonly FooterLink[] = FOOTER_LEGAL_LINKS;
-
+/** Pie marino con las mismas columnas que el menú (22 dic. 2026). */
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink, LogoComponent],
+  imports: [RouterLink, LogoComponent, SubscribeComponent],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FooterComponent {
-  protected readonly practices = PRACTICES;
-  protected readonly companyLinks = COMPANY_LINKS;
+  private readonly cookies = inject(CookiePreferencesService);
+
+  protected readonly groups = NAV_GROUPS;
+  protected readonly contact = CONTACT_LINK;
+  protected readonly reviewLabel = REVIEW_LABEL;
   protected readonly legalLinks = LEGAL_LINKS;
   /** El año en curso: lo pone el navegador de quien visita la web. */
   protected readonly currentYear = new Date().getFullYear();
+
+  protected openCookies(): void {
+    this.cookies.openRequests.update((n) => n + 1);
+  }
 }

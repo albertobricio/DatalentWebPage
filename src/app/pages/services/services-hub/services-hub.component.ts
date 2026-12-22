@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, afterNextRender, inject } from '@an
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HeroComponent } from '../../../shared/components/hero/hero.component';
 import { CtaComponent } from '../../../shared/components/cta/cta.component';
+import { CardComponent } from '../../../shared/components/card/card.component';
 import { SectionComponent } from '../../../shared/components/section/section.component';
 import { ServiceSymbolComponent } from '../../../shared/components/service-symbol/service-symbol.component';
 import { TimelineComponent, TimelineStep } from '../../../shared/components/timeline/timeline.component';
 import { BreadcrumbItem } from '../../../shared/components/breadcrumb/breadcrumb.component';
 import { CONTACT_CLOSING } from '../../../shared/content/approach';
-import { SERVICES, SERVICES_TOGETHER, servicePath } from '../../../shared/content/services';
+import { AUDIENCES, SERVICES, SERVICES_TOGETHER, servicePath } from '../../../shared/content/services';
 import { SeoService, pageUrl } from '../../../shared/seo.service';
 
 /**
@@ -23,13 +24,14 @@ import { SeoService, pageUrl } from '../../../shared/seo.service';
 @Component({
   selector: 'app-services-hub',
   standalone: true,
-  imports: [RouterLink, HeroComponent, CtaComponent, SectionComponent, ServiceSymbolComponent, TimelineComponent],
+  imports: [RouterLink, HeroComponent, CtaComponent, SectionComponent, CardComponent, ServiceSymbolComponent, TimelineComponent],
   templateUrl: './services-hub.component.html',
   styleUrl: './services-hub.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ServicesHubComponent {
   protected readonly services = SERVICES;
+  protected readonly audiences = AUDIENCES;
   protected readonly together = SERVICES_TOGETHER;
   protected readonly closing = CONTACT_CLOSING;
   protected readonly steps: TimelineStep[] = SERVICES_TOGETHER.steps.map((step) => ({ ...step }));

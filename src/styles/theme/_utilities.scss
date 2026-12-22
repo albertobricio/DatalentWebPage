@@ -56,3 +56,8 @@
 body:has(.mobile-menu--open) app-aura {
   display: none;
 }
+
+// Con una ventana abierta la página de debajo no se desplaza.
+html:has(dialog[open]) {
+  overflow: hidden;
+}

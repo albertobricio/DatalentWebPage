@@ -1,47 +1,58 @@
 <header class="header" [class.header--scrolled]="scrolled()">
   <div class="container header__bar">
-    <a class="header__logo" routerLink="/" (click)="closeMobileMenu()">
-      <app-logo class="header__logo-mark" />
-      <span>Datalent Solutions</span>
-    </a>
+    <div class="header__start">
+      <button
+        #trigger
+        type="button"
+        class="header__icon-btn header__mobile-trigger"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        aria-controls="mobile-menu"
+        aria-label="Menú de navegación"
+        (click)="openMenu()"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <a class="header__logo" routerLink="/">
+        <app-logo class="header__logo-mark" />
+        <span>Datalent Solutions</span>
+      </a>
+    </div>
 
     <nav class="header__nav" aria-label="Principal">
       <ul class="header__nav-list">
-        @for (item of navItems; track item.label) {
-          <li class="header__nav-item">
-            <a class="header__nav-link" [routerLink]="item.path" routerLinkActive="header__nav-link--active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: item.path === '/' }">
-              {{ item.label }}
-            </a>
+        @for (group of groups; track group.id) {
+          <li class="header__nav-item" (focusout)="onFocusOut($event)">
+            <button
+              type="button"
+              class="header__nav-link"
+              [class.header__nav-link--active]="activeGroup() === group.id"
+              [attr.aria-expanded]="openGroup() === group.id"
+              [attr.aria-controls]="'menu-' + group.id"
+              (click)="toggleGroup(group.id)"
+            >
+              {{ group.label }}
+              <svg class="header__chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="header__menu" [id]="'menu-' + group.id" [hidden]="openGroup() !== group.id">
+              @for (item of group.items; track item.path) {
+                <li>
+                  <a class="header__menu-link" [routerLink]="item.path" routerLinkActive="header__menu-link--active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" (click)="openGroup.set(null)">{{ item.label }}</a>
+                </li>
+              }
+            </ul>
           </li>
         }
+        <li class="header__nav-item">
+          <a class="header__nav-link" [routerLink]="contact.path" routerLinkActive="header__nav-link--active" ariaCurrentWhenActive="page">{{ contact.label }}</a>
+        </li>
       </ul>
     </nav>
 
-    <div class="header__ctas">
-      <app-cta variant="diagnostico" />
+    <div class="header__end">
+      <a class="header__review" routerLink="/contacto" [queryParams]="{ motivo: 'diagnostico' }">{{ reviewLabel }}</a>
+      <app-search />
     </div>
-
-    <button
-      #trigger
-      type="button"
-      class="header__mobile-trigger"
-      [attr.aria-expanded]="mobileMenuOpen()"
-      aria-controls="mobile-menu"
-      aria-label="Abrir menú"
-      (click)="toggleMobileMenu()"
-    >
-      <span class="header__mobile-icon" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-    </button>
   </div>
 
-  <app-mobile-menu
-    id="mobile-menu"
-    [open]="mobileMenuOpen()"
-    [items]="navItems"
-    (closed)="onMenuClosed()"
-  />
+  <app-mobile-menu id="mobile-menu" [open]="mobileMenuOpen()" (closed)="onMenuClosed()" />
 </header>

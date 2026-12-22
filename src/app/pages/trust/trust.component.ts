@@ -22,7 +22,7 @@ import { SeoService } from '../../shared/seo.service';
  *     (CSP de index.html, fuentes autoalojadas, guion cerrado de Aura,
  *     EmailJS como único destino de connect-src). Ver docs/seguridad.md.
  *
- * Cookies: desde el 15 dic. 2026 no hay aviso porque la web no usa cookies;
+ * Cookies: desde el 15 dic. 2026 la web no usa cookies;
  * el detalle está en /cookies (content/legal.ts). Lo que deliberadamente NO
  * dice: nada sobre dónde se aloja el sitio, y ninguna certificación.
  */

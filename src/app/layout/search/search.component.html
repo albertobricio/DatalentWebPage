@@ -1,0 +1,51 @@
+<button type="button" class="search__open" aria-label="Buscar en la web" (click)="open()">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+
+<dialog #dialog class="search" aria-label="Buscar en la web" (click)="onBackdrop($event)">
+  <div class="search__panel">
+    <div class="search__bar">
+      <input
+        type="text"
+        class="search__input"
+        role="combobox"
+        aria-label="Qué buscas"
+        aria-autocomplete="list"
+        aria-controls="search-list"
+        aria-describedby="search-help"
+        [attr.aria-expanded]="results().length > 0"
+        [attr.aria-activedescendant]="active() >= 0 ? 'search-' + active() : null"
+        placeholder="Busca un servicio, una guía o una duda"
+        autocomplete="off"
+        maxlength="80"
+        [value]="query()"
+        (input)="onInput($event)"
+        (keydown)="onKey($event)"
+      />
+      <button type="button" class="search__close" aria-label="Cerrar el buscador" (click)="close()">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p id="search-help" class="search__help">Flechas arriba y abajo para moverte, Enter para abrir y Escape para cerrar.</p>
+    <ul id="search-list" class="search__list" role="listbox" aria-label="Sugerencias">
+      @for (entry of results(); track entry.path + entry.title; let i = $index) {
+        <li
+          class="search__option"
+          role="option"
+          [id]="'search-' + i"
+          [class.search__option--active]="active() === i"
+          [attr.aria-selected]="active() === i"
+          (click)="go(entry)"
+        >
+          <span class="kicker">{{ entry.type }}</span>
+          <span>{{ entry.title }}</span>
+        </li>
+      }
+    </ul>
+    <p class="search__status" role="status">
+      @if (query().trim() && !results().length) {
+        No hay resultados. Prueba con otra palabra.
+      }
+    </p>
+  </div>
+</dialog>

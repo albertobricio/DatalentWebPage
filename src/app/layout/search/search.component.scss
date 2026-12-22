@@ -1,0 +1,104 @@
+@use 'tokens' as *;
+
+.search__open,
+.search__close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-sky);
+  }
+}
+
+.search {
+  width: 100%;
+  max-width: none;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow-y: auto;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+
+  &::backdrop {
+    background-color: rgba(5, 28, 44, 0.55);
+  }
+}
+
+.search__panel {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.search__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  border-bottom: 2px solid var(--color-ink);
+
+  &:focus-within {
+    border-color: var(--color-signal);
+  }
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-ink);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body-lg);
+
+  // El foco lo enseña la línea azul de la barra.
+  &:focus-visible {
+    outline: none;
+  }
+
+  &::placeholder {
+    color: var(--color-slate);
+  }
+}
+
+.search__help,
+.search__status {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-slate);
+  font-size: var(--font-size-body-sm);
+}
+
+.search__list {
+  margin-top: var(--space-sm);
+}
+
+.search__option {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+
+  .kicker {
+    display: block;
+    margin: 0;
+  }
+
+  &:hover,
+  &.search__option--active {
+    background-color: var(--color-sky);
+  }
+
+  &.search__option--active {
+    box-shadow: inset 3px 0 0 var(--color-signal);
+  }
+}

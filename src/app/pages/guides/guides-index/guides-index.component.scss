@@ -120,3 +120,24 @@ h2 {
   color: var(--color-slate);
   font-size: var(--font-size-label);
 }
+
+.featured {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.featured__card {
+  background-color: var(--card-bg);
+
+  @include respond-to('tablet') {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+  }
+}
+
+.featured__body {
+  @include respond-to('desktop') {
+    padding: var(--space-xl);
+  }
+}

@@ -9,10 +9,11 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { NavItem } from '../nav-items';
-import { CtaComponent } from '../../shared/components/cta/cta.component';
+import { CONTACT_LINK, NAV_GROUPS, REVIEW_LABEL } from '../nav-items';
 
 /**
+ * Panel lateral izquierdo, en todos los anchos desde el 22 dic. 2026.
+ *
  * See component-library.md's MobileNav spec: aria-expanded on the trigger
  * (owned by HeaderComponent) reflects state accurately; focus is trapped
  * within the open panel; Escape closes it and returns focus to the trigger.
@@ -20,15 +21,18 @@ import { CtaComponent } from '../../shared/components/cta/cta.component';
 @Component({
   selector: 'app-mobile-menu',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, CtaComponent],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './mobile-menu.component.html',
   styleUrl: './mobile-menu.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MobileMenuComponent {
   readonly open = input(false);
-  readonly items = input.required<readonly NavItem[]>();
   readonly closed = output<void>();
+
+  protected readonly groups = NAV_GROUPS;
+  protected readonly contact = CONTACT_LINK;
+  protected readonly reviewLabel = REVIEW_LABEL;
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
 

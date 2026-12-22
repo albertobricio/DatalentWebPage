@@ -1,140 +1,105 @@
 <article>
-  <app-hero
-    eyebrow="Gestión de personas para pymes"
-    [title]="'Contrata con criterio, forma a tu equipo y ten tus datos en orden'"
-    description="Ayudamos a pymes con la selección de personal, la formación práctica y el cumplimiento en recursos humanos. Si no tienes departamento de RR. HH., no te hace falta para empezar. Si ya lo tienes, lo acompañamos en el paso a trabajar con datos e IA."
-    ctaVariant="diagnostico"
-    [secondaryLink]="{ label: 'Ver los tres servicios', path: '/servicios' }"
-    visual="compass"
-  />
-
-  <!-- Selector por perfil -->
-  <app-section background="secondary">
+  <!-- Cabecera marino: la frase de la fundadora y cuatro entradas. -->
+  <header class="lead">
     <div class="container">
-      <h2>{{ audiences.title }}</h2>
-      <p class="section-intro">Elige tu situación y te cuento cómo trabajamos.</p>
-      <div class="tabs" role="tablist" aria-label="Tu situación">
-        @for (item of audiences.items; track item.tab; let i = $index) {
-          <button
-            type="button"
-            role="tab"
-            class="tabs__tab"
-            [id]="'perfil-tab-' + i"
-            aria-controls="perfil-panel"
-            [attr.aria-selected]="audience() === i"
-            [attr.tabindex]="audience() === i ? 0 : -1"
-            (click)="selectAudience(i)"
-            (keydown)="onTabKey($event)"
-          >
-            {{ item.tab }}
-          </button>
-        }
-      </div>
-      @let current = audiences.items[audience()];
-      <div
-        id="perfil-panel"
-        class="profile"
-        role="tabpanel"
-        [attr.aria-labelledby]="'perfil-tab-' + audience()"
-      >
-        @for (item of [current]; track item.tab) {
-          <div class="profile__col fade-in">
-            <p class="profile__label">Tu situación</p>
-            <h3 class="profile__title">{{ item.title }}</h3>
-            <p class="profile__muted">{{ item.diagnosis }}</p>
-          </div>
-          <div class="profile__col fade-in">
-            <p class="profile__label">Cómo trabajamos</p>
-            <p class="profile__how">{{ item.how }}</p>
-          </div>
-          <a class="pill pill--primary profile__cta fade-in" [routerLink]="servicePath(item.service)">
-            Empezar por {{ serviceName[item.service] }} <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        }
-      </div>
-    </div>
-  </app-section>
-
-  <!-- Los tres servicios -->
-  <app-section>
-    <div class="container">
-      <h2>¿Por dónde empezar?</h2>
-      <p class="section-intro">
-        Tres servicios que puedes contratar por separado. Elige el que se parece a lo que te pasa.
+      <h1 class="lead__title">{{ founder.quote }}</h1>
+      <p class="lead__intro">
+        Nexum para seleccionar, Praxis para formar y Norma para ordenar los datos, la IA y el
+        cumplimiento en RR.&nbsp;HH.
       </p>
-      <ul class="entry" role="list">
-        @for (service of services; track service.id) {
-          <li>
-            <a class="entry__link" [routerLink]="servicePath(service.id)">
-              <span class="entry__tag"><span class="entry__dot" aria-hidden="true"></span>{{ areas[service.id] }} · {{ service.name }}</span>
-              <span class="entry__situation">«{{ service.situation }}»</span>
-              <span class="entry__summary">{{ service.summary }}</span>
-              <span class="entry__more">Ver {{ service.name }} <span class="arrow" aria-hidden="true">→</span></span>
+      <a class="lead__down" routerLink="/" fragment="empezar" aria-label="Bajar al contenido">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+      <h2 id="empezar" class="visually-hidden">Por dónde empezar</h2>
+      <ul class="bento" role="list">
+        @for (tile of tiles; track tile.title) {
+          <li class="bento__item">
+            <a class="content-card" [routerLink]="tile.path" [fragment]="tile.fragment" [queryParams]="tile.query">
+              <span class="content-card__frame bento__frame">
+                <img class="content-card__image" [src]="tile.image" alt="" width="800" height="450" />
+              </span>
+              <span class="content-card__body">
+                <span class="kicker">{{ tile.type }}</span>
+                <span class="content-card__title">{{ tile.title }}&nbsp;<span class="content-card__arrow" aria-hidden="true">›</span></span>
+                <span class="content-card__summary">{{ tile.summary }}</span>
+              </span>
             </a>
           </li>
         }
       </ul>
-      <a class="guides-band" [routerLink]="guides.path">
-        <span>
-          <span class="guides-band__label">{{ guides.eyebrow }}</span>
-          <span class="guides-band__title">{{ guides.title }}</span>
-        </span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+    </div>
+  </header>
+
+  <!-- Suscripción -->
+  <app-section>
+    <div class="container join">
+      <div>
+        <h2>Recibe las guías de Datalent</h2>
+        <p class="join__text">Te escribimos solo cuando publiquemos una guía nueva para pymes.</p>
+      </div>
+      <app-subscribe place="inicio" />
     </div>
   </app-section>
 
-  <!-- Cómo se complementan -->
+  <!-- Cómo ayudamos -->
   <app-section background="secondary">
     <div class="container">
-      <h2>{{ together.title }}</h2>
-      <p class="section-intro">{{ together.intro }}</p>
-      <ol class="steps" aria-label="Recorrido en tres pasos">
-        @for (s of together.steps; track s.label; let i = $index) {
-          <li class="steps__item">
-            <button
-              type="button"
-              class="steps__btn"
-              [class.steps__btn--on]="step() === i"
-              [attr.aria-pressed]="step() === i"
-              (click)="step.set(i)"
-            >
-              <span class="steps__num">{{ i + 1 }}</span>
-              <span>
-                <span class="steps__kicker">Paso {{ i + 1 }} · {{ serviceName[s.service] }}</span>
-                <span class="steps__title">{{ s.title }}</span>
+      <h2>Cómo ayudamos</h2>
+      <p class="section-intro">Tres servicios que puedes contratar por separado, con o sin departamento de RR.&nbsp;HH.</p>
+      <ul class="help" role="list">
+        @for (service of services; track service.id) {
+          <li>
+            <a class="content-card help__card symbol-trigger" [routerLink]="servicePath(service.id)">
+              <span class="content-card__body">
+                <app-service-symbol class="help__symbol" [service]="service.id" />
+                <span class="kicker">{{ areas[service.id] }}</span>
+                <span class="content-card__title">{{ service.name }}&nbsp;<span class="content-card__arrow" aria-hidden="true">›</span></span>
+                <span class="content-card__summary">{{ service.summary }}</span>
               </span>
-            </button>
+            </a>
           </li>
         }
-      </ol>
-      @let s = together.steps[step()];
-      <div class="steps__detail" aria-live="polite">
-        @for (d of [s]; track d.label) {
-          <div class="steps__detail-body fade-in">
-            <div>
-              <p class="profile__label">{{ d.label }}</p>
-              <p class="steps__text">{{ d.description }}</p>
-            </div>
-            @if (step() < together.steps.length - 1) {
-              <button type="button" class="pill pill--outline" (click)="step.set(step() + 1)">
-                Siguiente paso <span class="arrow" aria-hidden="true">→</span>
-              </button>
-            } @else {
-              <a class="pill pill--outline" routerLink="/servicios">
-                Ver los servicios <span class="arrow" aria-hidden="true">→</span>
-              </a>
-            }
-          </div>
-        }
+      </ul>
+      <div class="help__compass">
+        <div>
+          <h3 class="help__question">¿No sabes por cuál empezar?</h3>
+          <p class="join__text">Elige lo que te preocupa y la brújula te lleva al servicio que toca.</p>
+        </div>
+        <app-hero-compass />
       </div>
-      <p class="home__closing">{{ together.closing }}</p>
+    </div>
+  </app-section>
+
+  <!-- Guías -->
+  <app-section background="secondary">
+    <div class="container">
+      <h2>Guías</h2>
+      <p class="section-intro">Lo que la ley pide a tu pyme, con su artículo y la fecha en que lo comprobamos.</p>
+      <ul class="guides-grid" role="list">
+        @for (guide of guides; track guide.id) {
+          <li>
+            <a class="content-card guides-grid__card" [routerLink]="guide.path">
+              <span class="content-card__frame">
+                <img class="content-card__image" [src]="guide.image" alt="" width="800" height="450" loading="lazy" />
+              </span>
+              <span class="content-card__body">
+                <span class="kicker">Guía · {{ guide.topic }}</span>
+                <span class="content-card__title">{{ guide.title }}&nbsp;<span class="content-card__arrow" aria-hidden="true">›</span></span>
+                <span class="content-card__date">Texto comprobado en el BOE el {{ guide.reviewedLabel }}</span>
+                <span class="content-card__summary">{{ guide.summary }}</span>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+      <a class="text-link guides-grid__all" routerLink="/guias">Ver todas las guías y sus listas en PDF <span aria-hidden="true">›</span></a>
     </div>
   </app-section>
 
   @if (showPending) {
     <!-- Casos y testimonios: solo en la vista previa hasta tener material real. -->
-    <app-section>
+    <app-section background="secondary">
       <div class="container pending-block">
         <p class="pending-block__flag">Pendiente de datos: no se publica</p>
         <h2>Trabajo hecho</h2>
@@ -161,25 +126,22 @@
     </app-section>
   }
 
-  <!-- Cierre -->
-  <section class="closing-wrap" aria-labelledby="cierre-titulo">
-    <div class="container">
-      <div class="closing">
-        <div>
-          <h2 id="cierre-titulo">¿Hablamos de tu equipo?</h2>
-          <p class="closing__text">
-            Te atiendo personalmente desde Tarancón (Cuenca) a pymes de toda España. La primera
-            conversación dura 30 minutos.
-          </p>
-          <p class="closing__mail">Correo: gmorales&#64;datalentsolutions.com</p>
-        </div>
-        <div class="closing__actions">
-          <a class="pill pill--light" routerLink="/contacto" [queryParams]="{ motivo: 'diagnostico' }">
-            Reservar una llamada breve
-          </a>
-          <a class="pill pill--ghost-light" href="mailto:gmorales@datalentsolutions.com">Escríbeme</a>
+  <!-- La fundadora -->
+  <app-section background="secondary">
+    <div class="container person">
+      <img class="person__photo" [src]="founder.photo" [alt]="founder.photoAlt" width="480" height="480" />
+      <div>
+        <p class="kicker">La fundadora</p>
+        <h2>{{ founder.name }}</h2>
+        <p class="join__text">
+          Te atiendo personalmente desde Tarancón (Cuenca) a pymes de toda España. La primera
+          conversación dura 30 minutos.
+        </p>
+        <div class="person__actions">
+          <app-button variant="primary" routerLink="/contacto" [queryParams]="{ motivo: 'diagnostico' }">{{ reviewLabel }}</app-button>
+          <a class="text-link person__link" routerLink="/sobre-gema">Conoce a Gema <span aria-hidden="true">›</span></a>
         </div>
       </div>
     </div>
-  </section>
+  </app-section>
 </article>

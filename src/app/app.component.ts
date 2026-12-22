@@ -13,11 +13,12 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { HeaderComponent } from './layout/header/header.component';
 import { FooterComponent } from './layout/footer/footer.component';
 import { AuraComponent } from './shared/aura/aura.component';
+import { CookieDialogComponent } from './shared/components/cookie-dialog/cookie-dialog.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, AuraComponent],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, AuraComponent, CookieDialogComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -69,8 +70,7 @@ export class AppComponent {
       });
 
     // Hasta el 15 dic. 2026 la web guardaba la respuesta al aviso de cookies.
-    // Ya no hay aviso, así que se borra lo que quedara en el navegador: la
-    // política de cookies cuenta lo único que se guarda ahora.
+    // en estas claves, que ya no se usan. La ventana actual tiene la suya.
     if (isPlatformBrowser(inject(PLATFORM_ID))) {
       // Sin ningún oyente táctil, Safari en iPhone no aplica :active al tocar.
       document.addEventListener('touchstart', () => undefined, { passive: true });

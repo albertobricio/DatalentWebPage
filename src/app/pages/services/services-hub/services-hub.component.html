@@ -31,7 +31,22 @@
     </div>
   </app-section>
 
-  <app-section>
+  <!-- Venía de Inicio (22 dic. 2026). -->
+  <app-section background="secondary">
+    <div class="container">
+      <h2>{{ audiences.title }}</h2>
+      <div class="card-grid--2">
+        @for (item of audiences.items; track item.title) {
+          <app-card>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+          </app-card>
+        }
+      </div>
+    </div>
+  </app-section>
+
+  <app-section background="secondary">
     <div class="container">
       <h2>{{ together.title }}</h2>
       <p class="section-intro">{{ together.intro }}</p>
