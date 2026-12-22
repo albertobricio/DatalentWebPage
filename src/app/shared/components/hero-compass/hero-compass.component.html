@@ -2,7 +2,8 @@
   <div class="compass">
     <p class="compass__question" id="brujula-pregunta">¿Qué te preocupa hoy?</p>
 
-    <div class="compass__options" role="group" aria-labelledby="brujula-pregunta">
+    <!-- Un poste con tres señales: cada señal es el botón de su servicio. -->
+    <div class="compass__post" role="group" aria-labelledby="brujula-pregunta">
       @for (p of points; track p.id) {
         <button
           type="button"
@@ -11,40 +12,9 @@
           [attr.aria-pressed]="selected() === p.id"
           (click)="choose(p.id)"
         >
-          {{ p.label }}
+          <app-service-symbol class="compass__symbol" [service]="p.id" tone="dark" />
+          <span class="compass__name">{{ p.label }}</span>
         </button>
-      }
-    </div>
-
-    <!--
-      Tres zonas, una por servicio, con el símbolo de su tarjeta. Pulsar una
-      zona hace lo mismo que su botón, así que la esfera es solo visual para el
-      teclado y el lector de pantalla.
-    -->
-    <div class="compass__dial" aria-hidden="true">
-      <svg class="compass__svg" viewBox="0 0 200 200" focusable="false">
-        <circle cx="100" cy="100" r="98" class="c-case" />
-        @for (t of ticks; track t) {
-          <line x1="100" y1="7" x2="100" [attr.y2]="t % 30 === 0 ? 16 : 12" class="c-tick" [class.c-tick--main]="t % 30 === 0" [attr.transform]="'rotate(' + t + ' 100 100)'" />
-        }
-        @for (p of points; track p.id) {
-          <path
-            d="M100 100 L35.34 56.38 A78 78 0 0 1 164.66 56.38 Z"
-            class="c-zone c-zone--{{ p.id }}"
-            [class.c-zone--on]="selected() === p.id"
-            [attr.transform]="'rotate(' + p.angle + ' 100 100)'"
-            (click)="choose(p.id)"
-          />
-        }
-        <g class="c-needle" [style.transform]="'rotate(' + angle() + 'deg)'">
-          <path d="M100 66 L107 100 L100 126 L93 100 Z" class="c-needle-back" />
-          <path d="M100 66 L107 100 L93 100 Z" class="c-needle-front" />
-        </g>
-        <circle cx="100" cy="100" r="8" class="c-pin" />
-        <circle cx="100" cy="100" r="3" class="c-pin-dot" />
-      </svg>
-      @for (p of points; track p.id) {
-        <app-service-symbol class="compass__symbol compass__symbol--{{ p.id }}" [class.compass__symbol--on]="selected() === p.id" [service]="p.id" tone="dark" />
       }
     </div>
 
@@ -55,7 +25,7 @@
           Empieza por {{ s.name }} <span aria-hidden="true">›</span>
         </a>
       } @else {
-        <p class="compass__hint">Elige una opción y la brújula señala tu servicio.</p>
+        <p class="compass__hint">Elige una señal y te decimos por qué servicio empezar.</p>
       }
     </div>
   </div>

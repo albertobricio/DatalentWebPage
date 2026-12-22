@@ -13,7 +13,7 @@ import { environment } from '../../../environments/environment';
 
 /**
  * Portada (22 dic. 2026): cabecera marino con lo que hace Datalent, la
- * fundadora y un mosaico; «Cómo ayudamos», con la brújula y los tres servicios
+ * fundadora y un mosaico; «Cómo ayudamos», con el poste de señales y los tres servicios
  * en un panel; guías, y el cierre común. La suscripción está solo en el pie.
  */
 @Component({
