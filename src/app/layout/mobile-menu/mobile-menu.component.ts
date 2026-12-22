@@ -9,7 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { CONTACT_LINK, NAV_GROUPS, REVIEW_LABEL } from '../nav-items';
+import { CONTACT_LINK, NAV_GROUPS } from '../nav-items';
 
 /**
  * Panel lateral izquierdo, en todos los anchos desde el 22 dic. 2026.
@@ -32,7 +32,6 @@ export class MobileMenuComponent {
 
   protected readonly groups = NAV_GROUPS;
   protected readonly contact = CONTACT_LINK;
-  protected readonly reviewLabel = REVIEW_LABEL;
 
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
 

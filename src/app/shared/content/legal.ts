@@ -151,7 +151,7 @@ export const PRIVACY_POLICY: LegalPage = {
       paragraphs: ['Solo los que nos das en el formulario de contacto o al apuntarte a las guías:'],
       list: [
         'Nombre y correo electrónico.',
-        'El nombre de tu empresa, si decides darlo.',
+        'El nombre y el número de empleados de tu empresa, si decides darlos.',
         'El mensaje que escribas y el servicio por el que preguntas, si llegas desde su página.',
         'Solo tu correo electrónico, si te apuntas para recibir las guías.',
       ],

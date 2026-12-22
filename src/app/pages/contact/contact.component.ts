@@ -27,14 +27,27 @@ const MOTIVO_ANTIGUO: Readonly<Record<string, string>> = {
 
 /**
  * Desde dónde llega cada visita (?motivo=). Se ve como etiqueta sobre el
- * formulario y viaja en el correo. El 21 dic. 2026 el formulario se quedó en
- * nombre, correo, empresa y mensaje.
+ * formulario y viaja en el correo. El formulario pide nombre, correo, empresa,
+ * número de empleados y mensaje.
  */
 const MOTIVO_LABELS: Readonly<Record<string, string>> = {
   ...Object.fromEntries(SERVICES.map((service) => [service.id, `${service.need} (${service.name})`])),
   diagnostico: 'Primera conversación de 30 minutos',
   briefing: 'Primera conversación de 30 minutos',
 };
+
+/**
+ * Número de empleados, opcional (vuelve el 22 dic. 2026 a petición de Gema).
+ * Los tramos son los de la definición europea de pyme (Recomendación
+ * 2003/361/CE: micro, pequeña, mediana y grande por número de personas).
+ */
+const COMPANY_SIZES: readonly string[] = [
+  '',
+  'Menos de 10',
+  'De 10 a 49',
+  'De 50 a 249',
+  '250 o más',
+];
 
 /**
  * Menos de esto entre abrir la página y enviar no lo hace una persona: hay
@@ -64,6 +77,7 @@ export class ContactComponent {
   protected readonly showPending = environment.showPending;
   protected readonly calendarLink = CALENDAR_LINK;
   protected readonly limits = CONTACT_LIMITS;
+  protected readonly companySizes = COMPANY_SIZES;
   /**
    * Destinatario del formulario (EmailJS) y correo visible junto a él. Gema
    * decidió el 15 dic. 2026 que en Contacto se vea este y no el genérico
@@ -89,6 +103,7 @@ export class ContactComponent {
     nombre: ['', [Validators.required, Validators.maxLength(CONTACT_LIMITS.nombre)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(CONTACT_LIMITS.email)]],
     empresa: ['', [Validators.maxLength(CONTACT_LIMITS.empresa)]],
+    empleados: [''],
     mensaje: ['', [Validators.required, Validators.maxLength(CONTACT_LIMITS.mensaje)]],
     privacidad: [false, [Validators.requiredTrue]],
     // Campo trampa: invisible para una persona, irresistible para un bot que
@@ -158,7 +173,10 @@ export class ContactComponent {
       from_email: value.email,
       company: value.empresa,
       service_interest: this.contextLabel() ?? 'Sin indicar',
-      message: value.mensaje,
+      // Va al principio del mensaje para que llegue sin tocar la plantilla de EmailJS.
+      message: value.empleados
+        ? `Número de empleados: ${value.empleados}\n\n${value.mensaje}`
+        : value.mensaje,
       to_email: this.contactEmail,
     });
     this.submitting.set(false);

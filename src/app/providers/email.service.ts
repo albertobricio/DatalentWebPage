@@ -24,6 +24,9 @@ export const CONTACT_LIMITS = {
   mensaje: 2000,
 } as const;
 
+/** El mensaje llega con el número de empleados delante, si se indica. */
+const MAX_MESSAGE_LENGTH = CONTACT_LIMITS.mensaje + 60;
+
 /** Segundos que deben pasar entre dos envíos desde el mismo navegador. */
 const COOLDOWN_SECONDS = 60;
 const COOLDOWN_KEY = 'datalentLastContactAt';
@@ -73,7 +76,7 @@ export class EmailService {
       !EMAIL_PATTERN.test(limpio.from_email) ||
       limpio.company.length > CONTACT_LIMITS.empresa ||
       !limpio.message ||
-      limpio.message.length > CONTACT_LIMITS.mensaje
+      limpio.message.length > MAX_MESSAGE_LENGTH
     ) {
       return 'invalid';
     }

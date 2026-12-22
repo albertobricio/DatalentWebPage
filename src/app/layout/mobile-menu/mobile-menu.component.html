@@ -33,7 +33,6 @@
     }
     <div class="mobile-menu__last">
       <a class="mobile-menu__link" [routerLink]="contact.path" routerLinkActive="mobile-menu__link--active" ariaCurrentWhenActive="page" (click)="onLinkClick()">{{ contact.label }}</a>
-      <a class="mobile-menu__link mobile-menu__link--review" routerLink="/contacto" [queryParams]="{ motivo: 'diagnostico' }" (click)="onLinkClick()">{{ reviewLabel }}</a>
     </div>
   </nav>
 </div>
