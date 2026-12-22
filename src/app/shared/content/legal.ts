@@ -276,7 +276,7 @@ export const COOKIE_POLICY: LegalPage = {
           [
             'datalentBrujula (almacenamiento local)',
             'Esta web',
-            'Recordar la opción que eliges en la brújula de Inicio',
+            'Recordar la opción que eliges en «¿Qué te preocupa hoy?», en Inicio',
             'Hasta que borres los datos del navegador',
           ],
         ],

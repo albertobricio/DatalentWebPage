@@ -5,13 +5,13 @@ import { ServiceSymbolComponent } from '../service-symbol/service-symbol.compone
 import { SAVED_COMPASS, readSaved, writeSaved } from '../../saved-state';
 
 /**
- * «Cómo ayudamos» en Inicio: la brújula (idea elegida por Gema el 18 dic.
- * 2026) y los tres servicios en un solo panel desde el 22 dic. 2026. Al elegir
- * una preocupación, la aguja gira hacia la zona del servicio que toca, que se
- * ilumina, su tarjeta se marca y debajo aparece el enlace.
+ * «Cómo ayudamos» en Inicio: un poste con tres señales y los tres servicios en
+ * un solo panel. Gema eligió el poste el 22 dic. 2026; antes fue una brújula, y
+ * de ahí los nombres del componente y del dato guardado, que no se cambia para
+ * no perder lo que cada visita ya eligió. Al elegir una señal se marca la
+ * tarjeta de su servicio y debajo aparece el enlace.
  *
- * Botones de verdad (teclado y lector de pantalla). Con
- * prefers-reduced-motion la aguja cambia sin girar. La elección se guarda en
+ * Botones de verdad (teclado y lector de pantalla). La elección se guarda en
  * el navegador (shared/saved-state.ts).
  */
 @Component({
@@ -23,8 +23,6 @@ import { SAVED_COMPASS, readSaved, writeSaved } from '../../saved-state';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeroCompassComponent {
-  /** Rumbo de cada servicio, en grados desde el norte y en sentido horario. */
-  private readonly angles: Record<ServiceId, number> = { nexum: -60, praxis: 60, norma: 180 };
   private readonly labels: Record<ServiceId, string> = {
     nexum: 'Contratar',
     praxis: 'Formar',
@@ -42,28 +40,16 @@ export class HeroCompassComponent {
     name: s.name,
     summary: s.summary,
     area: this.areas[s.id],
-    angle: this.angles[s.id],
     label: this.labels[s.id],
   }));
 
-  /** Marcas de la esfera, cada 10 grados. */
-  protected readonly ticks = Array.from({ length: 36 }, (_, i) => i * 10);
-
   protected readonly selected = signal<ServiceId | null>(this.restore());
-  /** Giro acumulado: la aguja va siempre por el camino más corto. */
-  protected readonly angle = signal(this.targetAngle());
   protected readonly service = computed(() => SERVICES.find((s) => s.id === this.selected()));
   protected readonly servicePath = servicePath;
 
   protected choose(id: ServiceId): void {
     this.selected.set(id);
     writeSaved(SAVED_COMPASS, [id]);
-    this.angle.update((now) => now + ((((this.targetAngle() - now) % 360) + 540) % 360) - 180);
-  }
-
-  private targetAngle(): number {
-    const id = this.selected();
-    return id ? this.angles[id] : 0;
   }
 
   private restore(): ServiceId | null {

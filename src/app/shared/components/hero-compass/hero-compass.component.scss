@@ -4,7 +4,7 @@
   display: block;
 }
 
-// Un solo panel: la brújula y, al lado, los tres servicios a los que apunta.
+// Un solo panel: el poste de señales y, al lado, los tres servicios a los que apunta.
 .finder {
   display: grid;
   gap: var(--space-xl);
@@ -40,97 +40,110 @@
   font-weight: var(--font-weight-bold);
 }
 
-.compass__options {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-sm);
-  margin-block: var(--space-md) var(--space-lg);
+// El palo y la base van detrás de las señales.
+.compass__post {
+  position: relative;
+  display: grid;
+  gap: var(--space-md);
+  width: min(100%, 18rem);
+  margin-top: var(--space-lg);
+  padding-block: var(--space-md) var(--space-xl);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-mist);
+    transform: translateX(-50%);
+  }
+
+  &::before {
+    inset-block: 0;
+    width: 0.625rem;
+  }
+
+  &::after {
+    bottom: 0;
+    width: 7rem;
+    height: 0.375rem;
+  }
 }
 
 .compass__point {
-  min-height: 2.75rem;
-  padding: var(--space-xs) var(--space-md);
-  border: var(--border-width) solid var(--color-control);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-paper);
-  color: var(--color-ink);
+  --punta: 1.5rem;
+  --avance: -0.375rem;
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: calc(100% - 1.5rem);
+  min-height: 3.5rem;
+  padding: var(--space-xs) var(--space-md) var(--space-xs) calc(var(--punta) + var(--space-sm));
+  border: 0;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  clip-path: polygon(var(--punta) 0, 100% 0, 100% 100%, var(--punta) 100%, 0 50%);
   font-family: var(--font-family-base);
-  font-size: var(--font-size-body-sm);
-  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  text-align: left;
   cursor: pointer;
   transition: background-color var(--motion-fast) var(--motion-easing);
 
   &:hover {
-    background-color: var(--color-sky);
+    background-color: color-mix(in srgb, var(--color-paper) 14%, var(--color-ink));
   }
+
+  // El recorte de la flecha se comería el foco: se dibuja dentro.
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible .compass__name {
+    outline: 3px solid var(--color-paper);
+    outline-offset: 4px;
+  }
+}
+
+.compass__point--praxis {
+  --avance: 0.375rem;
+
+  justify-self: end;
+  padding-inline: var(--space-md) calc(var(--punta) + var(--space-sm));
+  clip-path: polygon(0 0, calc(100% - var(--punta)) 0, 100% 50%, calc(100% - var(--punta)) 100%, 0 100%);
 }
 
 .compass__point--on,
 .compass__point--on:hover {
-  border-color: var(--color-signal);
   background-color: var(--color-signal);
-  color: var(--color-paper);
 }
 
-.compass__dial {
-  position: relative;
-  width: min(100%, 17rem);
-  aspect-ratio: 1;
-}
+// La señal elegida asoma un poco hacia donde apunta.
+@media (prefers-reduced-motion: no-preference) {
+  .compass__point {
+    transition:
+      background-color var(--motion-fast) var(--motion-easing),
+      transform var(--motion-default) var(--motion-easing);
+  }
 
-.compass__svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.compass__symbol {
-  position: absolute;
-  width: 2.75rem;
-  height: 2.75rem;
-  transform: translate(-50%, -50%);
-  pointer-events: none; // el clic llega a la zona que hay debajo
-}
-
-// En blanco sobre el azul de la zona elegida: el degradado no se distinguía.
-.compass__symbol--on {
-  filter: brightness(0) invert(1);
-}
-
-// Centro de cada zona, en el mismo rumbo que los ángulos del componente.
-.compass__symbol--nexum { top: 36%; left: 25.5%; }
-.compass__symbol--praxis { top: 36%; left: 74.5%; }
-.compass__symbol--norma { top: 78%; left: 50%; }
-
-.c-case { fill: var(--color-ink); }
-.c-tick { stroke: var(--color-slate); stroke-width: 1; stroke-linecap: round; }
-.c-tick--main { stroke: var(--color-mist); stroke-width: 2; }
-.c-needle-back { fill: var(--color-mist); opacity: 0.45; }
-.c-needle-front { fill: var(--color-paper); }
-.c-pin { fill: var(--color-paper); }
-.c-pin-dot { fill: var(--color-ink); }
-
-.c-zone {
-  fill: color-mix(in srgb, var(--color-paper) 9%, var(--color-ink));
-  cursor: pointer;
-  transition: fill var(--motion-default) var(--motion-easing);
-
-  &:hover {
-    fill: color-mix(in srgb, var(--color-paper) 18%, var(--color-ink));
+  .compass__point--on {
+    transform: translateX(var(--avance));
   }
 }
 
-.c-zone--on,
-.c-zone--on:hover {
-  fill: var(--color-signal);
+.compass__symbol {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
 }
 
-.c-needle {
-  pointer-events: none;
-  transform-origin: 100px 100px;
-  transform-box: view-box;
-  transition: transform var(--motion-slow) var(--motion-easing);
+// En blanco sobre el azul: el degradado no se distinguía.
+.compass__point--on .compass__symbol {
+  filter: brightness(0) invert(1);
 }
 
 .compass__answer {
