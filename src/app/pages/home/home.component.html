@@ -1,8 +1,8 @@
 <article>
-  <!-- Cabecera marino: la frase de la fundadora y cuatro entradas. -->
+  <!-- Cabecera marino: qué hace Datalent y cuatro entradas. -->
   <header class="lead">
     <div class="container">
-      <h1 class="lead__title">{{ founder.quote }}</h1>
+      <h1 class="lead__title">Selección, formación y datos de RR.&nbsp;HH. para pymes</h1>
       <p class="lead__intro">
         Nexum para seleccionar, Praxis para formar y Norma para ordenar los datos, la IA y el
         cumplimiento en RR.&nbsp;HH.
@@ -31,17 +31,6 @@
     </div>
   </header>
 
-  <!-- Suscripción -->
-  <app-section>
-    <div class="container join">
-      <div>
-        <h2>Recibe las guías de Datalent</h2>
-        <p class="join__text">Te escribimos solo cuando publiquemos una guía nueva para pymes.</p>
-      </div>
-      <app-subscribe place="inicio" />
-    </div>
-  </app-section>
-
   <!-- Cómo ayudamos -->
   <app-section background="secondary">
     <div class="container">
@@ -64,7 +53,7 @@
       <div class="help__compass">
         <div>
           <h3 class="help__question">¿No sabes por cuál empezar?</h3>
-          <p class="join__text">Elige lo que te preocupa y la brújula te lleva al servicio que toca.</p>
+          <p class="lede">Elige lo que te preocupa y la brújula te lleva al servicio que toca.</p>
         </div>
         <app-hero-compass />
       </div>
@@ -133,7 +122,8 @@
       <div>
         <p class="kicker">La fundadora</p>
         <h2>{{ founder.name }}</h2>
-        <p class="join__text">
+        <blockquote class="person__quote">«{{ founder.quote }}»</blockquote>
+        <p class="lede">
           Te atiendo personalmente desde Tarancón (Cuenca) a pymes de toda España. La primera
           conversación dura 30 minutos.
         </p>
